@@ -1,0 +1,256 @@
+[{"stream_name":"stderr","time":8.449274624,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.449353489,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.449361764,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.449366357,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":9.10362448,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":9.103679199,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":9.103685409,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":9.103689748,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":19.104451495,"data":"Kaggle=True  Colab=False  smoke_test=False\n"}
+,{"stream_name":"stdout","time":19.104522147,"data":"Dataset root : /kaggle/input/datasets/minagergessamaan/vision-dataset\n"}
+,{"stream_name":"stdout","time":19.104530126,"data":"Outputs      : /kaggle/working\n"}
+,{"stream_name":"stdout","time":19.104534529,"data":"Torch 2.11.0+cu130 | device: cuda | GPU: Tesla T4 x2\n"}
+,{"stream_name":"stdout","time":47.672603914,"data":"split    train   val\n"}
+,{"stream_name":"stdout","time":47.672671651,"data":"species             \n"}
+,{"stream_name":"stdout","time":47.672680083,"data":"bird      9129  2302\n"}
+,{"stream_name":"stdout","time":47.672686034,"data":"cat       1369   345\n"}
+,{"stream_name":"stdout","time":47.672691942,"data":"dog       3300   819\n"}
+,{"stream_name":"stdout","time":57.810462088,"data":"195 bird classes: 147 base, 48 novel | 11431 images\n"}
+,{"stream_name":"stdout","time":58.236054856,"data":"==================================================================================================== \n"}
+,{"stream_name":"stdout","time":58.236099907,"data":"Experiment: crop\n"}
+,{"stream_name":"stdout","time":58.236104777,"data":"====================================================================================================\n"}
+,{"stream_name":"stderr","time":59.604422509,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":59.604465074,"data":"\n"}
+,{"stream_name":"stderr","time":59.60447392,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":188.671964721,"data":"[crop-base] epoch 0 (pretrained backbone features): novel 5-way 1-shot 0.9778 | 5-shot 0.9920\n"}
+,{"stream_name":"stdout","time":199.48557915,"data":"  [crop-base] epoch 1 step 0/107 loss 12.316 episode-acc 0.875\n"}
+,{"stream_name":"stdout","time":290.978022559,"data":"  [crop-base] epoch 1 step 50/107 loss 5.558 episode-acc 0.938\n"}
+,{"stream_name":"stdout","time":355.285526143,"data":"  [crop-base] epoch 1 step 100/107 loss 2.264 episode-acc 0.938\n"}
+,{"stream_name":"stdout","time":373.13936429,"data":"[crop-base] epoch 1/12 | loss 6.1669 (proto 0.155, arc 6.012) | train episode acc 0.9515 | train cls acc 0.5478 | novel 5w1s 0.9691 5w5s 0.9892 | 172s\n"}
+,{"stream_name":"stdout","time":377.084603175,"data":"  [crop-base] epoch 2 step 0/107 loss 3.119 episode-acc 0.938\n"}
+,{"stream_name":"stdout","time":418.109694843,"data":"  [crop-base] epoch 2 step 50/107 loss 2.316 episode-acc 0.969\n"}
+,{"stream_name":"stdout","time":450.99427367,"data":"  [crop-base] epoch 2 step 100/107 loss 0.958 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":466.752577746,"data":"[crop-base] epoch 2/12 | loss 2.0480 (proto 0.098, arc 1.950) | train episode acc 0.9749 | train cls acc 0.8775 | novel 5w1s 0.9601 5w5s 0.9868 | 81s\n"}
+,{"stream_name":"stdout","time":469.14206411,"data":"  [crop-base] epoch 3 step 0/107 loss 0.904 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":497.50102253,"data":"  [crop-base] epoch 3 step 50/107 loss 1.338 episode-acc 0.938\n"}
+,{"stream_name":"stdout","time":525.930524771,"data":"  [crop-base] epoch 3 step 100/107 loss 1.674 episode-acc 0.938\n"}
+,{"stream_name":"stdout","time":541.776444003,"data":"[crop-base] epoch 3/12 | loss 1.4497 (proto 0.075, arc 1.374) | train episode acc 0.9825 | train cls acc 0.9099 | novel 5w1s 0.9606 5w5s 0.9860 | 63s\n"}
+,{"stream_name":"stdout","time":543.494864769,"data":"  [crop-base] epoch 4 step 0/107 loss 1.150 episode-acc 0.969\n"}
+,{"stream_name":"stdout","time":571.859777362,"data":"  [crop-base] epoch 4 step 50/107 loss 0.807 episode-acc 0.938\n"}
+,{"stream_name":"stdout","time":600.256565261,"data":"  [crop-base] epoch 4 step 100/107 loss 0.153 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":616.072615895,"data":"[crop-base] epoch 4/12 | loss 0.7594 (proto 0.043, arc 0.717) | train episode acc 0.9912 | train cls acc 0.9556 | novel 5w1s 0.9613 5w5s 0.9873 | 62s\n"}
+,{"stream_name":"stdout","time":617.882062768,"data":"  [crop-base] epoch 5 step 0/107 loss 0.096 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":646.267189102,"data":"  [crop-base] epoch 5 step 50/107 loss 0.761 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":674.658793332,"data":"  [crop-base] epoch 5 step 100/107 loss 0.407 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":690.514601089,"data":"[crop-base] epoch 5/12 | loss 0.5162 (proto 0.030, arc 0.487) | train episode acc 0.9947 | train cls acc 0.9705 | novel 5w1s 0.9558 5w5s 0.9861 | 62s\n"}
+,{"stream_name":"stdout","time":692.009641226,"data":"  [crop-base] epoch 6 step 0/107 loss 1.049 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":720.417988159,"data":"  [crop-base] epoch 6 step 50/107 loss 0.174 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":748.824603461,"data":"  [crop-base] epoch 6 step 100/107 loss 0.381 episode-acc 0.969\n"}
+,{"stream_name":"stdout","time":764.566226496,"data":"[crop-base] epoch 6/12 | loss 0.3110 (proto 0.017, arc 0.294) | train episode acc 0.9974 | train cls acc 0.9828 | novel 5w1s 0.9564 5w5s 0.9867 | 62s\n"}
+,{"stream_name":"stdout","time":766.009148655,"data":"  [crop-base] epoch 7 step 0/107 loss 0.029 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":794.418812011,"data":"  [crop-base] epoch 7 step 50/107 loss 0.250 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":822.810569633,"data":"  [crop-base] epoch 7 step 100/107 loss 0.167 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":838.62969579,"data":"[crop-base] epoch 7/12 | loss 0.1788 (proto 0.010, arc 0.169) | train episode acc 0.9991 | train cls acc 0.9928 | novel 5w1s 0.9544 5w5s 0.9852 | 62s\n"}
+,{"stream_name":"stdout","time":840.101391378,"data":"  [crop-base] epoch 8 step 0/107 loss 0.387 episode-acc 0.969\n"}
+,{"stream_name":"stdout","time":868.479427982,"data":"  [crop-base] epoch 8 step 50/107 loss 0.094 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":896.84258338,"data":"  [crop-base] epoch 8 step 100/107 loss 0.046 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":912.833868814,"data":"[crop-base] epoch 8/12 | loss 0.1396 (proto 0.013, arc 0.127) | train episode acc 0.9977 | train cls acc 0.9937 | novel 5w1s 0.9577 5w5s 0.9861 | 62s\n"}
+,{"stream_name":"stdout","time":914.317882693,"data":"  [crop-base] epoch 9 step 0/107 loss 0.051 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":942.674223539,"data":"  [crop-base] epoch 9 step 50/107 loss 0.027 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":971.059778944,"data":"  [crop-base] epoch 9 step 100/107 loss 0.193 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":986.809739862,"data":"[crop-base] epoch 9/12 | loss 0.0680 (proto 0.006, arc 0.061) | train episode acc 0.9994 | train cls acc 0.9981 | novel 5w1s 0.9564 5w5s 0.9852 | 62s\n"}
+,{"stream_name":"stdout","time":988.315680827,"data":"  [crop-base] epoch 10 step 0/107 loss 0.045 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":1016.653219574,"data":"  [crop-base] epoch 10 step 50/107 loss 0.039 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":1045.023258976,"data":"  [crop-base] epoch 10 step 100/107 loss 0.011 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":1060.85385736,"data":"[crop-base] epoch 10/12 | loss 0.0502 (proto 0.006, arc 0.045) | train episode acc 0.9997 | train cls acc 0.9988 | novel 5w1s 0.9549 5w5s 0.9852 | 62s\n"}
+,{"stream_name":"stdout","time":1062.264009979,"data":"  [crop-base] epoch 11 step 0/107 loss 0.039 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":1090.543695068,"data":"  [crop-base] epoch 11 step 50/107 loss 0.088 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":1118.914422407,"data":"  [crop-base] epoch 11 step 100/107 loss 0.013 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":1134.752441593,"data":"[crop-base] epoch 11/12 | loss 0.0400 (proto 0.005, arc 0.035) | train episode acc 0.9997 | train cls acc 0.9988 | novel 5w1s 0.9552 5w5s 0.9854 | 62s\n"}
+,{"stream_name":"stdout","time":1136.233348662,"data":"  [crop-base] epoch 12 step 0/107 loss 0.006 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":1164.528001844,"data":"  [crop-base] epoch 12 step 50/107 loss 0.030 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":1192.920770139,"data":"  [crop-base] epoch 12 step 100/107 loss 0.013 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":1208.551636837,"data":"[crop-base] epoch 12/12 | loss 0.0336 (proto 0.005, arc 0.028) | train episode acc 0.9994 | train cls acc 0.9994 | novel 5w1s 0.9546 5w5s 0.9853 | 62s\n"}
+,{"stream_name":"stdout","time":1383.649151392,"data":"saved /kaggle/working/models/bird_fewshot_crop_base.pt\n"}
+,{"stream_name":"stdout","time":1383.649192512,"data":"[crop-base] base-class val acc 0.9240 | NOVEL 5w1s 0.9577±0.0039 5w5s 0.9868±0.0015 | novel 48-way 0.9470 | threshold {'threshold': 0.275, 'sim_accuracy': 0.898, 'argmax_acc_when_match_present': 0.9613333333333334, 'gallery_size': 5}\n"}
+,{"stream_name":"stdout","time":1386.906888531,"data":"  [crop-all] epoch 1 step 0/142 loss 12.872 episode-acc 0.938\n"}
+,{"stream_name":"stdout","time":1415.273428366,"data":"  [crop-all] epoch 1 step 50/142 loss 5.212 episode-acc 0.938\n"}
+,{"stream_name":"stdout","time":1443.636808502,"data":"  [crop-all] epoch 1 step 100/142 loss 5.266 episode-acc 0.938\n"}
+,{"stream_name":"stdout","time":1467.126444492,"data":"[crop-all] epoch 1/12 | loss 6.4447 (proto 0.158, arc 6.287) | train episode acc 0.9529 | train cls acc 0.5369 | 82s\n"}
+,{"stream_name":"stdout","time":1468.608820717,"data":"  [crop-all] epoch 2 step 0/142 loss 5.435 episode-acc 0.938\n"}
+,{"stream_name":"stdout","time":1496.981632352,"data":"  [crop-all] epoch 2 step 50/142 loss 2.016 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":1525.387849894,"data":"  [crop-all] epoch 2 step 100/142 loss 0.295 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":1548.867192913,"data":"[crop-all] epoch 2/12 | loss 2.2104 (proto 0.104, arc 2.106) | train episode acc 0.9745 | train cls acc 0.8663 | 82s\n"}
+,{"stream_name":"stdout","time":1550.315667727,"data":"  [crop-all] epoch 3 step 0/142 loss 2.285 episode-acc 0.969\n"}
+,{"stream_name":"stdout","time":1578.697930691,"data":"  [crop-all] epoch 3 step 50/142 loss 0.999 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":1607.08378734,"data":"  [crop-all] epoch 3 step 100/142 loss 1.013 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":1630.561814152,"data":"[crop-all] epoch 3/12 | loss 1.2741 (proto 0.058, arc 1.216) | train episode acc 0.9883 | train cls acc 0.9235 | 82s\n"}
+,{"stream_name":"stdout","time":1632.056149624,"data":"  [crop-all] epoch 4 step 0/142 loss 1.150 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":1660.440257644,"data":"  [crop-all] epoch 4 step 50/142 loss 1.228 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":1688.837176893,"data":"  [crop-all] epoch 4 step 100/142 loss 1.242 episode-acc 0.969\n"}
+,{"stream_name":"stdout","time":1712.288082969,"data":"[crop-all] epoch 4/12 | loss 0.9416 (proto 0.047, arc 0.894) | train episode acc 0.9897 | train cls acc 0.9469 | 82s\n"}
+,{"stream_name":"stdout","time":1713.821197908,"data":"  [crop-all] epoch 5 step 0/142 loss 0.649 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":1742.236172448,"data":"  [crop-all] epoch 5 step 50/142 loss 1.371 episode-acc 0.969\n"}
+,{"stream_name":"stdout","time":1770.603278264,"data":"  [crop-all] epoch 5 step 100/142 loss 0.462 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":1794.098621668,"data":"[crop-all] epoch 5/12 | loss 0.5846 (proto 0.027, arc 0.558) | train episode acc 0.9941 | train cls acc 0.9676 | 82s\n"}
+,{"stream_name":"stdout","time":1795.637605743,"data":"  [crop-all] epoch 6 step 0/142 loss 0.105 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":1824.028929495,"data":"  [crop-all] epoch 6 step 50/142 loss 0.852 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":1852.405391858,"data":"  [crop-all] epoch 6 step 100/142 loss 0.235 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":1875.9016578,"data":"[crop-all] epoch 6/12 | loss 0.3865 (proto 0.018, arc 0.368) | train episode acc 0.9971 | train cls acc 0.9802 | 82s\n"}
+,{"stream_name":"stdout","time":1877.375072406,"data":"  [crop-all] epoch 7 step 0/142 loss 0.106 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":1905.760860064,"data":"  [crop-all] epoch 7 step 50/142 loss 0.115 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":1934.148273107,"data":"  [crop-all] epoch 7 step 100/142 loss 0.107 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":1957.650439683,"data":"[crop-all] epoch 7/12 | loss 0.2312 (proto 0.011, arc 0.221) | train episode acc 0.9982 | train cls acc 0.9891 | 82s\n"}
+,{"stream_name":"stdout","time":1959.068636734,"data":"  [crop-all] epoch 8 step 0/142 loss 0.012 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":1987.449110968,"data":"  [crop-all] epoch 8 step 50/142 loss 0.096 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":2015.853944141,"data":"  [crop-all] epoch 8 step 100/142 loss 0.171 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":2039.308294198,"data":"[crop-all] epoch 8/12 | loss 0.1566 (proto 0.010, arc 0.146) | train episode acc 0.9980 | train cls acc 0.9933 | 82s\n"}
+,{"stream_name":"stdout","time":2040.839817806,"data":"  [crop-all] epoch 9 step 0/142 loss 0.242 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":2069.245221314,"data":"  [crop-all] epoch 9 step 50/142 loss 0.028 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":2097.61605864,"data":"  [crop-all] epoch 9 step 100/142 loss 0.070 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":2121.104410641,"data":"[crop-all] epoch 9/12 | loss 0.0980 (proto 0.008, arc 0.090) | train episode acc 0.9993 | train cls acc 0.9963 | 82s\n"}
+,{"stream_name":"stdout","time":2122.569905832,"data":"  [crop-all] epoch 10 step 0/142 loss 0.015 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":2150.983461843,"data":"  [crop-all] epoch 10 step 50/142 loss 0.051 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":2179.368060861,"data":"  [crop-all] epoch 10 step 100/142 loss 0.026 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":2202.849394936,"data":"[crop-all] epoch 10/12 | loss 0.0588 (proto 0.006, arc 0.053) | train episode acc 0.9996 | train cls acc 0.9988 | 82s\n"}
+,{"stream_name":"stdout","time":2204.323242891,"data":"  [crop-all] epoch 11 step 0/142 loss 0.052 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":2232.702939585,"data":"  [crop-all] epoch 11 step 50/142 loss 0.016 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":2261.065377654,"data":"  [crop-all] epoch 11 step 100/142 loss 0.031 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":2284.571128867,"data":"[crop-all] epoch 11/12 | loss 0.0467 (proto 0.005, arc 0.041) | train episode acc 0.9993 | train cls acc 0.9991 | 82s\n"}
+,{"stream_name":"stdout","time":2286.013682832,"data":"  [crop-all] epoch 12 step 0/142 loss 0.018 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":2314.393051132,"data":"  [crop-all] epoch 12 step 50/142 loss 0.037 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":2342.794367807,"data":"  [crop-all] epoch 12 step 100/142 loss 0.013 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":2366.139576436,"data":"[crop-all] epoch 12/12 | loss 0.0489 (proto 0.005, arc 0.044) | train episode acc 0.9996 | train cls acc 0.9982 | 82s\n"}
+,{"stream_name":"stdout","time":2453.198495682,"data":"saved /kaggle/working/models/bird_fewshot_crop_all.pt\n"}
+,{"stream_name":"stdout","time":2453.198527397,"data":"[crop] 195-way validation accuracy (prototypes from training images): top-1 0.9244 top-5 0.9791\n"}
+,{"stream_name":"stdout","time":2453.19853348,"data":"==================================================================================================== \n"}
+,{"stream_name":"stdout","time":2453.198539225,"data":"Experiment: seg\n"}
+,{"stream_name":"stdout","time":2453.198544008,"data":"====================================================================================================\n"}
+,{"stream_name":"stdout","time":2542.270400537,"data":"[seg-base] epoch 0 (pretrained backbone features): novel 5-way 1-shot 0.9478 | 5-shot 0.9828\n"}
+,{"stream_name":"stdout","time":2549.486683247,"data":"  [seg-base] epoch 1 step 0/107 loss 12.355 episode-acc 0.844\n"}
+,{"stream_name":"stdout","time":2607.662913145,"data":"  [seg-base] epoch 1 step 50/107 loss 5.923 episode-acc 0.969\n"}
+,{"stream_name":"stdout","time":2653.319174268,"data":"  [seg-base] epoch 1 step 100/107 loss 3.476 episode-acc 0.875\n"}
+,{"stream_name":"stdout","time":2677.230747088,"data":"[seg-base] epoch 1/12 | loss 6.7666 (proto 0.248, arc 6.518) | train episode acc 0.9252 | train cls acc 0.5117 | novel 5w1s 0.9434 5w5s 0.9834 | 115s\n"}
+,{"stream_name":"stdout","time":2680.39581904,"data":"  [seg-base] epoch 2 step 0/107 loss 4.132 episode-acc 0.969\n"}
+,{"stream_name":"stdout","time":2715.973025137,"data":"  [seg-base] epoch 2 step 50/107 loss 2.781 episode-acc 0.969\n"}
+,{"stream_name":"stdout","time":2748.342396452,"data":"  [seg-base] epoch 2 step 100/107 loss 1.864 episode-acc 0.938\n"}
+,{"stream_name":"stdout","time":2771.13269403,"data":"[seg-base] epoch 2/12 | loss 2.6431 (proto 0.154, arc 2.489) | train episode acc 0.9591 | train cls acc 0.8389 | novel 5w1s 0.9384 5w5s 0.9812 | 75s\n"}
+,{"stream_name":"stdout","time":2774.039653909,"data":"  [seg-base] epoch 3 step 0/107 loss 1.033 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":2803.569555118,"data":"  [seg-base] epoch 3 step 50/107 loss 1.515 episode-acc 0.938\n"}
+,{"stream_name":"stdout","time":2832.126560506,"data":"  [seg-base] epoch 3 step 100/107 loss 1.999 episode-acc 0.938\n"}
+,{"stream_name":"stdout","time":2855.058151615,"data":"[seg-base] epoch 3/12 | loss 1.8972 (proto 0.115, arc 1.783) | train episode acc 0.9688 | train cls acc 0.8819 | novel 5w1s 0.9400 5w5s 0.9814 | 65s\n"}
+,{"stream_name":"stdout","time":2857.358498102,"data":"  [seg-base] epoch 4 step 0/107 loss 1.809 episode-acc 0.969\n"}
+,{"stream_name":"stdout","time":2886.69591465,"data":"  [seg-base] epoch 4 step 50/107 loss 1.010 episode-acc 0.938\n"}
+,{"stream_name":"stdout","time":2914.947505484,"data":"  [seg-base] epoch 4 step 100/107 loss 0.356 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":2937.710691436,"data":"[seg-base] epoch 4/12 | loss 1.2798 (proto 0.082, arc 1.198) | train episode acc 0.9801 | train cls acc 0.9235 | novel 5w1s 0.9430 5w5s 0.9834 | 63s\n"}
+,{"stream_name":"stdout","time":2940.05579616,"data":"  [seg-base] epoch 5 step 0/107 loss 0.251 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":2969.222100412,"data":"  [seg-base] epoch 5 step 50/107 loss 0.873 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":2997.558454686,"data":"  [seg-base] epoch 5 step 100/107 loss 0.826 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":3020.120113508,"data":"[seg-base] epoch 5/12 | loss 0.9932 (proto 0.066, arc 0.927) | train episode acc 0.9834 | train cls acc 0.9423 | novel 5w1s 0.9388 5w5s 0.9804 | 63s\n"}
+,{"stream_name":"stdout","time":3022.352325927,"data":"  [seg-base] epoch 6 step 0/107 loss 1.127 episode-acc 0.969\n"}
+,{"stream_name":"stdout","time":3051.327983136,"data":"  [seg-base] epoch 6 step 50/107 loss 0.752 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":3079.915374413,"data":"  [seg-base] epoch 6 step 100/107 loss 0.148 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":3102.637365779,"data":"[seg-base] epoch 6/12 | loss 0.7410 (proto 0.046, arc 0.695) | train episode acc 0.9886 | train cls acc 0.9563 | novel 5w1s 0.9370 5w5s 0.9804 | 63s\n"}
+,{"stream_name":"stdout","time":3104.820216519,"data":"  [seg-base] epoch 7 step 0/107 loss 0.272 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":3133.667823822,"data":"  [seg-base] epoch 7 step 50/107 loss 0.259 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":3162.265513806,"data":"  [seg-base] epoch 7 step 100/107 loss 0.430 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":3184.834475161,"data":"[seg-base] epoch 7/12 | loss 0.4877 (proto 0.025, arc 0.462) | train episode acc 0.9962 | train cls acc 0.9727 | novel 5w1s 0.9330 5w5s 0.9792 | 63s\n"}
+,{"stream_name":"stdout","time":3187.015637042,"data":"  [seg-base] epoch 8 step 0/107 loss 0.703 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":3215.87635281,"data":"  [seg-base] epoch 8 step 50/107 loss 0.321 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":3244.491663985,"data":"  [seg-base] epoch 8 step 100/107 loss 0.059 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":3267.116813995,"data":"[seg-base] epoch 8/12 | loss 0.3580 (proto 0.023, arc 0.335) | train episode acc 0.9950 | train cls acc 0.9815 | novel 5w1s 0.9337 5w5s 0.9792 | 63s\n"}
+,{"stream_name":"stdout","time":3269.265553343,"data":"  [seg-base] epoch 9 step 0/107 loss 0.223 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":3298.181370106,"data":"  [seg-base] epoch 9 step 50/107 loss 0.341 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":3326.692602191,"data":"  [seg-base] epoch 9 step 100/107 loss 0.860 episode-acc 0.969\n"}
+,{"stream_name":"stdout","time":3349.325444473,"data":"[seg-base] epoch 9/12 | loss 0.2652 (proto 0.019, arc 0.246) | train episode acc 0.9968 | train cls acc 0.9877 | novel 5w1s 0.9339 5w5s 0.9791 | 63s\n"}
+,{"stream_name":"stdout","time":3351.532680897,"data":"  [seg-base] epoch 10 step 0/107 loss 0.220 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":3380.566804135,"data":"  [seg-base] epoch 10 step 50/107 loss 0.182 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":3409.137312545,"data":"  [seg-base] epoch 10 step 100/107 loss 0.166 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":3431.833613312,"data":"[seg-base] epoch 10/12 | loss 0.2136 (proto 0.016, arc 0.197) | train episode acc 0.9968 | train cls acc 0.9909 | novel 5w1s 0.9332 5w5s 0.9784 | 63s\n"}
+,{"stream_name":"stdout","time":3433.906896081,"data":"  [seg-base] epoch 11 step 0/107 loss 0.333 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":3463.191636722,"data":"  [seg-base] epoch 11 step 50/107 loss 0.212 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":3491.778523038,"data":"  [seg-base] epoch 11 step 100/107 loss 0.048 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":3514.793294061,"data":"[seg-base] epoch 11/12 | loss 0.1683 (proto 0.013, arc 0.155) | train episode acc 0.9982 | train cls acc 0.9923 | novel 5w1s 0.9327 5w5s 0.9781 | 63s\n"}
+,{"stream_name":"stdout","time":3516.978920652,"data":"  [seg-base] epoch 12 step 0/107 loss 0.166 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":3546.096565317,"data":"  [seg-base] epoch 12 step 50/107 loss 0.161 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":3574.576029646,"data":"  [seg-base] epoch 12 step 100/107 loss 0.123 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":3597.121417287,"data":"[seg-base] epoch 12/12 | loss 0.1450 (proto 0.012, arc 0.133) | train episode acc 0.9974 | train cls acc 0.9952 | novel 5w1s 0.9326 5w5s 0.9779 | 63s\n"}
+,{"stream_name":"stdout","time":3743.205722485,"data":"saved /kaggle/working/models/bird_fewshot_seg_base.pt\n"}
+,{"stream_name":"stdout","time":3743.205765163,"data":"[seg-base] base-class val acc 0.9101 | NOVEL 5w1s 0.9382±0.0047 5w5s 0.9805±0.0019 | novel 48-way 0.9329 | threshold {'threshold': 0.29, 'sim_accuracy': 0.876, 'argmax_acc_when_match_present': 0.944, 'gallery_size': 5}\n"}
+,{"stream_name":"stdout","time":3747.249019429,"data":"  [seg-all] epoch 1 step 0/142 loss 12.704 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":3775.610113745,"data":"  [seg-all] epoch 1 step 50/142 loss 5.865 episode-acc 0.875\n"}
+,{"stream_name":"stdout","time":3803.878860236,"data":"  [seg-all] epoch 1 step 100/142 loss 5.367 episode-acc 0.906\n"}
+,{"stream_name":"stdout","time":3827.41168588,"data":"[seg-all] epoch 1/12 | loss 7.0495 (proto 0.252, arc 6.797) | train episode acc 0.9318 | train cls acc 0.4882 | 83s\n"}
+,{"stream_name":"stdout","time":3829.549432716,"data":"  [seg-all] epoch 2 step 0/142 loss 5.369 episode-acc 0.875\n"}
+,{"stream_name":"stdout","time":3857.958446864,"data":"  [seg-all] epoch 2 step 50/142 loss 3.475 episode-acc 0.969\n"}
+,{"stream_name":"stdout","time":3886.327784987,"data":"  [seg-all] epoch 2 step 100/142 loss 0.914 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":3909.844143332,"data":"[seg-all] epoch 2/12 | loss 2.9458 (proto 0.157, arc 2.789) | train episode acc 0.9599 | train cls acc 0.8140 | 82s\n"}
+,{"stream_name":"stdout","time":3911.883821597,"data":"  [seg-all] epoch 3 step 0/142 loss 3.173 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":3940.318451545,"data":"  [seg-all] epoch 3 step 50/142 loss 1.030 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":3968.690084775,"data":"  [seg-all] epoch 3 step 100/142 loss 1.306 episode-acc 0.938\n"}
+,{"stream_name":"stdout","time":3992.182256166,"data":"[seg-all] epoch 3/12 | loss 1.7939 (proto 0.105, arc 1.689) | train episode acc 0.9740 | train cls acc 0.8901 | 82s\n"}
+,{"stream_name":"stdout","time":3994.288934041,"data":"  [seg-all] epoch 4 step 0/142 loss 1.053 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":4022.808439642,"data":"  [seg-all] epoch 4 step 50/142 loss 1.893 episode-acc 0.969\n"}
+,{"stream_name":"stdout","time":4051.164166003,"data":"  [seg-all] epoch 4 step 100/142 loss 1.531 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":4074.662712893,"data":"[seg-all] epoch 4/12 | loss 1.4411 (proto 0.077, arc 1.364) | train episode acc 0.9784 | train cls acc 0.9148 | 82s\n"}
+,{"stream_name":"stdout","time":4076.809003486,"data":"  [seg-all] epoch 5 step 0/142 loss 0.990 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":4105.227928838,"data":"  [seg-all] epoch 5 step 50/142 loss 1.509 episode-acc 0.969\n"}
+,{"stream_name":"stdout","time":4133.580523245,"data":"  [seg-all] epoch 5 step 100/142 loss 0.849 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":4157.091738767,"data":"[seg-all] epoch 5/12 | loss 1.0265 (proto 0.055, arc 0.971) | train episode acc 0.9839 | train cls acc 0.9410 | 82s\n"}
+,{"stream_name":"stdout","time":4159.302587043,"data":"  [seg-all] epoch 6 step 0/142 loss 0.633 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":4187.682739057,"data":"  [seg-all] epoch 6 step 50/142 loss 1.470 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":4216.022986586,"data":"  [seg-all] epoch 6 step 100/142 loss 0.408 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":4239.535899684,"data":"[seg-all] epoch 6/12 | loss 0.7977 (proto 0.039, arc 0.758) | train episode acc 0.9899 | train cls acc 0.9537 | 82s\n"}
+,{"stream_name":"stdout","time":4241.721329272,"data":"  [seg-all] epoch 7 step 0/142 loss 0.669 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":4270.097267674,"data":"  [seg-all] epoch 7 step 50/142 loss 0.358 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":4298.462696665,"data":"  [seg-all] epoch 7 step 100/142 loss 0.252 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":4321.974534969,"data":"[seg-all] epoch 7/12 | loss 0.5374 (proto 0.028, arc 0.509) | train episode acc 0.9932 | train cls acc 0.9723 | 82s\n"}
+,{"stream_name":"stdout","time":4324.018750556,"data":"  [seg-all] epoch 8 step 0/142 loss 0.227 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":4352.416398619,"data":"  [seg-all] epoch 8 step 50/142 loss 0.403 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":4380.783806001,"data":"  [seg-all] epoch 8 step 100/142 loss 0.648 episode-acc 0.969\n"}
+,{"stream_name":"stdout","time":4404.271577526,"data":"[seg-all] epoch 8/12 | loss 0.4238 (proto 0.026, arc 0.398) | train episode acc 0.9947 | train cls acc 0.9782 | 82s\n"}
+,{"stream_name":"stdout","time":4406.3879132,"data":"  [seg-all] epoch 9 step 0/142 loss 0.653 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":4434.795150705,"data":"  [seg-all] epoch 9 step 50/142 loss 0.219 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":4463.128660841,"data":"  [seg-all] epoch 9 step 100/142 loss 0.184 episode-acc 0.969\n"}
+,{"stream_name":"stdout","time":4486.642199362,"data":"[seg-all] epoch 9/12 | loss 0.3170 (proto 0.020, arc 0.297) | train episode acc 0.9963 | train cls acc 0.9856 | 82s\n"}
+,{"stream_name":"stdout","time":4488.741172249,"data":"  [seg-all] epoch 10 step 0/142 loss 0.194 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":4517.090929508,"data":"  [seg-all] epoch 10 step 50/142 loss 0.137 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":4545.451914788,"data":"  [seg-all] epoch 10 step 100/142 loss 0.189 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":4568.950386418,"data":"[seg-all] epoch 10/12 | loss 0.2352 (proto 0.018, arc 0.218) | train episode acc 0.9963 | train cls acc 0.9890 | 82s\n"}
+,{"stream_name":"stdout","time":4571.163148652,"data":"  [seg-all] epoch 11 step 0/142 loss 0.201 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":4599.433249091,"data":"  [seg-all] epoch 11 step 50/142 loss 0.286 episode-acc 0.969\n"}
+,{"stream_name":"stdout","time":4627.757519537,"data":"  [seg-all] epoch 11 step 100/142 loss 0.205 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":4651.273355875,"data":"[seg-all] epoch 11/12 | loss 0.2046 (proto 0.015, arc 0.190) | train episode acc 0.9971 | train cls acc 0.9914 | 82s\n"}
+,{"stream_name":"stdout","time":4653.331365655,"data":"  [seg-all] epoch 12 step 0/142 loss 0.075 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":4681.657492165,"data":"  [seg-all] epoch 12 step 50/142 loss 0.089 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":4709.988596159,"data":"  [seg-all] epoch 12 step 100/142 loss 0.030 episode-acc 1.000\n"}
+,{"stream_name":"stdout","time":4733.166235942,"data":"[seg-all] epoch 12/12 | loss 0.1883 (proto 0.012, arc 0.177) | train episode acc 0.9976 | train cls acc 0.9920 | 82s\n"}
+,{"stream_name":"stdout","time":4822.088745367,"data":"saved /kaggle/working/models/bird_fewshot_seg_all.pt\n"}
+,{"stream_name":"stdout","time":4822.088783386,"data":"[seg] 195-way validation accuracy (prototypes from training images): top-1 0.9066 top-5 0.9765\n"}
+,{"stream_name":"stdout","time":4822.926731597,"data":"saved /kaggle/working/models/bird_fewshot_thresholds.json\n"}
+,{"stream_name":"stdout","time":4858.790176287,"data":"detector: /kaggle/input/notebooks/minagergessamaan/vision-3/models/bird_detector_yolo.pt | segmenter: None\n"}
+,{"stream_name":"stdout","time":4860.300188081,"data":"Installing ultralytics ...\n"}
+,{"stream_name":"stdout","time":4865.499155925,"data":"Creating new Ultralytics Settings v0.0.8 file ✅ \n"}
+,{"stream_name":"stdout","time":4865.499183183,"data":"View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'\n"}
+,{"stream_name":"stdout","time":4865.499190079,"data":"Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings\n"}
+,{"stream_name":"stdout","time":4927.80859513,"data":"[crop] 195-way validation accuracy with predicted boxes: 0.9253\n"}
+,{"stream_name":"stdout","time":4927.808626662,"data":"skip seg: model not found\n"}
+,{"stream_name":"stdout","time":4937.996498786,"data":"saved /kaggle/working/results/bird_fewshot.json\n"}
+,{"stream_name":"stderr","time":4944.778435867,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":4944.778465682,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":4944.940852032,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":4944.940879112,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":4945.738696837,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":4945.919280767,"data":"[NbConvertApp] Writing 4821268 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":4948.487238276,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":4949.319680539,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":4949.319707019,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":4949.319855429,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":4949.320094763,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":4949.320278388,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":4949.320474501,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":4949.321265159,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":4949.321903154,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":4949.322195335,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":4949.322488357,"data":"[NbConvertApp] Writing 590999 bytes to __results__.html\n"}
+]

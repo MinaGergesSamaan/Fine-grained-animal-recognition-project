@@ -1,0 +1,13 @@
+# data and trained models are too large for GitHub (see README -> "Data and models")
+Dataset/
+Dataset.zip
+models/
+*.pt
+*.pth
+*.safetensors
+kaggle_outputs/
+outputs/
+discussion/
+__pycache__/
+.ipynb_checkpoints/
+*.zip

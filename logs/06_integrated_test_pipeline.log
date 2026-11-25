@@ -1,0 +1,58 @@
+[{"stream_name":"stderr","time":7.635504737,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.635591826,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.635599378,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.6356038139999995,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.195116414,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.195150395,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.195155101,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.195160192,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":17.995426583,"data":"Kaggle=True  Colab=False  smoke_test=False\n"}
+,{"stream_name":"stdout","time":17.99546179,"data":"Dataset root : /kaggle/input/datasets/minagergessamaan/vision-dataset\n"}
+,{"stream_name":"stdout","time":17.995466397,"data":"Outputs      : /kaggle/working\n"}
+,{"stream_name":"stdout","time":17.995469821,"data":"Torch 2.11.0+cu130 | device: cuda | GPU: Tesla T4 x2\n"}
+,{"stream_name":"stdout","time":40.67281228,"data":"split    train   val\n"}
+,{"stream_name":"stdout","time":40.672844581,"data":"species             \n"}
+,{"stream_name":"stdout","time":40.672849615,"data":"bird      9129  2302\n"}
+,{"stream_name":"stdout","time":40.672853189,"data":"cat       1369   345\n"}
+,{"stream_name":"stdout","time":40.672858189,"data":"dog       3300   819\n"}
+,{"stream_name":"stdout","time":64.865197285,"data":"stage1_classifier.pt             \u003c- /kaggle/input/notebooks/minagergessamaan/vision-1/models/stage1_classifier.pt\n"}
+,{"stream_name":"stdout","time":80.789370314,"data":"segmentation_segformer.pt        \u003c- /kaggle/input/notebooks/minagergessamaan/vision-2/models/segmentation_segformer.pt\n"}
+,{"stream_name":"stdout","time":110.549938213,"data":"bird_detector_yolo.pt            \u003c- /kaggle/input/notebooks/minagergessamaan/vision-3/models/bird_detector_yolo.pt\n"}
+,{"stream_name":"stdout","time":110.549976425,"data":"Installing ultralytics ...\n"}
+,{"stream_name":"stdout","time":114.507498058,"data":"Creating new Ultralytics Settings v0.0.8 file ✅ \n"}
+,{"stream_name":"stdout","time":114.507537611,"data":"View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'\n"}
+,{"stream_name":"stdout","time":114.50754358,"data":"Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings\n"}
+,{"stream_name":"stdout","time":129.240811463,"data":"bird_fewshot_crop_all.pt         \u003c- /kaggle/input/notebooks/minagergessamaan/vision-4/models/bird_fewshot_crop_all.pt\n"}
+,{"stream_name":"stdout","time":145.982322545,"data":"bird_fewshot_seg_all.pt          \u003c- /kaggle/input/notebooks/minagergessamaan/vision-4/models/bird_fewshot_seg_all.pt\n"}
+,{"stream_name":"stdout","time":162.841067521,"data":"catdog_classifier_seg.pt         \u003c- /kaggle/input/notebooks/minagergessamaan/vision-5/models/catdog_classifier_seg.pt\n"}
+,{"stream_name":"stdout","time":184.814475477,"data":"models loaded in 135s\n"}
+,{"stream_name":"stdout","time":184.853632921,"data":"0 test images in ''\n"}
+,{"stream_name":"stdout","time":184.867296244,"data":"no results to show\n"}
+,{"stream_name":"stdout","time":193.875498119,"data":"0/3466 images, 9s\n"}
+,{"stream_name":"stdout","time":250.760234708,"data":"200/3466 images, 66s\n"}
+,{"stream_name":"stdout","time":305.057461838,"data":"400/3466 images, 120s\n"}
+,{"stream_name":"stdout","time":359.546399687,"data":"600/3466 images, 175s\n"}
+,{"stream_name":"stdout","time":413.161821279,"data":"800/3466 images, 228s\n"}
+,{"stream_name":"stdout","time":467.249640573,"data":"1000/3466 images, 282s\n"}
+,{"stream_name":"stdout","time":521.212163224,"data":"1200/3466 images, 336s\n"}
+,{"stream_name":"stdout","time":575.220952448,"data":"1400/3466 images, 390s\n"}
+,{"stream_name":"stdout","time":629.864945812,"data":"1600/3466 images, 445s\n"}
+,{"stream_name":"stdout","time":684.184197389,"data":"1800/3466 images, 499s\n"}
+,{"stream_name":"stdout","time":738.483277428,"data":"2000/3466 images, 554s\n"}
+,{"stream_name":"stdout","time":793.160596737,"data":"2200/3466 images, 608s\n"}
+,{"stream_name":"stdout","time":846.705427898,"data":"2400/3466 images, 662s\n"}
+,{"stream_name":"stdout","time":898.442486798,"data":"2600/3466 images, 714s\n"}
+,{"stream_name":"stdout","time":949.861349044,"data":"2800/3466 images, 765s\n"}
+,{"stream_name":"stdout","time":1001.32148415,"data":"3000/3466 images, 816s\n"}
+,{"stream_name":"stdout","time":1052.594419851,"data":"3200/3466 images, 868s\n"}
+,{"stream_name":"stdout","time":1103.804448858,"data":"3400/3466 images, 919s\n"}
+,{"stream_name":"stdout","time":1120.537935972,"data":"saved /kaggle/working/results/pipeline_validation_summary.json\n"}
+,{"stream_name":"stderr","time":1126.363722155,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1126.363770998,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1126.504235435,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1126.504259746,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1127.238663476,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1127.320178504,"data":"[NbConvertApp] Writing 44347 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1129.799766594,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1130.417186521,"data":"[NbConvertApp] Writing 427095 bytes to __results__.html\n"}
+]

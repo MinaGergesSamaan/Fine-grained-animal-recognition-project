@@ -1,0 +1,12 @@
+torch
+torchvision
+timm
+transformers
+ultralytics
+opencv-python
+pillow
+numpy
+pandas
+matplotlib
+scikit-learn
+ipykernel

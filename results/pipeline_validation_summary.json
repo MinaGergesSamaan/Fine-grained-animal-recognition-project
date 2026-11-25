@@ -1,0 +1,14 @@
+{
+  "n_images": 3466,
+  "stage1_acc": 0.9997114829774957,
+  "end_to_end_subclass_acc_all": 0.9425851125216388,
+  "bird_subclass_acc_fused": 0.924847958297133,
+  "bird_subclass_acc_detection_input": 0.924847958297133,
+  "bird_subclass_acc_segmentation_input": 0.9000868809730669,
+  "catdog_breed_acc_segmentation_input": 0.9776632302405498,
+  "mean_time_ms_per_image": 269.873042775246,
+  "catdog_breed_acc_original_input": 0.9819587628865979,
+  "end_to_end_acc_bird": 0.924847958297133,
+  "end_to_end_acc_cat": 0.9652173913043478,
+  "end_to_end_acc_dog": 0.9829059829059829
+}

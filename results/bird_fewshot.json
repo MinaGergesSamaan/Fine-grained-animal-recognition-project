@@ -1,0 +1,638 @@
+{
+  "backbone": "vit_base_patch14_dinov2.lvd142m",
+  "img_size": 224,
+  "episode": "16-way, 2 support + 2 query per class",
+  "epochs": 12,
+  "n_base_classes": 147,
+  "n_novel_classes": 48,
+  "novel_classes": [
+    "American_Three_toed_Woodpecker",
+    "Baltimore_Oriole",
+    "Black_and_white_Warbler",
+    "Black_billed_Cuckoo",
+    "Black_footed_Albatross",
+    "Black_Tern",
+    "Blue_Jay",
+    "Brewer_Blackbird",
+    "Brown_Thrasher",
+    "Cerulean_Warbler",
+    "Crested_Auklet",
+    "Dark_eyed_Junco",
+    "Forsters_Tern",
+    "Fox_Sparrow",
+    "Frigatebird",
+    "Gadwall",
+    "Grasshopper_Sparrow",
+    "Gray_crowned_Rosy_Finch",
+    "Green_Violetear",
+    "Heermann_Gull",
+    "Horned_Puffin",
+    "House_Wren",
+    "Indigo_Bunting",
+    "Le_Conte_Sparrow",
+    "Mangrove_Cuckoo",
+    "Marsh_Wren",
+    "Mockingbird",
+    "Myrtle_Warbler",
+    "Nighthawk",
+    "Northern_Flicker",
+    "Northern_Fulmar",
+    "Orange_crowned_Warbler",
+    "Orchard_Oriole",
+    "Palm_Warbler",
+    "Pine_Warbler",
+    "Prothonotary_Warbler",
+    "Red_faced_Cormorant",
+    "Ruby_throated_Hummingbird",
+    "Sage_Thrasher",
+    "Scarlet_Tanager",
+    "Song_Sparrow",
+    "Swainson_Warbler",
+    "Tennessee_Warbler",
+    "Tree_Sparrow",
+    "Vermilion_Flycatcher",
+    "White_necked_Raven",
+    "Yellow_billed_Cuckoo",
+    "Yellow_headed_Blackbird"
+  ],
+  "results": {
+    "crop": {
+      "pretrained_novel_5w1s": 0.9774444444444444,
+      "pretrained_novel_5w1s_ci": 0.0036016937533616205,
+      "pretrained_novel_5w5s": 0.9921333333333333,
+      "pretrained_novel_5w5s_ci": 0.001301677289092143,
+      "history_base": [
+        {
+          "epoch": 0,
+          "novel_5w1s": 0.9777777777777779,
+          "novel_5w5s": 0.9920444444444445
+        },
+        {
+          "epoch": 1,
+          "loss": 6.166928289092589,
+          "proto_loss": 0.15495415334807378,
+          "arc_loss": 6.011974167600971,
+          "episode_acc": 0.951518691588785,
+          "train_acc": 0.547751168224299,
+          "epoch_time_s": 171.55242538452148,
+          "novel_5w1s": 0.9690666666666667,
+          "novel_5w5s": 0.9892
+        },
+        {
+          "epoch": 2,
+          "loss": 2.048011257687462,
+          "proto_loss": 0.09826946438716672,
+          "arc_loss": 1.9497417983050658,
+          "episode_acc": 0.9748831775700935,
+          "train_acc": 0.877482476635514,
+          "epoch_time_s": 81.45840525627136,
+          "novel_5w1s": 0.9600888888888888,
+          "novel_5w5s": 0.9867555555555555
+        },
+        {
+          "epoch": 3,
+          "loss": 1.4496789353194637,
+          "proto_loss": 0.07521363129299656,
+          "arc_loss": 1.374465302329197,
+          "episode_acc": 0.9824766355140186,
+          "train_acc": 0.9099007009345794,
+          "epoch_time_s": 62.78386330604553,
+          "novel_5w1s": 0.9605777777777779,
+          "novel_5w5s": 0.9859999999999999
+        },
+        {
+          "epoch": 4,
+          "loss": 0.7594410180001059,
+          "proto_loss": 0.04260821571512687,
+          "arc_loss": 0.7168328026744807,
+          "episode_acc": 0.9912383177570093,
+          "train_acc": 0.955607476635514,
+          "epoch_time_s": 62.09122085571289,
+          "novel_5w1s": 0.9612888888888889,
+          "novel_5w5s": 0.9873333333333331
+        },
+        {
+          "epoch": 5,
+          "loss": 0.5162161292734547,
+          "proto_loss": 0.029623004760175386,
+          "arc_loss": 0.4865931263106449,
+          "episode_acc": 0.9947429906542056,
+          "train_acc": 0.9705023364485982,
+          "epoch_time_s": 62.204578161239624,
+          "novel_5w1s": 0.9558222222222222,
+          "novel_5w5s": 0.9860888888888888
+        },
+        {
+          "epoch": 6,
+          "loss": 0.3109769551170485,
+          "proto_loss": 0.01725237972155283,
+          "arc_loss": 0.29372457575888555,
+          "episode_acc": 0.9973714953271028,
+          "train_acc": 0.982768691588785,
+          "epoch_time_s": 61.93076229095459,
+          "novel_5w1s": 0.9564444444444443,
+          "novel_5w5s": 0.9867111111111111
+        },
+        {
+          "epoch": 7,
+          "loss": 0.17879010303485615,
+          "proto_loss": 0.010214006677313455,
+          "arc_loss": 0.16857609661104522,
+          "episode_acc": 0.999123831775701,
+          "train_acc": 0.9928446261682243,
+          "epoch_time_s": 61.854119300842285,
+          "novel_5w1s": 0.9543555555555556,
+          "novel_5w5s": 0.9852
+        },
+        {
+          "epoch": 8,
+          "loss": 0.13962690886458226,
+          "proto_loss": 0.012950875697370235,
+          "arc_loss": 0.12667603293329338,
+          "episode_acc": 0.9976635514018691,
+          "train_acc": 0.9937207943925234,
+          "epoch_time_s": 61.82550597190857,
+          "novel_5w1s": 0.9576888888888887,
+          "novel_5w5s": 0.9861333333333334
+        },
+        {
+          "epoch": 9,
+          "loss": 0.06795481000983408,
+          "proto_loss": 0.006484708193881071,
+          "arc_loss": 0.0614701015613625,
+          "episode_acc": 0.9994158878504673,
+          "train_acc": 0.9981016355140186,
+          "epoch_time_s": 61.82884240150452,
+          "novel_5w1s": 0.9563555555555555,
+          "novel_5w5s": 0.9851999999999999
+        },
+        {
+          "epoch": 10,
+          "loss": 0.05022047921823703,
+          "proto_loss": 0.00562944400089436,
+          "arc_loss": 0.04459103507807948,
+          "episode_acc": 0.9997079439252337,
+          "train_acc": 0.9988317757009346,
+          "epoch_time_s": 61.83664155006409,
+          "novel_5w1s": 0.9549333333333334,
+          "novel_5w5s": 0.9852444444444446
+        },
+        {
+          "epoch": 11,
+          "loss": 0.04003206193534153,
+          "proto_loss": 0.0047250852580660975,
+          "arc_loss": 0.035306976801306705,
+          "episode_acc": 0.9997079439252337,
+          "train_acc": 0.9988317757009346,
+          "epoch_time_s": 61.67351412773132,
+          "novel_5w1s": 0.9552444444444445,
+          "novel_5w5s": 0.9853777777777778
+        },
+        {
+          "epoch": 12,
+          "loss": 0.03356732431337864,
+          "proto_loss": 0.005212251250370989,
+          "arc_loss": 0.02835507290198459,
+          "episode_acc": 0.9994158878504673,
+          "train_acc": 0.9994158878504673,
+          "epoch_time_s": 61.78946495056152,
+          "novel_5w1s": 0.9546222222222221,
+          "novel_5w5s": 0.9852888888888888
+        }
+      ],
+      "train_time_base_min": 16.996537280082702,
+      "embed_ms_per_image": 13.03952450035188,
+      "base_train_proto_acc": 0.9992738890502468,
+      "base_val_proto_acc": 0.923963133640553,
+      "novel_allway_proto_acc": 0.9469964664310954,
+      "novel_5w1s": 0.9577111111111113,
+      "novel_5w1s_ci": 0.003867703495046732,
+      "novel_5w5s": 0.9867777777777779,
+      "novel_5w5s_ci": 0.0015119226470077692,
+      "val_200way_acc_base_model": 0.9057341442224153,
+      "val_200way_top5_base_model": 0.9813205907906168,
+      "calibration": {
+        "threshold": 0.275,
+        "sim_accuracy": 0.898,
+        "argmax_acc_when_match_present": 0.9613333333333334,
+        "gallery_size": 5
+      },
+      "history_all": [
+        {
+          "epoch": 1,
+          "loss": 6.44474820184036,
+          "proto_loss": 0.15813433218248923,
+          "arc_loss": 6.286613879908978,
+          "episode_acc": 0.9529049295774648,
+          "train_acc": 0.5368617957746479,
+          "epoch_time_s": 81.9860167503357
+        },
+        {
+          "epoch": 2,
+          "loss": 2.2103727539660225,
+          "proto_loss": 0.10411349169805016,
+          "arc_loss": 2.1062592673049845,
+          "episode_acc": 0.9744718309859155,
+          "train_acc": 0.8663072183098591,
+          "epoch_time_s": 81.74487042427063
+        },
+        {
+          "epoch": 3,
+          "loss": 1.274051735938435,
+          "proto_loss": 0.057806736389568576,
+          "arc_loss": 1.21624500189029,
+          "episode_acc": 0.9883362676056338,
+          "train_acc": 0.9235255281690141,
+          "epoch_time_s": 81.67631649971008
+        },
+        {
+          "epoch": 4,
+          "loss": 0.9416019105365578,
+          "proto_loss": 0.04736617475446366,
+          "arc_loss": 0.894235738146473,
+          "episode_acc": 0.9896566901408451,
+          "train_acc": 0.9468529929577465,
+          "epoch_time_s": 81.74249315261841
+        },
+        {
+          "epoch": 5,
+          "loss": 0.5846336652380479,
+          "proto_loss": 0.02662175894767361,
+          "arc_loss": 0.5580119077693408,
+          "episode_acc": 0.9940580985915493,
+          "train_acc": 0.967649647887324,
+          "epoch_time_s": 81.80102968215942
+        },
+        {
+          "epoch": 6,
+          "loss": 0.38651528320944223,
+          "proto_loss": 0.01840069400012152,
+          "arc_loss": 0.3681145896151347,
+          "episode_acc": 0.9971390845070423,
+          "train_acc": 0.980193661971831,
+          "epoch_time_s": 81.81234288215637
+        },
+        {
+          "epoch": 7,
+          "loss": 0.23117379432308002,
+          "proto_loss": 0.010519567162985586,
+          "arc_loss": 0.22065422775774773,
+          "episode_acc": 0.9982394366197183,
+          "train_acc": 0.989106514084507,
+          "epoch_time_s": 81.73287439346313
+        },
+        {
+          "epoch": 8,
+          "loss": 0.15658310344967413,
+          "proto_loss": 0.010160290082739535,
+          "arc_loss": 0.14642281318739267,
+          "episode_acc": 0.9980193661971831,
+          "train_acc": 0.993287852112676,
+          "epoch_time_s": 81.67190027236938
+        },
+        {
+          "epoch": 9,
+          "loss": 0.09802210755961042,
+          "proto_loss": 0.00753741365288463,
+          "arc_loss": 0.09048469375792734,
+          "episode_acc": 0.9993397887323944,
+          "train_acc": 0.9962588028169014,
+          "epoch_time_s": 81.76758241653442
+        },
+        {
+          "epoch": 10,
+          "loss": 0.05875933482508424,
+          "proto_loss": 0.005571741381624032,
+          "arc_loss": 0.05318759372916965,
+          "episode_acc": 0.9995598591549296,
+          "train_acc": 0.9987896126760564,
+          "epoch_time_s": 81.77069854736328
+        },
+        {
+          "epoch": 11,
+          "loss": 0.04665801418013871,
+          "proto_loss": 0.005217998896472969,
+          "arc_loss": 0.0414400152357059,
+          "episode_acc": 0.9993397887323944,
+          "train_acc": 0.9991197183098591,
+          "epoch_time_s": 81.70805287361145
+        },
+        {
+          "epoch": 12,
+          "loss": 0.048910243262890986,
+          "proto_loss": 0.0047109433553102886,
+          "arc_loss": 0.044199299969067664,
+          "episode_acc": 0.9995598591549296,
+          "train_acc": 0.9982394366197183,
+          "epoch_time_s": 81.70630097389221
+        }
+      ],
+      "train_time_all_min": 16.352260975042977,
+      "train_200way_acc": 0.9979187205608501,
+      "val_200way_acc": 0.9244135534317984,
+      "val_200way_top5": 0.9791485664639444
+    },
+    "seg": {
+      "pretrained_novel_5w1s": 0.9503555555555556,
+      "pretrained_novel_5w1s_ci": 0.0049366092885521065,
+      "pretrained_novel_5w5s": 0.9827111111111111,
+      "pretrained_novel_5w5s_ci": 0.002037912888933347,
+      "history_base": [
+        {
+          "epoch": 0,
+          "novel_5w1s": 0.9477777777777777,
+          "novel_5w5s": 0.9827555555555557
+        },
+        {
+          "epoch": 1,
+          "loss": 6.766593095298125,
+          "proto_loss": 0.2481843647764665,
+          "arc_loss": 6.518408750819269,
+          "episode_acc": 0.9252336448598131,
+          "train_acc": 0.5116822429906542,
+          "epoch_time_s": 115.29487705230713,
+          "novel_5w1s": 0.9434222222222224,
+          "novel_5w5s": 0.9834222222222221
+        },
+        {
+          "epoch": 2,
+          "loss": 2.643110474136388,
+          "proto_loss": 0.15449118387894095,
+          "arc_loss": 2.488619273511049,
+          "episode_acc": 0.9591121495327103,
+          "train_acc": 0.8389310747663551,
+          "epoch_time_s": 74.69002032279968,
+          "novel_5w1s": 0.9383555555555555,
+          "novel_5w5s": 0.9812444444444445
+        },
+        {
+          "epoch": 3,
+          "loss": 1.8972041222536675,
+          "proto_loss": 0.11460359169118037,
+          "arc_loss": 1.78260052594069,
+          "episode_acc": 0.96875,
+          "train_acc": 0.8818633177570093,
+          "epoch_time_s": 64.54593300819397,
+          "novel_5w1s": 0.9399555555555555,
+          "novel_5w5s": 0.9813777777777777
+        },
+        {
+          "epoch": 4,
+          "loss": 1.279794743127912,
+          "proto_loss": 0.08162275164727574,
+          "arc_loss": 1.1981719874333,
+          "episode_acc": 0.9801401869158879,
+          "train_acc": 0.923481308411215,
+          "epoch_time_s": 63.4329628944397,
+          "novel_5w1s": 0.9430222222222221,
+          "novel_5w5s": 0.9833777777777777
+        },
+        {
+          "epoch": 5,
+          "loss": 0.9932126043555892,
+          "proto_loss": 0.06613143477762971,
+          "arc_loss": 0.9270811700653807,
+          "episode_acc": 0.9833528037383178,
+          "train_acc": 0.9423189252336449,
+          "epoch_time_s": 63.3705108165741,
+          "novel_5w1s": 0.9388444444444444,
+          "novel_5w5s": 0.9804
+        },
+        {
+          "epoch": 6,
+          "loss": 0.7409649580438561,
+          "proto_loss": 0.04608091174529117,
+          "arc_loss": 0.6948840436395084,
+          "episode_acc": 0.9886098130841121,
+          "train_acc": 0.9563376168224299,
+          "epoch_time_s": 63.305524826049805,
+          "novel_5w1s": 0.9369777777777779,
+          "novel_5w5s": 0.9804444444444445
+        },
+        {
+          "epoch": 7,
+          "loss": 0.48769240255389257,
+          "proto_loss": 0.025362722945582367,
+          "arc_loss": 0.46232968161457055,
+          "episode_acc": 0.9962032710280374,
+          "train_acc": 0.9726927570093458,
+          "epoch_time_s": 63.152644634246826,
+          "novel_5w1s": 0.9330222222222221,
+          "novel_5w5s": 0.9791555555555556
+        },
+        {
+          "epoch": 8,
+          "loss": 0.35801143888558185,
+          "proto_loss": 0.023202445044695773,
+          "arc_loss": 0.33480899495499156,
+          "episode_acc": 0.9950350467289719,
+          "train_acc": 0.9814544392523364,
+          "epoch_time_s": 63.186163663864136,
+          "novel_5w1s": 0.9337333333333333,
+          "novel_5w5s": 0.9792
+        },
+        {
+          "epoch": 9,
+          "loss": 0.2652060423986377,
+          "proto_loss": 0.01919425082627997,
+          "arc_loss": 0.24601179307378898,
+          "episode_acc": 0.9967873831775701,
+          "train_acc": 0.9877336448598131,
+          "epoch_time_s": 63.116888761520386,
+          "novel_5w1s": 0.9339111111111109,
+          "novel_5w5s": 0.9790666666666665
+        },
+        {
+          "epoch": 10,
+          "loss": 0.21362601956961869,
+          "proto_loss": 0.016347771593169354,
+          "arc_loss": 0.197278247345413,
+          "episode_acc": 0.9967873831775701,
+          "train_acc": 0.990946261682243,
+          "epoch_time_s": 63.3320209980011,
+          "novel_5w1s": 0.9331555555555555,
+          "novel_5w5s": 0.9783555555555555
+        },
+        {
+          "epoch": 11,
+          "loss": 0.16833329279950568,
+          "proto_loss": 0.013068115545401925,
+          "arc_loss": 0.15526517664265133,
+          "episode_acc": 0.9982476635514018,
+          "train_acc": 0.9922605140186916,
+          "epoch_time_s": 63.466408491134644,
+          "novel_5w1s": 0.9327111111111109,
+          "novel_5w5s": 0.9781333333333333
+        },
+        {
+          "epoch": 12,
+          "loss": 0.1450060985320918,
+          "proto_loss": 0.012173170157464518,
+          "arc_loss": 0.13283292890448017,
+          "episode_acc": 0.9973714953271028,
+          "train_acc": 0.9951810747663551,
+          "epoch_time_s": 63.29055094718933,
+          "novel_5w1s": 0.9326222222222221,
+          "novel_5w5s": 0.9778666666666666
+        }
+      ],
+      "train_time_base_min": 17.579437760512032,
+      "embed_ms_per_image": 10.399086103488553,
+      "base_train_proto_acc": 0.996514667441185,
+      "base_val_proto_acc": 0.9101382488479263,
+      "novel_allway_proto_acc": 0.9328621908127208,
+      "novel_5w1s": 0.9382444444444445,
+      "novel_5w1s_ci": 0.0047176112472484015,
+      "novel_5w5s": 0.9804666666666666,
+      "novel_5w5s_ci": 0.0019131080553917855,
+      "val_200way_acc_base_model": 0.8805386620330148,
+      "val_200way_top5_base_model": 0.976107732406603,
+      "calibration": {
+        "threshold": 0.29,
+        "sim_accuracy": 0.876,
+        "argmax_acc_when_match_present": 0.944,
+        "gallery_size": 5
+      },
+      "history_all": [
+        {
+          "epoch": 1,
+          "loss": 7.049537494149007,
+          "proto_loss": 0.2522750873590859,
+          "arc_loss": 6.797262381499921,
+          "episode_acc": 0.9317781690140845,
+          "train_acc": 0.4882262323943662,
+          "epoch_time_s": 82.69337248802185
+        },
+        {
+          "epoch": 2,
+          "loss": 2.9458193426400845,
+          "proto_loss": 0.156906200913896,
+          "arc_loss": 2.7889131278219357,
+          "episode_acc": 0.9599471830985915,
+          "train_acc": 0.8140404929577465,
+          "epoch_time_s": 82.43495893478394
+        },
+        {
+          "epoch": 3,
+          "loss": 1.7938947860203998,
+          "proto_loss": 0.10488620281062076,
+          "arc_loss": 1.6890085815963611,
+          "episode_acc": 0.9740316901408451,
+          "train_acc": 0.890074823943662,
+          "epoch_time_s": 82.34619808197021
+        },
+        {
+          "epoch": 4,
+          "loss": 1.4411357521591053,
+          "proto_loss": 0.07724601762946433,
+          "arc_loss": 1.3638897399667282,
+          "episode_acc": 0.9784330985915493,
+          "train_acc": 0.9148327464788732,
+          "epoch_time_s": 82.47477960586548
+        },
+        {
+          "epoch": 5,
+          "loss": 1.0264610013281796,
+          "proto_loss": 0.05513727289139175,
+          "arc_loss": 0.97132373003053,
+          "episode_acc": 0.9839348591549296,
+          "train_acc": 0.9410211267605634,
+          "epoch_time_s": 82.42925953865051
+        },
+        {
+          "epoch": 6,
+          "loss": 0.7976617285273444,
+          "proto_loss": 0.03930614440387089,
+          "arc_loss": 0.758355581319668,
+          "episode_acc": 0.9898767605633803,
+          "train_acc": 0.953675176056338,
+          "epoch_time_s": 82.44662404060364
+        },
+        {
+          "epoch": 7,
+          "loss": 0.5373991952658119,
+          "proto_loss": 0.028026827414270858,
+          "arc_loss": 0.5093723687959809,
+          "episode_acc": 0.9931778169014085,
+          "train_acc": 0.9722711267605634,
+          "epoch_time_s": 82.41998267173767
+        },
+        {
+          "epoch": 8,
+          "loss": 0.4238436237030046,
+          "proto_loss": 0.026180421325220714,
+          "arc_loss": 0.39766320087750195,
+          "episode_acc": 0.9947183098591549,
+          "train_acc": 0.9782130281690141,
+          "epoch_time_s": 82.31570744514465
+        },
+        {
+          "epoch": 9,
+          "loss": 0.3170063090838597,
+          "proto_loss": 0.020436453467405493,
+          "arc_loss": 0.29656985521473933,
+          "episode_acc": 0.9962588028169014,
+          "train_acc": 0.9855853873239436,
+          "epoch_time_s": 82.34941554069519
+        },
+        {
+          "epoch": 10,
+          "loss": 0.23524073903566936,
+          "proto_loss": 0.017577855322267334,
+          "arc_loss": 0.21766288339776893,
+          "episode_acc": 0.9962588028169014,
+          "train_acc": 0.9889964788732394,
+          "epoch_time_s": 82.32365322113037
+        },
+        {
+          "epoch": 11,
+          "loss": 0.20464418895385214,
+          "proto_loss": 0.014592948158986499,
+          "arc_loss": 0.19005124089570427,
+          "episode_acc": 0.9971390845070423,
+          "train_acc": 0.9914172535211268,
+          "epoch_time_s": 82.32474541664124
+        },
+        {
+          "epoch": 12,
+          "loss": 0.18834466092340962,
+          "proto_loss": 0.011526227580271924,
+          "arc_loss": 0.1768184338997997,
+          "episode_acc": 0.9975792253521126,
+          "train_acc": 0.9919674295774648,
+          "epoch_time_s": 82.00571894645691
+        }
+      ],
+      "train_time_all_min": 16.476324971516927,
+      "train_200way_acc": 0.9938657027056633,
+      "val_200way_acc": 0.9066029539530843,
+      "val_200way_top5": 0.9765421372719374
+    }
+  },
+  "thresholds": {
+    "crop": {
+      "threshold": 0.275,
+      "sim_accuracy": 0.898,
+      "argmax_acc_when_match_present": 0.9613333333333334,
+      "gallery_size": 5
+    },
+    "seg": {
+      "threshold": 0.29,
+      "sim_accuracy": 0.876,
+      "argmax_acc_when_match_present": 0.944,
+      "gallery_size": 5
+    },
+    "fused": {
+      "threshold": 0.31,
+      "sim_accuracy": 0.9073333333333333,
+      "argmax_acc_when_match_present": 0.9633333333333334,
+      "gallery_size": 5
+    }
+  },
+  "predicted_input_eval": {
+    "crop": {
+      "val_200way_acc_predicted_input": 0.9252823631624674,
+      "ms_per_image": 26.68424609637488
+    }
+  }
+}

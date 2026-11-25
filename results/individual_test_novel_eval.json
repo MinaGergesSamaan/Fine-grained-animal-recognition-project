@@ -1,0 +1,22 @@
+{
+  "comparison": {
+    "fine-tuned": {
+      "5way_1shot": 0.9622444444444445,
+      "5way_5shot": 0.9880666666666668,
+      "decision_acc_2fold": 0.8858333333333333,
+      "right_match_when_present_2fold": 0.958,
+      "no_match_when_absent_2fold": 0.8933333333333333,
+      "threshold_all_classes": 0.3125
+    },
+    "pretrained": {
+      "5way_1shot": 0.9746444444444444,
+      "5way_5shot": 0.9918444444444443,
+      "decision_acc_2fold": 0.8796666666666666,
+      "right_match_when_present_2fold": 0.9736666666666667,
+      "no_match_when_absent_2fold": 0.8453333333333333,
+      "threshold_all_classes": 0.445
+    }
+  },
+  "chosen": "fine-tuned",
+  "threshold": 0.3125
+}

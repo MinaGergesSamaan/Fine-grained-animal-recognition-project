@@ -1,0 +1,74 @@
+[{"stream_name":"stderr","time":8.248257238,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.248355773,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.248360753,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.248363576,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.874300833,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.874342592,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.874348422,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.874352187,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":18.970027251,"data":"Kaggle=True  Colab=False  smoke_test=False\n"}
+,{"stream_name":"stdout","time":18.970090358,"data":"Dataset root : /kaggle/input/datasets/minagergessamaan/vision-dataset\n"}
+,{"stream_name":"stdout","time":18.970096629,"data":"Outputs      : /kaggle/working\n"}
+,{"stream_name":"stdout","time":18.970101103,"data":"Torch 2.11.0+cu130 | device: cuda | GPU: Tesla T4 x2\n"}
+,{"stream_name":"stdout","time":47.047445661,"data":"split    train   val\n"}
+,{"stream_name":"stdout","time":47.047490635,"data":"species             \n"}
+,{"stream_name":"stdout","time":47.047496842,"data":"bird      9129  2302\n"}
+,{"stream_name":"stdout","time":47.047501911,"data":"cat       1369   345\n"}
+,{"stream_name":"stdout","time":47.047507292,"data":"dog       3300   819\n"}
+,{"stream_name":"stdout","time":130.182902755,"data":"Installing ultralytics ...\n"}
+,{"stream_name":"stdout","time":135.230501697,"data":"Creating new Ultralytics Settings v0.0.8 file ✅ \n"}
+,{"stream_name":"stdout","time":135.230537971,"data":"View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'\n"}
+,{"stream_name":"stdout","time":135.230546671,"data":"Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings\n"}
+,{"stream_name":"stdout","time":156.24666567,"data":"fine-tuned few-shot: bird_fewshot_crop_base.pt + bird_fewshot_seg_base.pt | detector: /kaggle/input/notebooks/minagergessamaan/vision-3/models/bird_detector_yolo.pt | segmentation input: True\n"}
+,{"stream_name":"stderr","time":157.311015801,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":157.311061931,"data":"\n"}
+,{"stream_name":"stderr","time":157.311067871,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":189.953767752,"data":"0/2809 images, 29s\n"}
+,{"stream_name":"stdout","time":286.033394522,"data":"640/2809 images, 125s\n"}
+,{"stream_name":"stdout","time":385.937183965,"data":"1280/2809 images, 225s\n"}
+,{"stream_name":"stdout","time":490.394025291,"data":"1920/2809 images, 329s\n"}
+,{"stream_name":"stdout","time":594.922460118,"data":"2560/2809 images, 434s\n"}
+,{"stream_name":"stdout","time":650.143341653,"data":"\n"}
+,{"stream_name":"stdout","time":650.143396786,"data":"Chosen embedding for unseen birds: fine-tuned | no-match threshold 0.3125\n"}
+,{"stream_name":"stdout","time":650.143425161,"data":"saved /kaggle/working/models/unseen_matcher.json\n"}
+,{"stream_name":"stdout","time":650.143429673,"data":"saved /kaggle/working/results/individual_test_novel_eval.json\n"}
+,{"stream_name":"stdout","time":650.525083722,"data":"No ANCHOR_PATH / GALLERY_DIR given -\u003e demo on bird classes held out from few-shot training (unseen).\n"}
+,{"stream_name":"stdout","time":650.525117237,"data":"\n"}
+,{"stream_name":"stdout","time":650.525121989,"data":"Demo 1: the anchor's category IS in the gallery (expected: Fox_Sparrow )\n"}
+,{"stream_name":"stdout","time":655.438764028,"data":"anchor: Fox_Sparrow_0116_115311.jpg\n"}
+,{"stream_name":"stdout","time":655.438808143,"data":"result: Fox_Sparrow\n"}
+,{"stream_name":"stdout","time":655.438815467,"data":"best similarity: 0.6531 (category 'Fox_Sparrow') | threshold 0.3125 | embedding: fine-tuned\n"}
+,{"stream_name":"stdout","time":655.438824131,"data":"\n"}
+,{"stream_name":"stdout","time":655.438850643,"data":"similarity per category:\n"}
+,{"stream_name":"stdout","time":655.438854827,"data":"  Fox_Sparrow: 0.6531\n"}
+,{"stream_name":"stdout","time":655.438858905,"data":"  Song_Sparrow: 0.5202\n"}
+,{"stream_name":"stdout","time":655.438862473,"data":"  Gadwall: -0.0100\n"}
+,{"stream_name":"stdout","time":655.438866083,"data":"  Indigo_Bunting: -0.0430\n"}
+,{"stream_name":"stdout","time":655.438870225,"data":"  Red_faced_Cormorant: -0.0498\n"}
+,{"stream_name":"stdout","time":655.438874465,"data":"(4.90s for 6 images)\n"}
+,{"stream_name":"stdout","time":656.387458339,"data":"\n"}
+,{"stream_name":"stdout","time":656.3874944,"data":"Demo 2: the anchor's category is NOT in the gallery (expected: no match)\n"}
+,{"stream_name":"stdout","time":656.9270506,"data":"anchor: Fox_Sparrow_0116_115311.jpg\n"}
+,{"stream_name":"stdout","time":656.92708678,"data":"result: Song_Sparrow\n"}
+,{"stream_name":"stdout","time":656.927091207,"data":"best similarity: 0.5202 (category 'Song_Sparrow') | threshold 0.3125 | embedding: fine-tuned\n"}
+,{"stream_name":"stdout","time":656.927095368,"data":"\n"}
+,{"stream_name":"stdout","time":656.927098887,"data":"similarity per category:\n"}
+,{"stream_name":"stdout","time":656.927102463,"data":"  Song_Sparrow: 0.5202\n"}
+,{"stream_name":"stdout","time":656.927106064,"data":"  Gadwall: -0.0100\n"}
+,{"stream_name":"stdout","time":656.927109615,"data":"  Indigo_Bunting: -0.0430\n"}
+,{"stream_name":"stdout","time":656.9271131,"data":"  Red_faced_Cormorant: -0.0498\n"}
+,{"stream_name":"stdout","time":656.927116671,"data":"  Mangrove_Cuckoo: -0.1011\n"}
+,{"stream_name":"stdout","time":656.927120261,"data":"(0.54s for 6 images)\n"}
+,{"stream_name":"stderr","time":664.144089976,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":664.144119555,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":664.307941381,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":664.307967655,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":665.1639367,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":665.277591169,"data":"[NbConvertApp] Writing 1856408 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":667.971628237,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":668.716579813,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":668.71662651,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":668.716955231,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":668.717482752,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":668.717972819,"data":"[NbConvertApp] Writing 476906 bytes to __results__.html\n"}
+]
