@@ -56,6 +56,13 @@ def pad_to_square(img, fill=0):
     w, h = img.size; s = max(w, h)
     out = Image.new("RGB", (s, s), (fill, fill, fill)); out.paste(img, ((s - w) // 2, (s - h) // 2)); return out
 def colorize_mask(class_map): return SEG_COLORS[np.clip(class_map, 0, len(SEG_COLORS) - 1)]
+SEG_CROP_MARGIN = 0.10
+def mask_bbox(mask):
+    ys, xs = np.where(mask)
+    return None if len(xs) == 0 else [xs.min(), ys.min(), xs.max() + 1, ys.max() + 1]
+def segmented_crop(img, mask, margin=SEG_CROP_MARGIN):
+    out = apply_mask(img, mask); b = mask_bbox(mask)
+    return crop_with_margin(out, b, margin) if b is not None else out
 def list_images(folder):
     return sorted(p for p in Path(folder).rglob("*") if p.suffix.lower() in IMG_EXTS) if Path(folder).is_dir() else []
 
@@ -137,6 +144,14 @@ def foreground_from_classmap(class_map, species):
         m = np.ones_like(class_map, dtype=bool)
     return m
 
+def species_cross_check(species, conf, class_map, min_conf=0.60):
+    """Integration of stage 1 and segmentation: if the classifier is unsure (prob < min_conf), use the animal that
+    covers most pixels of the segmentation mask instead."""
+    if conf >= min_conf:
+        return species
+    fg = class_map[class_map > 0]
+    return SEG_CLASSES[int(np.bincount(fg, minlength=len(SEG_CLASSES))[1:].argmax()) + 1] if fg.size else species
+
 # ---------- YOLO bird detector ----------
 def load_yolo(path):
     ensure_package("ultralytics")
@@ -179,13 +194,22 @@ def load_fewshot(path):
     m.load_state_dict(ck["state_dict"]); m.eval().to(DEVICE)
     return m, ck
 
-def fewshot_input(img, mode, box=None, mask=None, margin=0.1):
-    """Builds the few-shot model input: 'crop' -> detected/GT box crop, 'seg' -> black-background image."""
+def fewshot_input(img, mode, box=None, mask=None, margin=0.1, seg_crop=True):
+    """Builds the few-shot model input: 'crop' -> detected/GT box crop, 'seg' -> black-background image cropped around the bird."""
     if mode == "crop":
         img = crop_with_margin(img, box, margin) if box is not None else img
     else:
-        img = apply_mask(img, mask) if mask is not None else img
+        if mask is not None:   # v2 models: cropped around the bird; v1 models: full black-background image
+            img = segmented_crop(img, mask) if seg_crop else apply_mask(img, mask)
     return pad_to_square(img)
+
+def bird_scores(emb, ck):
+    """Similarity of embeddings to every bird class: cosine to the class prototypes, averaged with the cosine to the
+    trained classifier (ArcFace) weights when the notebook found that fusion more accurate."""
+    s = emb @ ck["prototypes"].t()
+    if ck.get("score_mode") == "proto+classifier" and ck.get("class_weights") is not None:
+        s = (s + emb @ F.normalize(ck["class_weights"].float(), dim=-1).t()) / 2
+    return s
 
 @torch.no_grad()
 def embed_images(model, img_size, imgs, batch_size=64, tta=True):
@@ -251,25 +275,26 @@ catdog, ck_catdog = load_catdog(paths["cat/dog classifier (seg)"])
 catdog_orig, ck_catdog_orig = load_catdog(paths["cat/dog classifier (orig)"]) if paths["cat/dog classifier (orig)"] else (None, None)
 THRESHOLD = json.load(open(paths["no-match thresholds"])).get("fused", {}).get("threshold", ck_ucrop.get("threshold", 0.5))
 UNSEEN_EMBEDDING = "fine-tuned"
-matcher_path = find_model("unseen_matcher.json")            # written by notebook 07 (fine-tuned vs pretrained comparison)
+UNSEEN_SETS = [(unseen_crop, unseen_seg, ck_ucrop["img_size"], ck_ucrop["crop_margin"], ck_useg.get("seg_crop", False))]   # (crop model, seg model, size, margin, cropped seg input)
+matcher_path = find_model("unseen_matcher.json")            # written by notebook 07 (fine-tuned / pretrained / ensemble)
 if matcher_path:
     matcher = json.load(open(matcher_path))
-    pre_path = find_model("unseen_pretrained_dinov2.pt")
-    if matcher["variant"] == "pretrained" and pre_path:
+    variant, pre_path = matcher["variant"], find_model("unseen_pretrained_dinov2.pt")
+    if variant in ("pretrained", "ensemble") and pre_path:
         ck_pre = torch.load(pre_path, map_location="cpu", weights_only=False)
         pre = timm.create_model(ck_pre["backbone"], pretrained=False, num_classes=0, img_size=ck_pre["img_size"])
         pre.load_state_dict(ck_pre["state_dict"])
         class _Embedder(nn.Module):
             def __init__(self, b): super().__init__(); self.b = b
             def forward(self, x): return F.normalize(self.b(x), dim=-1)
-        unseen_crop = unseen_seg = _Embedder(pre).eval().to(DEVICE)
-        ck_ucrop = ck_useg = {"img_size": ck_pre["img_size"], "crop_margin": ck_pre["crop_margin"]}
-        UNSEEN_EMBEDDING = "pretrained"
-        THRESHOLD = matcher["threshold"]
-    elif matcher["variant"] == "fine-tuned":
+        pre_emb = _Embedder(pre).eval().to(DEVICE)
+        pre_set = (pre_emb, pre_emb, ck_pre["img_size"], ck_pre["crop_margin"], ck_pre.get("seg_crop", False))
+        UNSEEN_SETS = [pre_set] if variant == "pretrained" else UNSEEN_SETS + [pre_set]
+        UNSEEN_EMBEDDING, THRESHOLD = variant, matcher["threshold"]
+    elif variant == "fine-tuned":
         THRESHOLD = matcher["threshold"]
     else:
-        print("WARNING: unseen_matcher.json says 'pretrained' but unseen_pretrained_dinov2.pt is missing -> using fine-tuned models")
+        print(f"WARNING: unseen_matcher.json says '{variant}' but unseen_pretrained_dinov2.pt is missing -> using fine-tuned models")
 BIRD_CLASSES = ck_crop["proto_classes"]
 print(f"all models loaded in {time.time() - t0:.0f}s | unseen-bird embedding: {UNSEEN_EMBEDDING} | no-match threshold {THRESHOLD:.3f}")
 
@@ -280,15 +305,16 @@ def run_pipeline(path, out_dir):
     t0 = time.time(); img = load_rgb(path); stem = Path(path).stem
     species, sp_conf = predict_stage1(stage1, stage1_tf, stage1_classes, img)
     class_map = predict_seg_masks(seg_model, seg_size, [img])[0]
+    species = species_cross_check(species, sp_conf, class_map)
     Image.fromarray(colorize_mask(class_map)).save(out_dir / f"{stem}_segmentation.png")
     out = {"image": Path(path).name, "species": species, "species_conf": round(sp_conf, 4)}
     if species == "bird":
         det = detect_birds(yolo, [img])[0]
         box = det[:4] if det is not None and det[4] >= DETECTION_MIN_CONF else None
         x_crop = fewshot_input(img, "crop", box=box, margin=ck_crop["crop_margin"])
-        x_seg = fewshot_input(img, "seg", mask=foreground_from_classmap(class_map, "bird"))
-        s_det = (embed_images(bird_crop, ck_crop["img_size"], [x_crop]) @ ck_crop["prototypes"].t())[0]
-        s_seg = (embed_images(bird_seg, ck_seg["img_size"], [x_seg]) @ ck_seg["prototypes"].t())[0]
+        x_seg = fewshot_input(img, "seg", mask=foreground_from_classmap(class_map, "bird"), seg_crop=ck_seg.get("seg_crop", False))
+        s_det = bird_scores(embed_images(bird_crop, ck_crop["img_size"], [x_crop]), ck_crop)[0]
+        s_seg = bird_scores(embed_images(bird_seg, ck_seg["img_size"], [x_seg]), ck_seg)[0]
         s_fused = (s_det + s_seg) / 2
         out.update(subclass=BIRD_CLASSES[int(s_fused.argmax())], subclass_detection=BIRD_CLASSES[int(s_det.argmax())],
                    subclass_segmentation=BIRD_CLASSES[int(s_seg.argmax())])
@@ -302,12 +328,14 @@ def run_pipeline(path, out_dir):
             d.text((5, 5), "no bird detected", fill=(255, 0, 0))
         vis.save(out_dir / f"{stem}_detection.jpg", quality=95)
     else:
-        x_seg = apply_mask(img, foreground_from_classmap(class_map, species))
+        fg = foreground_from_classmap(class_map, species)
+        x_seg = segmented_crop(img, fg) if ck_catdog.get("seg_crop") else apply_mask(img, fg)   # same input as in training
         probs = predict_catdog(catdog, ck_catdog, [x_seg], [species])[0]
         out.update(subclass=ck_catdog["classes"][int(probs.argmax())])
         if catdog_orig is not None:
             po = predict_catdog(catdog_orig, ck_catdog_orig, [img], [species])[0]
             out["subclass_original_model"] = ck_catdog_orig["classes"][int(po.argmax())]
+            out["subclass_fused_orig_seg"] = ck_catdog["classes"][int((probs + po).argmax())]   # integration of both models
         lines = [species, out["subclass"]]
     (out_dir / f"{stem}.txt").write_text("\n".join(lines) + "\n")
     out["time_ms"] = round(1000 * (time.time() - t0))
@@ -343,11 +371,14 @@ def part1_pipeline():
 def embed_unseen(paths_):
     imgs = [load_rgb(p) for p in paths_]
     boxes = detect_birds(yolo, imgs)
-    crops = [fewshot_input(im, "crop", box=b[:4] if b and b[4] >= 0.1 else None, margin=ck_ucrop["crop_margin"]) for im, b in zip(imgs, boxes)]
     maps = predict_seg_masks(seg_model, seg_size, imgs)
-    segs = [fewshot_input(im, "seg", mask=foreground_from_classmap(cm, "bird")) for im, cm in zip(imgs, maps)]
-    e = torch.cat([embed_images(unseen_crop, ck_ucrop["img_size"], crops), embed_images(unseen_seg, ck_useg["img_size"], segs)], dim=1)
-    return F.normalize(e, dim=-1), crops          # dot product = mean of the two cosine similarities
+    parts, vis = [], None
+    for m_crop, m_seg, size, margin, seg_crop in UNSEEN_SETS:      # one set, or two for the ensemble
+        crops = [fewshot_input(im, "crop", box=b[:4] if b and b[4] >= 0.1 else None, margin=margin) for im, b in zip(imgs, boxes)]
+        segs = [fewshot_input(im, "seg", mask=foreground_from_classmap(cm, "bird"), seg_crop=seg_crop) for im, cm in zip(imgs, maps)]
+        e = torch.cat([embed_images(m_crop, size, crops), embed_images(m_seg, size, segs)], dim=1)
+        parts.append(F.normalize(e, dim=-1)); vis = vis or crops
+    return F.normalize(torch.cat(parts, dim=1), dim=-1), vis   # dot product = mean of all cosine similarities
 
 def part2_unseen_birds():
     anchors = list_images(ANCHOR_DIR)

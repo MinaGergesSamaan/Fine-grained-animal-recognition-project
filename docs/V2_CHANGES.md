@@ -1,0 +1,40 @@
+# v2: what changed and how to run it
+
+## Upgrades
+
+| Notebook | v1 | v2 | Why |
+|---|---|---|---|
+| 01 Stage 1 | ConvNeXt-T, 224 | same model + **Grad-CAM** | already 99.97 %; Grad-CAM shows the model looks at the animal |
+| 02 Segmentation | SegFormer-B2, 384 px, 15 epochs, 1 GPU | **512 px**, 16 epochs, **both GPUs**, **Seg-Grad-CAM** | finer masks, especially at the edges of small birds |
+| 03 Detection | YOLO11-s, 512 px, 40 epochs | **YOLO11-m, 640 px**, 50 epochs | tighter boxes (better localisation) feed better crops to the bird model |
+| 04 Bird few-shot | 224 px, 12 epochs, uniform LR, full-frame segmented input | **336 px**, 15 epochs, **layer-wise LR decay**, both GPUs, **segmented bird cropped around its mask**, **prototype + classifier score fusion** (kept only if better on validation), **Grad-CAM** | bird species differ in small details; the segmented bird used to be tiny in the frame |
+| 05 Cat/dog | 224 px, 10 epochs, full-frame segmented input | **336 px**, 15 epochs, layer-wise LR decay, both GPUs, **cropped segmented input**, **Grad-CAM** | higher resolution, animal fills the frame |
+| 06 Pipeline | | **stage-1 × segmentation cross-check** (if the classifier is unsure, the animal covering most mask pixels decides), score fusion, cat/dog **original+segmented fused** accuracy reported | model integration |
+| 07 Unseen birds | fine-tuned vs pretrained | + **ensemble** of fine-tuned and pretrained embeddings (3 options compared, best kept) | model integration for unseen species |
+| 08 Discussion | | supports every option above; works with v1 **and** v2 model files (each model file records which input it was trained on) | safe on discussion day |
+
+Unchanged on purpose: the train/validation split (results stay comparable with v1), the 48 held-out bird species, the output formats.
+
+## Run plan on Kaggle (≈ 11-13 GPU hours in total)
+
+Use **Accelerator: GPU T4 x2** for 01-07 (v2 trains on both GPUs) and **Internet: On**.
+Update each existing Kaggle notebook with **File → Import Notebook** (Kaggle keeps the v1 runs as older versions).
+
+| Step | Notebook | Inputs besides the dataset | Approx. time |
+|---|---|---|---|
+| 1 | 02 segmentation | none | 2.5-3.5 h |
+| 1 | 03 detection (in parallel) | none | 2.5-3 h |
+| 2 | 04 bird few-shot: two copies in parallel, one with `EXPERIMENTS = ["crop"]`, one with `["seg"]` | outputs of 02 and 03 | 2-3 h each |
+| 3 | 05 cat/dog | output of 02 | 1-1.5 h |
+| 3 | 01 stage 1 (optional: only adds Grad-CAM) | none | 15 min |
+| 4 | 06 pipeline | outputs of 01, 02, 03, 04 (both copies), 05 | 20-30 min |
+| 4 | 07 unseen birds | outputs of 02, 03, 04 (both copies) | 40-60 min |
+
+If 04 runs as two copies, each saves its own `bird_fewshot_thresholds.json`. That doesn't matter: notebook 07
+re-calibrates the threshold and saves `unseen_matcher.json`, which is what the discussion script uses.
+
+## After the runs
+
+1. Back up the v1 models: rename `models\` to `models_v1\`, and create a new empty `models\`.
+2. Download the outputs (`kaggle kernels output ...`) and copy the new model files into `models\`.
+3. Run notebook 08 / `discussion_test.py` once as a check.

@@ -4,8 +4,10 @@ Computer Vision course project (Fall 2026). The system takes an image, recognise
 then recognises the **fine-grained subclass**: one of 195 bird species, 9 cat breeds or 21 dog breeds.
 It also matches **new, unseen bird species** to a reference image with few-shot learning.
 
-> **Status: v1 (first complete trial).** Every part of the project description is implemented and trained, and the
-> results below are measured on held-out validation images. A v2 with accuracy upgrades is in progress.
+> **Status: v2 branch (code ready, training pending).** The results below are still the **v1** results.
+> v2 upgrades: higher resolution (336-512 px), YOLO11-m, layer-wise learning-rate decay, both Kaggle GPUs,
+> segmented inputs cropped around the animal, prototype+classifier fusion, stage-1 × segmentation cross-check,
+> an ensemble for unseen birds, and Grad-CAM explainability. Details and run plan: [`docs/V2_CHANGES.md`](docs/V2_CHANGES.md).
 
 ---
 
@@ -77,6 +79,7 @@ All numbers come from [`results/`](results), and the plots are in [`figures/`](f
 | [`logs/`](logs) | Kaggle training logs of notebooks 04-07 |
 | [`examples/`](examples) | example pipeline outputs and unseen-bird matching results |
 | [`docs/HOW_TO_RUN.md`](docs/HOW_TO_RUN.md) | step-by-step: Kaggle, Colab, local PC, discussion day |
+| [`docs/V2_CHANGES.md`](docs/V2_CHANGES.md) | v2 upgrades and the v2 run plan |
 
 ### Notebooks
 
