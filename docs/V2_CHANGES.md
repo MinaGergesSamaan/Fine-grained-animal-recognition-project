@@ -5,7 +5,7 @@
 | Notebook | v1 | v2 | Why |
 |---|---|---|---|
 | 01 Stage 1 | ConvNeXt-T, 224 | same model + **Grad-CAM** | already 99.97 %; Grad-CAM shows the model looks at the animal |
-| 02 Segmentation | SegFormer-B2, 384 px, 15 epochs, 1 GPU | **512 px**, 16 epochs, **both GPUs**, **Seg-Grad-CAM** | finer masks, especially at the edges of small birds |
+| 02 Segmentation | SegFormer-B2, 384 px, 15 epochs | **512 px**, 16 epochs, **Seg-Grad-CAM** (single GPU: recent `transformers` SegFormer breaks under DataParallel) | finer masks, especially at the edges of small birds |
 | 03 Detection | YOLO11-s, 512 px, 40 epochs | **YOLO11-m, 640 px**, 50 epochs | tighter boxes (better localisation) feed better crops to the bird model |
 | 04 Bird few-shot | 224 px, 12 epochs, uniform LR, full-frame segmented input | **336 px**, 15 epochs, **layer-wise LR decay**, both GPUs, **segmented bird cropped around its mask**, **prototype + classifier score fusion** (kept only if better on validation), **Grad-CAM** | bird species differ in small details; the segmented bird used to be tiny in the frame |
 | 05 Cat/dog | 224 px, 10 epochs, full-frame segmented input | **336 px**, 15 epochs, layer-wise LR decay, both GPUs, **cropped segmented input**, **Grad-CAM** | higher resolution, animal fills the frame |
@@ -22,7 +22,7 @@ Update each existing Kaggle notebook with **File → Import Notebook** (Kaggle k
 
 | Step | Notebook | Inputs besides the dataset | Approx. time |
 |---|---|---|---|
-| 1 | 02 segmentation | none | 2.5-3.5 h |
+| 1 | 02 segmentation | none | 4-4.5 h |
 | 1 | 03 detection (in parallel) | none | 2.5-3 h |
 | 2 | 04 bird few-shot: two copies in parallel, one with `EXPERIMENTS = ["crop"]`, one with `["seg"]` | outputs of 02 and 03 | 2-3 h each |
 | 3 | 05 cat/dog | output of 02 | 1-1.5 h |
