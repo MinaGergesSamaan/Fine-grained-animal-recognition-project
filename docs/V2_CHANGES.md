@@ -22,7 +22,7 @@ Update each existing Kaggle notebook with **File → Import Notebook** (Kaggle k
 
 | Step | Notebook | Inputs besides the dataset | Approx. time |
 |---|---|---|---|
-| 1 | 02 segmentation | none | 4-4.5 h |
+| 1 | 02 segmentation | none | 4-5 h |
 | 1 | 03 detection (in parallel) | none | 2.5-3 h |
 | 2 | 04 bird few-shot: two copies in parallel, one with `EXPERIMENTS = ["crop"]`, one with `["seg"]` | outputs of 02 and 03 | 2-3 h each |
 | 3 | 05 cat/dog | output of 02 | 1-1.5 h |
