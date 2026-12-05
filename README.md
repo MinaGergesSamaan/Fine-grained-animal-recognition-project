@@ -5,7 +5,8 @@ then recognises the **fine-grained subclass**: one of 195 bird species, 9 cat br
 It also matches **new, unseen bird species** to a reference image with few-shot learning.
 
 > **Status: v2 branch (code ready, training pending).** The results below are still the **v1** results.
-> v2 upgrades: higher resolution (336-512 px), YOLO11-m, layer-wise learning-rate decay, both Kaggle GPUs,
+> v2: the bird few-shot models are now a ResNet-12 trained **from scratch** (no pretrained weights, own few-shot code),
+> as the TA required. Other upgrades: higher resolution (336-512 px), YOLO11-m, layer-wise learning-rate decay, both Kaggle GPUs,
 > segmented inputs cropped around the animal, prototype+classifier fusion, stage-1 × segmentation cross-check,
 > an ensemble for unseen birds, and Grad-CAM explainability. Details and run plan: [`docs/V2_CHANGES.md`](docs/V2_CHANGES.md).
 

@@ -188,9 +188,46 @@ class EmbeddingNet(nn.Module):
         f = self.backbone(x)
         return F.normalize(self.head(f) if use_head else f, dim=-1)
 
+# ---------- few-shot network written from scratch (no pretrained weights) ----------
+class ResBlock(nn.Module):
+    # one ResNet-12 block: 3 conv layers with a shortcut, then max-pool to halve the size
+    def __init__(self, cin, cout, drop=0.0):
+        super().__init__()
+        self.convs = nn.Sequential(
+            nn.Conv2d(cin, cout, 3, padding=1, bias=False), nn.BatchNorm2d(cout), nn.LeakyReLU(0.1),
+            nn.Conv2d(cout, cout, 3, padding=1, bias=False), nn.BatchNorm2d(cout), nn.LeakyReLU(0.1),
+            nn.Conv2d(cout, cout, 3, padding=1, bias=False), nn.BatchNorm2d(cout))
+        self.shortcut = nn.Sequential(nn.Conv2d(cin, cout, 1, bias=False), nn.BatchNorm2d(cout))
+        self.act, self.pool, self.drop = nn.LeakyReLU(0.1), nn.MaxPool2d(2), nn.Dropout(drop)
+
+    def forward(self, x):
+        out = self.act(self.convs(x) + self.shortcut(x))
+        return self.drop(self.pool(out))
+
+class ScratchFewShotNet(nn.Module):
+    # ResNet-12 (4 blocks) -> global average pooling -> linear projection -> L2-normalised embedding
+    def __init__(self, emb_dim=512, widths=(64, 160, 320, 640), drop=0.1):
+        super().__init__()
+        layers, cin = [], 3
+        for w in widths:
+            layers.append(ResBlock(cin, w, drop))
+            cin = w
+        self.backbone = nn.Sequential(*layers)
+        self.head = nn.Sequential(nn.Linear(cin, emb_dim), nn.BatchNorm1d(emb_dim))
+        for m in self.modules():   # standard He init, everything starts from random weights
+            if isinstance(m, nn.Conv2d):
+                nn.init.kaiming_normal_(m.weight, mode="fan_out", nonlinearity="leaky_relu")
+
+    def forward(self, x, use_head=True):
+        f = F.adaptive_avg_pool2d(self.backbone(x), 1).flatten(1)
+        return F.normalize(self.head(f) if use_head else f, dim=-1)
+
 def load_fewshot(path):
     ck = torch.load(path, map_location="cpu", weights_only=False)
-    m = EmbeddingNet(ck["backbone"], False, ck["img_size"], ck["emb_dim"])
+    if ck.get("arch") == "resnet12_scratch":
+        m = ScratchFewShotNet(ck["emb_dim"], tuple(ck["widths"]))
+    else:   # older models (v1 / v2 with the DINOv2 backbone)
+        m = EmbeddingNet(ck["backbone"], False, ck["img_size"], ck["emb_dim"])
     m.load_state_dict(ck["state_dict"]); m.eval().to(DEVICE)
     return m, ck
 
@@ -274,7 +311,7 @@ unseen_seg, ck_useg = load_fewshot(paths["bird few-shot (seg, unseen)"])
 catdog, ck_catdog = load_catdog(paths["cat/dog classifier (seg)"])
 catdog_orig, ck_catdog_orig = load_catdog(paths["cat/dog classifier (orig)"]) if paths["cat/dog classifier (orig)"] else (None, None)
 THRESHOLD = json.load(open(paths["no-match thresholds"])).get("fused", {}).get("threshold", ck_ucrop.get("threshold", 0.5))
-UNSEEN_EMBEDDING = "fine-tuned"
+UNSEEN_EMBEDDING = "own few-shot model"
 UNSEEN_SETS = [(unseen_crop, unseen_seg, ck_ucrop["img_size"], ck_ucrop["crop_margin"], ck_useg.get("seg_crop", False))]   # (crop model, seg model, size, margin, cropped seg input)
 matcher_path = find_model("unseen_matcher.json")            # written by notebook 07 (fine-tuned / pretrained / ensemble)
 if matcher_path:
@@ -291,10 +328,10 @@ if matcher_path:
         pre_set = (pre_emb, pre_emb, ck_pre["img_size"], ck_pre["crop_margin"], ck_pre.get("seg_crop", False))
         UNSEEN_SETS = [pre_set] if variant == "pretrained" else UNSEEN_SETS + [pre_set]
         UNSEEN_EMBEDDING, THRESHOLD = variant, matcher["threshold"]
-    elif variant == "fine-tuned":
+    elif variant in ("pretrained", "ensemble"):
+        print(f"WARNING: unseen_matcher.json says '{variant}' but unseen_pretrained_dinov2.pt is missing -> using our own few-shot models")
+    else:   # our own few-shot models (from scratch)
         THRESHOLD = matcher["threshold"]
-    else:
-        print(f"WARNING: unseen_matcher.json says '{variant}' but unseen_pretrained_dinov2.pt is missing -> using fine-tuned models")
 BIRD_CLASSES = ck_crop["proto_classes"]
 print(f"all models loaded in {time.time() - t0:.0f}s | unseen-bird embedding: {UNSEEN_EMBEDDING} | no-match threshold {THRESHOLD:.3f}")
 
