@@ -7,7 +7,7 @@
 | 01 Stage 1 | ConvNeXt-T, 224 | same model + **Grad-CAM** | already 99.97 %; Grad-CAM shows the model looks at the animal |
 | 02 Segmentation | SegFormer-B2, 384 px, 15 epochs | **512 px**, 16 epochs, **Seg-Grad-CAM** (single GPU: recent `transformers` SegFormer breaks under DataParallel) | finer masks, especially at the edges of small birds |
 | 03 Detection | YOLO11-s, 512 px, 40 epochs | **YOLO11-m, 640 px**, 50 epochs | tighter boxes (better localisation) feed better crops to the bird model |
-| 04 Bird few-shot | DINOv2 ViT-B (pretrained), 224 px | **ResNet-12 written from scratch, random init (TA requirement: no pretrained weights, own few-shot code)**, 160 px, 80 epochs, SGD + cosine LR, prototypical episodes + cosine-margin classifier, segmented bird cropped around its mask, prototype + classifier score fusion, Grad-CAM | the TA asked for a from-scratch few-shot model for both inputs |
+| 04 Bird few-shot | DINOv2 ViT-B (pretrained), 224 px | **ResNet-12 written from scratch, random init (TA requirement)**; v3 after the first from-scratch run overfit (~99 % train vs ~80 % val): 224 px, RandAugment (crop input) + random erasing, label smoothing, EMA weights, feature centering, 100 epochs; prototypical episodes + cosine-margin classifier; segmented bird cropped around its mask; Grad-CAM | TA asked for a from-scratch few-shot model for both inputs |
 | 05 Cat/dog | 224 px, 10 epochs, full-frame segmented input | **336 px**, 15 epochs, layer-wise LR decay, **cropped segmented input**, **Grad-CAM** | higher resolution, animal fills the frame |
 | 06 Pipeline | | **stage-1 × segmentation cross-check** (if the classifier is unsure, the animal covering most mask pixels decides), score fusion, cat/dog **original+segmented fused** accuracy reported | model integration |
 | 07 Unseen birds | fine-tuned DINOv2 vs pretrained | uses the from-scratch few-shot models; the pretrained comparison is **off** by default (TA rule), available only as an optional experiment | keeps the whole few-shot part from scratch |
@@ -25,7 +25,7 @@ Update each existing Kaggle notebook with **File → Import Notebook** (Kaggle k
 |---|---|---|---|
 | 1 | 02 segmentation | none | 4-5 h |
 | 1 | 03 detection (in parallel) | none | 2.5-3 h |
-| 2 | 04 bird few-shot (from scratch): two copies in parallel, one with `EXPERIMENTS = ["crop"]`, one with `["seg"]` (or one notebook with both: ~3-4 h) | outputs of 02 and 03 | ~2 h each |
+| 2 | 04 bird few-shot (from scratch, v3): **two copies in parallel**, one with `EXPERIMENTS = ["crop"]`, one with `["seg"]` | none needed (02's model downloads automatically; add 03's output for the predicted-box test) | ~6-7 h each |
 | 3 | 05 cat/dog | output of 02 | 2-2.5 h |
 | 3 | 01 stage 1 (optional: only adds Grad-CAM) | none | 15 min |
 | 4 | 06 pipeline | outputs of 01, 02, 03, 04 (both copies), 05 | 20-30 min |

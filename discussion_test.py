@@ -214,21 +214,28 @@ class ScratchFewShotNet(nn.Module):
             cin = w
         self.backbone = nn.Sequential(*layers)
         self.head = nn.Sequential(nn.Linear(cin, emb_dim), nn.BatchNorm1d(emb_dim))
+        # mean embedding of the training images; subtracting it before normalising ("centering") helps few-shot
+        self.register_buffer("center", torch.zeros(emb_dim))
         for m in self.modules():   # standard He init, everything starts from random weights
             if isinstance(m, nn.Conv2d):
                 nn.init.kaiming_normal_(m.weight, mode="fan_out", nonlinearity="leaky_relu")
 
     def forward(self, x, use_head=True):
         f = F.adaptive_avg_pool2d(self.backbone(x), 1).flatten(1)
-        return F.normalize(self.head(f) if use_head else f, dim=-1)
+        if not use_head:
+            return F.normalize(f, dim=-1)
+        e = F.normalize(self.head(f), dim=-1)
+        return F.normalize(e - self.center, dim=-1)
 
 def load_fewshot(path):
     ck = torch.load(path, map_location="cpu", weights_only=False)
     if ck.get("arch") == "resnet12_scratch":
         m = ScratchFewShotNet(ck["emb_dim"], tuple(ck["widths"]))
+        m.load_state_dict(ck["state_dict"], strict="center" in ck["state_dict"])   # first scratch models had no center
     else:   # older models (v1 / v2 with the DINOv2 backbone)
         m = EmbeddingNet(ck["backbone"], False, ck["img_size"], ck["emb_dim"])
-    m.load_state_dict(ck["state_dict"]); m.eval().to(DEVICE)
+        m.load_state_dict(ck["state_dict"])
+    m.eval().to(DEVICE)
     return m, ck
 
 def fewshot_input(img, mode, box=None, mask=None, margin=0.1, seg_crop=True):
