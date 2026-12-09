@@ -1,4 +1,4 @@
 bird
 Yellow_bellied_Flycatcher
-detection_based: Yellow_bellied_Flycatcher
+detection_based: Acadian_Flycatcher
 segmentation_based: Yellow_bellied_Flycatcher

@@ -70,9 +70,10 @@ For comparison, v1 used a pretrained DINOv2 for birds: 92.4 % (crop) / 90.7 % (s
 **Unseen-bird matching** (07, requirement h2): anchor vs. 5 images of unseen species, answering the matching species or "no match".
 The decision is correct in **71.9 %** of trials: 83.0 % right species when it is present, 80.6 % correct "no match" when absent
 (5-way 1-shot 83.4 %, 5-shot 93.8 % with crop + seg fused). The threshold (0.355) was calibrated on different unseen
-species than it was tested on. The hardest case is very similar species, for example Fox Sparrow vs Song Sparrow.
+species than it was tested on. The hardest case is very similar species, for example Fox Sparrow vs Song Sparrow
+([`examples/unseen_birds/`](examples/unseen_birds)).
 
-All numbers come from [`results/`](results) and the logs in [`logs/`](logs). The plots in [`figures/`](figures) and the files in [`examples/`](examples) are still from v1 and will be replaced with the v2 ones.
+All numbers come from [`results/`](results) and the logs in [`logs/`](logs); the plots (training curves, confusion matrices, Grad-CAM heatmaps, validation examples) are in [`figures/`](figures). Example outputs of the two test scripts are in [`examples/`](examples).
 
 ---
 
@@ -82,8 +83,8 @@ All numbers come from [`results/`](results) and the logs in [`logs/`](logs). The
 |---|---|
 | [`notebooks/`](notebooks) | the 9 notebooks (run in order, see below) |
 | [`discussion_test.py`](discussion_test.py) | same as notebook 08: runs the test pipeline on a laptop for the project discussion |
-| [`results/`](results) | metrics of every model (JSON) and YOLO's per-epoch metrics (CSV) |
-| [`figures/`](figures) | training curves, confusion matrices, validation visualisations |
+| [`results/`](results) | metrics of every model (JSON), the full pipeline's per-image predictions and YOLO's per-epoch metrics (CSV) |
+| [`figures/`](figures) | training curves, confusion matrices, Grad-CAM heatmaps, validation visualisations |
 | [`logs/`](logs) | Kaggle logs of notebooks 01-07 (v2 runs, plain text) |
 | [`examples/`](examples) | example pipeline outputs and unseen-bird matching results |
 | [`docs/HOW_TO_RUN.md`](docs/HOW_TO_RUN.md) | step-by-step: Kaggle, Colab, local PC, discussion day |

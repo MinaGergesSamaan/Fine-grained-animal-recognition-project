@@ -1,10 +1,10 @@
 anchor: Fox_Sparrow_0116_115311.jpg
 result: Song_Sparrow
-best similarity: 0.5202 (category 'Song_Sparrow') | threshold 0.3125 | embedding: fine-tuned
+best similarity: 0.4779 (category 'Song_Sparrow') | threshold 0.3550 | embedding: from-scratch
 
 similarity per category:
-  Song_Sparrow: 0.5202
-  Gadwall: -0.0100
-  Indigo_Bunting: -0.0430
-  Red_faced_Cormorant: -0.0498
-  Mangrove_Cuckoo: -0.1011
+  Song_Sparrow: 0.4779
+  Gadwall: 0.2270
+  Indigo_Bunting: 0.0820
+  Red_faced_Cormorant: -0.0580
+  Mangrove_Cuckoo: -0.1790
