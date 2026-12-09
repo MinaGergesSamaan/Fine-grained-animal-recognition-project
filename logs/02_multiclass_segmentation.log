@@ -1,0 +1,331 @@
+Kaggle=True  Colab=False  smoke_test=False
+Dataset root : /kaggle/input/datasets/minagergessamaan/vision-dataset
+Outputs      : /kaggle/working
+Torch 2.11.0+cu130 | device: cuda | GPU: Tesla T4 x2
+split    train   val
+species             
+bird      9129  2302
+cat       1369   345
+dog       3300   819
+train 13798 | val 3466 images
+batch: torch.Size([8, 3, 512, 512]) torch.Size([8, 512, 512]) labels present: [0, 1, 2, 3]
+parameters: 27.3 M
+  epoch 1 step 0/1724 loss 1.7971
+  epoch 1 step 100/1724 loss 1.4091
+  epoch 1 step 200/1724 loss 0.7614
+  epoch 1 step 300/1724 loss 0.3485
+  epoch 1 step 400/1724 loss 0.1650
+  epoch 1 step 500/1724 loss 0.1143
+  epoch 1 step 600/1724 loss 0.1123
+  epoch 1 step 700/1724 loss 0.1087
+  epoch 1 step 800/1724 loss 0.3589
+  epoch 1 step 900/1724 loss 0.1177
+  epoch 1 step 1000/1724 loss 0.3853
+  epoch 1 step 1100/1724 loss 0.0900
+  epoch 1 step 1200/1724 loss 0.1337
+  epoch 1 step 1300/1724 loss 0.1136
+  epoch 1 step 1400/1724 loss 0.1983
+  epoch 1 step 1500/1724 loss 0.1221
+  epoch 1 step 1600/1724 loss 0.0883
+  epoch 1 step 1700/1724 loss 0.0967
+Epoch 1/16 | train loss 0.3475 mIoU 0.8080 | val loss 0.0614 pixAcc 0.9775 mIoU 0.9232 | IoU background=0.972 bird=0.901 cat=0.909 dog=0.912 | 928s
+  saved best model (val mIoU 0.9232)
+  epoch 2 step 0/1724 loss 0.1044
+  epoch 2 step 100/1724 loss 0.1150
+  epoch 2 step 200/1724 loss 0.1013
+  epoch 2 step 300/1724 loss 0.0748
+  epoch 2 step 400/1724 loss 0.0835
+  epoch 2 step 500/1724 loss 0.0726
+  epoch 2 step 600/1724 loss 0.0773
+  epoch 2 step 700/1724 loss 0.2492
+  epoch 2 step 800/1724 loss 0.0991
+  epoch 2 step 900/1724 loss 0.1036
+  epoch 2 step 1000/1724 loss 0.1341
+  epoch 2 step 1100/1724 loss 0.0653
+  epoch 2 step 1200/1724 loss 0.0670
+  epoch 2 step 1300/1724 loss 0.0777
+  epoch 2 step 1400/1724 loss 0.0826
+  epoch 2 step 1500/1724 loss 0.2329
+  epoch 2 step 1600/1724 loss 0.3393
+  epoch 2 step 1700/1724 loss 0.0724
+Epoch 2/16 | train loss 0.1376 mIoU 0.9266 | val loss 0.0551 pixAcc 0.9801 mIoU 0.9326 | IoU background=0.975 bird=0.908 cat=0.923 dog=0.925 | 878s
+  saved best model (val mIoU 0.9326)
+  epoch 3 step 0/1724 loss 0.0851
+  epoch 3 step 100/1724 loss 0.1064
+  epoch 3 step 200/1724 loss 0.0993
+  epoch 3 step 300/1724 loss 0.0842
+  epoch 3 step 400/1724 loss 0.0594
+  epoch 3 step 500/1724 loss 0.4503
+  epoch 3 step 600/1724 loss 0.1874
+  epoch 3 step 700/1724 loss 0.0816
+  epoch 3 step 800/1724 loss 0.1098
+  epoch 3 step 900/1724 loss 0.0951
+  epoch 3 step 1000/1724 loss 0.0475
+  epoch 3 step 1100/1724 loss 0.1703
+  epoch 3 step 1200/1724 loss 0.1763
+  epoch 3 step 1300/1724 loss 0.0668
+  epoch 3 step 1400/1724 loss 0.0651
+  epoch 3 step 1500/1724 loss 0.0804
+  epoch 3 step 1600/1724 loss 0.1305
+  epoch 3 step 1700/1724 loss 0.0875
+Epoch 3/16 | train loss 0.1207 mIoU 0.9358 | val loss 0.0516 pixAcc 0.9814 mIoU 0.9365 | IoU background=0.976 bird=0.914 cat=0.927 dog=0.929 | 877s
+  saved best model (val mIoU 0.9365)
+  epoch 4 step 0/1724 loss 0.0864
+  epoch 4 step 100/1724 loss 0.2090
+  epoch 4 step 200/1724 loss 0.2094
+  epoch 4 step 300/1724 loss 0.0592
+  epoch 4 step 400/1724 loss 0.0774
+  epoch 4 step 500/1724 loss 0.0741
+  epoch 4 step 600/1724 loss 0.1118
+  epoch 4 step 700/1724 loss 0.0870
+  epoch 4 step 800/1724 loss 0.0944
+  epoch 4 step 900/1724 loss 0.0850
+  epoch 4 step 1000/1724 loss 0.0886
+  epoch 4 step 1100/1724 loss 0.1000
+  epoch 4 step 1200/1724 loss 0.1917
+  epoch 4 step 1300/1724 loss 0.0801
+  epoch 4 step 1400/1724 loss 0.1908
+  epoch 4 step 1500/1724 loss 0.0944
+  epoch 4 step 1600/1724 loss 0.3065
+  epoch 4 step 1700/1724 loss 0.0855
+Epoch 4/16 | train loss 0.1214 mIoU 0.9352 | val loss 0.0552 pixAcc 0.9799 mIoU 0.9331 | IoU background=0.974 bird=0.910 cat=0.927 dog=0.922 | 874s
+  epoch 5 step 0/1724 loss 0.0923
+  epoch 5 step 100/1724 loss 0.0510
+  epoch 5 step 200/1724 loss 0.0594
+  epoch 5 step 300/1724 loss 0.0573
+  epoch 5 step 400/1724 loss 0.0981
+  epoch 5 step 500/1724 loss 0.1740
+  epoch 5 step 600/1724 loss 0.0607
+  epoch 5 step 700/1724 loss 0.2128
+  epoch 5 step 800/1724 loss 0.0560
+  epoch 5 step 900/1724 loss 0.2085
+  epoch 5 step 1000/1724 loss 0.0601
+  epoch 5 step 1100/1724 loss 0.1882
+  epoch 5 step 1200/1724 loss 0.0854
+  epoch 5 step 1300/1724 loss 0.0669
+  epoch 5 step 1400/1724 loss 0.0844
+  epoch 5 step 1500/1724 loss 0.0612
+  epoch 5 step 1600/1724 loss 0.0728
+  epoch 5 step 1700/1724 loss 0.0924
+Epoch 5/16 | train loss 0.1159 mIoU 0.9402 | val loss 0.0503 pixAcc 0.9818 mIoU 0.9375 | IoU background=0.977 bird=0.914 cat=0.929 dog=0.929 | 872s
+  saved best model (val mIoU 0.9375)
+  epoch 6 step 0/1724 loss 0.0628
+  epoch 6 step 100/1724 loss 0.0945
+  epoch 6 step 200/1724 loss 0.0639
+  epoch 6 step 300/1724 loss 0.1785
+  epoch 6 step 400/1724 loss 0.2265
+  epoch 6 step 500/1724 loss 0.0860
+  epoch 6 step 600/1724 loss 0.0642
+  epoch 6 step 700/1724 loss 0.0602
+  epoch 6 step 800/1724 loss 0.0852
+  epoch 6 step 900/1724 loss 0.0708
+  epoch 6 step 1000/1724 loss 0.0730
+  epoch 6 step 1100/1724 loss 0.1107
+  epoch 6 step 1200/1724 loss 0.0867
+  epoch 6 step 1300/1724 loss 0.0910
+  epoch 6 step 1400/1724 loss 0.0736
+  epoch 6 step 1500/1724 loss 0.2120
+  epoch 6 step 1600/1724 loss 0.0654
+  epoch 6 step 1700/1724 loss 0.1904
+Epoch 6/16 | train loss 0.1089 mIoU 0.9438 | val loss 0.0503 pixAcc 0.9821 mIoU 0.9390 | IoU background=0.977 bird=0.920 cat=0.931 dog=0.928 | 872s
+  saved best model (val mIoU 0.9390)
+  epoch 7 step 0/1724 loss 0.0868
+  epoch 7 step 100/1724 loss 0.0587
+  epoch 7 step 200/1724 loss 0.0835
+  epoch 7 step 300/1724 loss 0.0618
+  epoch 7 step 400/1724 loss 0.0619
+  epoch 7 step 500/1724 loss 0.1782
+  epoch 7 step 600/1724 loss 0.0719
+  epoch 7 step 700/1724 loss 0.0847
+  epoch 7 step 800/1724 loss 0.0737
+  epoch 7 step 900/1724 loss 0.2012
+  epoch 7 step 1000/1724 loss 0.0894
+  epoch 7 step 1100/1724 loss 0.2916
+  epoch 7 step 1200/1724 loss 0.0472
+  epoch 7 step 1300/1724 loss 0.0523
+  epoch 7 step 1400/1724 loss 0.0730
+  epoch 7 step 1500/1724 loss 0.1861
+  epoch 7 step 1600/1724 loss 0.0651
+  epoch 7 step 1700/1724 loss 0.1812
+Epoch 7/16 | train loss 0.1058 mIoU 0.9436 | val loss 0.0496 pixAcc 0.9820 mIoU 0.9376 | IoU background=0.977 bird=0.922 cat=0.925 dog=0.927 | 873s
+  epoch 8 step 0/1724 loss 0.0839
+  epoch 8 step 100/1724 loss 0.0915
+  epoch 8 step 200/1724 loss 0.0687
+  epoch 8 step 300/1724 loss 0.0509
+  epoch 8 step 400/1724 loss 0.0730
+  epoch 8 step 500/1724 loss 0.0909
+  epoch 8 step 600/1724 loss 0.0439
+  epoch 8 step 700/1724 loss 0.0601
+  epoch 8 step 800/1724 loss 0.0811
+  epoch 8 step 900/1724 loss 0.1175
+  epoch 8 step 1000/1724 loss 0.1149
+  epoch 8 step 1100/1724 loss 0.0888
+  epoch 8 step 1200/1724 loss 0.2143
+  epoch 8 step 1300/1724 loss 0.0625
+  epoch 8 step 1400/1724 loss 0.0768
+  epoch 8 step 1500/1724 loss 0.0669
+  epoch 8 step 1600/1724 loss 0.0926
+  epoch 8 step 1700/1724 loss 0.1625
+Epoch 8/16 | train loss 0.0887 mIoU 0.9467 | val loss 0.0523 pixAcc 0.9822 mIoU 0.9388 | IoU background=0.978 bird=0.920 cat=0.930 dog=0.928 | 872s
+  epoch 9 step 0/1724 loss 0.1960
+  epoch 9 step 100/1724 loss 0.0556
+  epoch 9 step 200/1724 loss 0.1010
+  epoch 9 step 300/1724 loss 0.0403
+  epoch 9 step 400/1724 loss 0.0572
+  epoch 9 step 500/1724 loss 0.0790
+  epoch 9 step 600/1724 loss 0.0621
+  epoch 9 step 700/1724 loss 0.0649
+  epoch 9 step 800/1724 loss 0.0576
+  epoch 9 step 900/1724 loss 0.0622
+  epoch 9 step 1000/1724 loss 0.0619
+  epoch 9 step 1100/1724 loss 0.0601
+  epoch 9 step 1200/1724 loss 0.0904
+  epoch 9 step 1300/1724 loss 0.0834
+  epoch 9 step 1400/1724 loss 0.0735
+  epoch 9 step 1500/1724 loss 0.0737
+  epoch 9 step 1600/1724 loss 0.0521
+  epoch 9 step 1700/1724 loss 0.1097
+Epoch 9/16 | train loss 0.0847 mIoU 0.9463 | val loss 0.0557 pixAcc 0.9812 mIoU 0.9360 | IoU background=0.976 bird=0.920 cat=0.926 dog=0.921 | 867s
+  epoch 10 step 0/1724 loss 0.0663
+  epoch 10 step 100/1724 loss 0.0452
+  epoch 10 step 200/1724 loss 0.0716
+  epoch 10 step 300/1724 loss 0.0576
+  epoch 10 step 400/1724 loss 0.0652
+  epoch 10 step 500/1724 loss 0.0560
+  epoch 10 step 600/1724 loss 0.1026
+  epoch 10 step 700/1724 loss 0.0975
+  epoch 10 step 800/1724 loss 0.0529
+  epoch 10 step 900/1724 loss 0.0818
+  epoch 10 step 1000/1724 loss 0.0783
+  epoch 10 step 1100/1724 loss 0.0659
+  epoch 10 step 1200/1724 loss 0.0627
+  epoch 10 step 1300/1724 loss 0.0687
+  epoch 10 step 1400/1724 loss 0.0778
+  epoch 10 step 1500/1724 loss 0.1035
+  epoch 10 step 1600/1724 loss 0.0483
+  epoch 10 step 1700/1724 loss 0.0640
+Epoch 10/16 | train loss 0.0730 mIoU 0.9488 | val loss 0.0493 pixAcc 0.9828 mIoU 0.9415 | IoU background=0.978 bird=0.923 cat=0.933 dog=0.932 | 866s
+  saved best model (val mIoU 0.9415)
+  epoch 11 step 0/1724 loss 0.0598
+  epoch 11 step 100/1724 loss 0.0611
+  epoch 11 step 200/1724 loss 0.0606
+  epoch 11 step 300/1724 loss 0.0589
+  epoch 11 step 400/1724 loss 0.0608
+  epoch 11 step 500/1724 loss 0.0404
+  epoch 11 step 600/1724 loss 0.0602
+  epoch 11 step 700/1724 loss 0.2335
+  epoch 11 step 800/1724 loss 0.0644
+  epoch 11 step 900/1724 loss 0.0880
+  epoch 11 step 1000/1724 loss 0.0560
+  epoch 11 step 1100/1724 loss 0.0571
+  epoch 11 step 1200/1724 loss 0.0713
+  epoch 11 step 1300/1724 loss 0.0554
+  epoch 11 step 1400/1724 loss 0.0886
+  epoch 11 step 1500/1724 loss 0.0600
+  epoch 11 step 1600/1724 loss 0.0526
+  epoch 11 step 1700/1724 loss 0.0588
+Epoch 11/16 | train loss 0.0714 mIoU 0.9495 | val loss 0.0488 pixAcc 0.9831 mIoU 0.9427 | IoU background=0.978 bird=0.923 cat=0.936 dog=0.934 | 867s
+  saved best model (val mIoU 0.9427)
+  epoch 12 step 0/1724 loss 0.0599
+  epoch 12 step 100/1724 loss 0.0772
+  epoch 12 step 200/1724 loss 0.0369
+  epoch 12 step 300/1724 loss 0.0499
+  epoch 12 step 400/1724 loss 0.0545
+  epoch 12 step 500/1724 loss 0.1443
+  epoch 12 step 600/1724 loss 0.0508
+  epoch 12 step 700/1724 loss 0.0845
+  epoch 12 step 800/1724 loss 0.0938
+  epoch 12 step 900/1724 loss 0.0614
+  epoch 12 step 1000/1724 loss 0.0616
+  epoch 12 step 1100/1724 loss 0.0540
+  epoch 12 step 1200/1724 loss 0.0493
+  epoch 12 step 1300/1724 loss 0.0529
+  epoch 12 step 1400/1724 loss 0.1102
+  epoch 12 step 1500/1724 loss 0.0544
+  epoch 12 step 1600/1724 loss 0.0800
+  epoch 12 step 1700/1724 loss 0.0595
+Epoch 12/16 | train loss 0.0695 mIoU 0.9509 | val loss 0.0494 pixAcc 0.9831 mIoU 0.9427 | IoU background=0.978 bird=0.923 cat=0.937 dog=0.932 | 867s
+  epoch 13 step 0/1724 loss 0.0591
+  epoch 13 step 100/1724 loss 0.0567
+  epoch 13 step 200/1724 loss 0.0585
+  epoch 13 step 300/1724 loss 0.0825
+  epoch 13 step 400/1724 loss 0.0465
+  epoch 13 step 500/1724 loss 0.0682
+  epoch 13 step 600/1724 loss 0.0458
+  epoch 13 step 700/1724 loss 0.0631
+  epoch 13 step 800/1724 loss 0.0491
+  epoch 13 step 900/1724 loss 0.0514
+  epoch 13 step 1000/1724 loss 0.0834
+  epoch 13 step 1100/1724 loss 0.0730
+  epoch 13 step 1200/1724 loss 0.0640
+  epoch 13 step 1300/1724 loss 0.0588
+  epoch 13 step 1400/1724 loss 0.0462
+  epoch 13 step 1500/1724 loss 0.0572
+  epoch 13 step 1600/1724 loss 0.0566
+  epoch 13 step 1700/1724 loss 0.0445
+Epoch 13/16 | train loss 0.0668 mIoU 0.9519 | val loss 0.0499 pixAcc 0.9830 mIoU 0.9427 | IoU background=0.978 bird=0.924 cat=0.936 dog=0.932 | 865s
+  epoch 14 step 0/1724 loss 0.0618
+  epoch 14 step 100/1724 loss 0.0428
+  epoch 14 step 200/1724 loss 0.0581
+  epoch 14 step 300/1724 loss 0.0694
+  epoch 14 step 400/1724 loss 0.0655
+  epoch 14 step 500/1724 loss 0.0660
+  epoch 14 step 600/1724 loss 0.0509
+  epoch 14 step 700/1724 loss 0.0483
+  epoch 14 step 800/1724 loss 0.0636
+  epoch 14 step 900/1724 loss 0.1078
+  epoch 14 step 1000/1724 loss 0.0510
+  epoch 14 step 1100/1724 loss 0.0576
+  epoch 14 step 1200/1724 loss 0.0737
+  epoch 14 step 1300/1724 loss 0.0574
+  epoch 14 step 1400/1724 loss 0.0927
+  epoch 14 step 1500/1724 loss 0.0462
+  epoch 14 step 1600/1724 loss 0.0436
+  epoch 14 step 1700/1724 loss 0.0656
+Epoch 14/16 | train loss 0.0646 mIoU 0.9530 | val loss 0.0486 pixAcc 0.9833 mIoU 0.9437 | IoU background=0.978 bird=0.924 cat=0.938 dog=0.934 | 865s
+  saved best model (val mIoU 0.9437)
+  epoch 15 step 0/1724 loss 0.0777
+  epoch 15 step 100/1724 loss 0.0671
+  epoch 15 step 200/1724 loss 0.0537
+  epoch 15 step 300/1724 loss 0.0576
+  epoch 15 step 400/1724 loss 0.0653
+  epoch 15 step 500/1724 loss 0.0585
+  epoch 15 step 600/1724 loss 0.0693
+  epoch 15 step 700/1724 loss 0.0617
+  epoch 15 step 800/1724 loss 0.0671
+  epoch 15 step 900/1724 loss 0.0733
+  epoch 15 step 1000/1724 loss 0.0645
+  epoch 15 step 1100/1724 loss 0.0574
+  epoch 15 step 1200/1724 loss 0.0419
+  epoch 15 step 1300/1724 loss 0.0864
+  epoch 15 step 1400/1724 loss 0.0530
+  epoch 15 step 1500/1724 loss 0.0514
+  epoch 15 step 1600/1724 loss 0.0632
+  epoch 15 step 1700/1724 loss 0.0476
+Epoch 15/16 | train loss 0.0658 mIoU 0.9524 | val loss 0.0486 pixAcc 0.9833 mIoU 0.9437 | IoU background=0.978 bird=0.925 cat=0.938 dog=0.934 | 868s
+  epoch 16 step 0/1724 loss 0.0724
+  epoch 16 step 100/1724 loss 0.0470
+  epoch 16 step 200/1724 loss 0.0435
+  epoch 16 step 300/1724 loss 0.0668
+  epoch 16 step 400/1724 loss 0.0591
+  epoch 16 step 500/1724 loss 0.0637
+  epoch 16 step 600/1724 loss 0.0597
+  epoch 16 step 700/1724 loss 0.0453
+  epoch 16 step 800/1724 loss 0.0488
+  epoch 16 step 900/1724 loss 0.0513
+  epoch 16 step 1000/1724 loss 0.0587
+  epoch 16 step 1100/1724 loss 0.0567
+  epoch 16 step 1200/1724 loss 0.0587
+  epoch 16 step 1300/1724 loss 0.0658
+  epoch 16 step 1400/1724 loss 0.0794
+  epoch 16 step 1500/1724 loss 0.0755
+  epoch 16 step 1600/1724 loss 0.0628
+  epoch 16 step 1700/1724 loss 0.0716
+Epoch 16/16 | train loss 0.0645 mIoU 0.9528 | val loss 0.0485 pixAcc 0.9834 mIoU 0.9438 | IoU background=0.979 bird=0.925 cat=0.938 dog=0.934 | 865s
+  saved best model (val mIoU 0.9438)
+Training time: 233.0 min | best val mIoU 0.9438
+pixel accuracy 0.9836 | mIoU 0.9443 | mDice 0.9712 | 42.8 ms/image
+Image-level species accuracy from masks: 1.0000 (900 images)
+Original-resolution metrics on this subset: pixAcc 0.9778 mIoU 0.9416
+Installing grad-cam ...
+saved /kaggle/working/results/segmentation.json

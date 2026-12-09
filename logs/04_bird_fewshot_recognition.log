@@ -1,256 +1,1320 @@
-[{"stream_name":"stderr","time":8.449274624,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
-,{"stream_name":"stderr","time":8.449353489,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
-,{"stream_name":"stderr","time":8.449361764,"data":"0.00s - to python to disable frozen modules.\n"}
-,{"stream_name":"stderr","time":8.449366357,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
-,{"stream_name":"stderr","time":9.10362448,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
-,{"stream_name":"stderr","time":9.103679199,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
-,{"stream_name":"stderr","time":9.103685409,"data":"0.00s - to python to disable frozen modules.\n"}
-,{"stream_name":"stderr","time":9.103689748,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
-,{"stream_name":"stdout","time":19.104451495,"data":"Kaggle=True  Colab=False  smoke_test=False\n"}
-,{"stream_name":"stdout","time":19.104522147,"data":"Dataset root : /kaggle/input/datasets/minagergessamaan/vision-dataset\n"}
-,{"stream_name":"stdout","time":19.104530126,"data":"Outputs      : /kaggle/working\n"}
-,{"stream_name":"stdout","time":19.104534529,"data":"Torch 2.11.0+cu130 | device: cuda | GPU: Tesla T4 x2\n"}
-,{"stream_name":"stdout","time":47.672603914,"data":"split    train   val\n"}
-,{"stream_name":"stdout","time":47.672671651,"data":"species             \n"}
-,{"stream_name":"stdout","time":47.672680083,"data":"bird      9129  2302\n"}
-,{"stream_name":"stdout","time":47.672686034,"data":"cat       1369   345\n"}
-,{"stream_name":"stdout","time":47.672691942,"data":"dog       3300   819\n"}
-,{"stream_name":"stdout","time":57.810462088,"data":"195 bird classes: 147 base, 48 novel | 11431 images\n"}
-,{"stream_name":"stdout","time":58.236054856,"data":"==================================================================================================== \n"}
-,{"stream_name":"stdout","time":58.236099907,"data":"Experiment: crop\n"}
-,{"stream_name":"stdout","time":58.236104777,"data":"====================================================================================================\n"}
-,{"stream_name":"stderr","time":59.604422509,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
-,{"stream_name":"stderr","time":59.604465074,"data":"\n"}
-,{"stream_name":"stderr","time":59.60447392,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
-,{"stream_name":"stdout","time":188.671964721,"data":"[crop-base] epoch 0 (pretrained backbone features): novel 5-way 1-shot 0.9778 | 5-shot 0.9920\n"}
-,{"stream_name":"stdout","time":199.48557915,"data":"  [crop-base] epoch 1 step 0/107 loss 12.316 episode-acc 0.875\n"}
-,{"stream_name":"stdout","time":290.978022559,"data":"  [crop-base] epoch 1 step 50/107 loss 5.558 episode-acc 0.938\n"}
-,{"stream_name":"stdout","time":355.285526143,"data":"  [crop-base] epoch 1 step 100/107 loss 2.264 episode-acc 0.938\n"}
-,{"stream_name":"stdout","time":373.13936429,"data":"[crop-base] epoch 1/12 | loss 6.1669 (proto 0.155, arc 6.012) | train episode acc 0.9515 | train cls acc 0.5478 | novel 5w1s 0.9691 5w5s 0.9892 | 172s\n"}
-,{"stream_name":"stdout","time":377.084603175,"data":"  [crop-base] epoch 2 step 0/107 loss 3.119 episode-acc 0.938\n"}
-,{"stream_name":"stdout","time":418.109694843,"data":"  [crop-base] epoch 2 step 50/107 loss 2.316 episode-acc 0.969\n"}
-,{"stream_name":"stdout","time":450.99427367,"data":"  [crop-base] epoch 2 step 100/107 loss 0.958 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":466.752577746,"data":"[crop-base] epoch 2/12 | loss 2.0480 (proto 0.098, arc 1.950) | train episode acc 0.9749 | train cls acc 0.8775 | novel 5w1s 0.9601 5w5s 0.9868 | 81s\n"}
-,{"stream_name":"stdout","time":469.14206411,"data":"  [crop-base] epoch 3 step 0/107 loss 0.904 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":497.50102253,"data":"  [crop-base] epoch 3 step 50/107 loss 1.338 episode-acc 0.938\n"}
-,{"stream_name":"stdout","time":525.930524771,"data":"  [crop-base] epoch 3 step 100/107 loss 1.674 episode-acc 0.938\n"}
-,{"stream_name":"stdout","time":541.776444003,"data":"[crop-base] epoch 3/12 | loss 1.4497 (proto 0.075, arc 1.374) | train episode acc 0.9825 | train cls acc 0.9099 | novel 5w1s 0.9606 5w5s 0.9860 | 63s\n"}
-,{"stream_name":"stdout","time":543.494864769,"data":"  [crop-base] epoch 4 step 0/107 loss 1.150 episode-acc 0.969\n"}
-,{"stream_name":"stdout","time":571.859777362,"data":"  [crop-base] epoch 4 step 50/107 loss 0.807 episode-acc 0.938\n"}
-,{"stream_name":"stdout","time":600.256565261,"data":"  [crop-base] epoch 4 step 100/107 loss 0.153 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":616.072615895,"data":"[crop-base] epoch 4/12 | loss 0.7594 (proto 0.043, arc 0.717) | train episode acc 0.9912 | train cls acc 0.9556 | novel 5w1s 0.9613 5w5s 0.9873 | 62s\n"}
-,{"stream_name":"stdout","time":617.882062768,"data":"  [crop-base] epoch 5 step 0/107 loss 0.096 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":646.267189102,"data":"  [crop-base] epoch 5 step 50/107 loss 0.761 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":674.658793332,"data":"  [crop-base] epoch 5 step 100/107 loss 0.407 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":690.514601089,"data":"[crop-base] epoch 5/12 | loss 0.5162 (proto 0.030, arc 0.487) | train episode acc 0.9947 | train cls acc 0.9705 | novel 5w1s 0.9558 5w5s 0.9861 | 62s\n"}
-,{"stream_name":"stdout","time":692.009641226,"data":"  [crop-base] epoch 6 step 0/107 loss 1.049 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":720.417988159,"data":"  [crop-base] epoch 6 step 50/107 loss 0.174 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":748.824603461,"data":"  [crop-base] epoch 6 step 100/107 loss 0.381 episode-acc 0.969\n"}
-,{"stream_name":"stdout","time":764.566226496,"data":"[crop-base] epoch 6/12 | loss 0.3110 (proto 0.017, arc 0.294) | train episode acc 0.9974 | train cls acc 0.9828 | novel 5w1s 0.9564 5w5s 0.9867 | 62s\n"}
-,{"stream_name":"stdout","time":766.009148655,"data":"  [crop-base] epoch 7 step 0/107 loss 0.029 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":794.418812011,"data":"  [crop-base] epoch 7 step 50/107 loss 0.250 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":822.810569633,"data":"  [crop-base] epoch 7 step 100/107 loss 0.167 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":838.62969579,"data":"[crop-base] epoch 7/12 | loss 0.1788 (proto 0.010, arc 0.169) | train episode acc 0.9991 | train cls acc 0.9928 | novel 5w1s 0.9544 5w5s 0.9852 | 62s\n"}
-,{"stream_name":"stdout","time":840.101391378,"data":"  [crop-base] epoch 8 step 0/107 loss 0.387 episode-acc 0.969\n"}
-,{"stream_name":"stdout","time":868.479427982,"data":"  [crop-base] epoch 8 step 50/107 loss 0.094 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":896.84258338,"data":"  [crop-base] epoch 8 step 100/107 loss 0.046 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":912.833868814,"data":"[crop-base] epoch 8/12 | loss 0.1396 (proto 0.013, arc 0.127) | train episode acc 0.9977 | train cls acc 0.9937 | novel 5w1s 0.9577 5w5s 0.9861 | 62s\n"}
-,{"stream_name":"stdout","time":914.317882693,"data":"  [crop-base] epoch 9 step 0/107 loss 0.051 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":942.674223539,"data":"  [crop-base] epoch 9 step 50/107 loss 0.027 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":971.059778944,"data":"  [crop-base] epoch 9 step 100/107 loss 0.193 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":986.809739862,"data":"[crop-base] epoch 9/12 | loss 0.0680 (proto 0.006, arc 0.061) | train episode acc 0.9994 | train cls acc 0.9981 | novel 5w1s 0.9564 5w5s 0.9852 | 62s\n"}
-,{"stream_name":"stdout","time":988.315680827,"data":"  [crop-base] epoch 10 step 0/107 loss 0.045 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":1016.653219574,"data":"  [crop-base] epoch 10 step 50/107 loss 0.039 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":1045.023258976,"data":"  [crop-base] epoch 10 step 100/107 loss 0.011 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":1060.85385736,"data":"[crop-base] epoch 10/12 | loss 0.0502 (proto 0.006, arc 0.045) | train episode acc 0.9997 | train cls acc 0.9988 | novel 5w1s 0.9549 5w5s 0.9852 | 62s\n"}
-,{"stream_name":"stdout","time":1062.264009979,"data":"  [crop-base] epoch 11 step 0/107 loss 0.039 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":1090.543695068,"data":"  [crop-base] epoch 11 step 50/107 loss 0.088 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":1118.914422407,"data":"  [crop-base] epoch 11 step 100/107 loss 0.013 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":1134.752441593,"data":"[crop-base] epoch 11/12 | loss 0.0400 (proto 0.005, arc 0.035) | train episode acc 0.9997 | train cls acc 0.9988 | novel 5w1s 0.9552 5w5s 0.9854 | 62s\n"}
-,{"stream_name":"stdout","time":1136.233348662,"data":"  [crop-base] epoch 12 step 0/107 loss 0.006 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":1164.528001844,"data":"  [crop-base] epoch 12 step 50/107 loss 0.030 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":1192.920770139,"data":"  [crop-base] epoch 12 step 100/107 loss 0.013 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":1208.551636837,"data":"[crop-base] epoch 12/12 | loss 0.0336 (proto 0.005, arc 0.028) | train episode acc 0.9994 | train cls acc 0.9994 | novel 5w1s 0.9546 5w5s 0.9853 | 62s\n"}
-,{"stream_name":"stdout","time":1383.649151392,"data":"saved /kaggle/working/models/bird_fewshot_crop_base.pt\n"}
-,{"stream_name":"stdout","time":1383.649192512,"data":"[crop-base] base-class val acc 0.9240 | NOVEL 5w1s 0.9577±0.0039 5w5s 0.9868±0.0015 | novel 48-way 0.9470 | threshold {'threshold': 0.275, 'sim_accuracy': 0.898, 'argmax_acc_when_match_present': 0.9613333333333334, 'gallery_size': 5}\n"}
-,{"stream_name":"stdout","time":1386.906888531,"data":"  [crop-all] epoch 1 step 0/142 loss 12.872 episode-acc 0.938\n"}
-,{"stream_name":"stdout","time":1415.273428366,"data":"  [crop-all] epoch 1 step 50/142 loss 5.212 episode-acc 0.938\n"}
-,{"stream_name":"stdout","time":1443.636808502,"data":"  [crop-all] epoch 1 step 100/142 loss 5.266 episode-acc 0.938\n"}
-,{"stream_name":"stdout","time":1467.126444492,"data":"[crop-all] epoch 1/12 | loss 6.4447 (proto 0.158, arc 6.287) | train episode acc 0.9529 | train cls acc 0.5369 | 82s\n"}
-,{"stream_name":"stdout","time":1468.608820717,"data":"  [crop-all] epoch 2 step 0/142 loss 5.435 episode-acc 0.938\n"}
-,{"stream_name":"stdout","time":1496.981632352,"data":"  [crop-all] epoch 2 step 50/142 loss 2.016 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":1525.387849894,"data":"  [crop-all] epoch 2 step 100/142 loss 0.295 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":1548.867192913,"data":"[crop-all] epoch 2/12 | loss 2.2104 (proto 0.104, arc 2.106) | train episode acc 0.9745 | train cls acc 0.8663 | 82s\n"}
-,{"stream_name":"stdout","time":1550.315667727,"data":"  [crop-all] epoch 3 step 0/142 loss 2.285 episode-acc 0.969\n"}
-,{"stream_name":"stdout","time":1578.697930691,"data":"  [crop-all] epoch 3 step 50/142 loss 0.999 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":1607.08378734,"data":"  [crop-all] epoch 3 step 100/142 loss 1.013 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":1630.561814152,"data":"[crop-all] epoch 3/12 | loss 1.2741 (proto 0.058, arc 1.216) | train episode acc 0.9883 | train cls acc 0.9235 | 82s\n"}
-,{"stream_name":"stdout","time":1632.056149624,"data":"  [crop-all] epoch 4 step 0/142 loss 1.150 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":1660.440257644,"data":"  [crop-all] epoch 4 step 50/142 loss 1.228 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":1688.837176893,"data":"  [crop-all] epoch 4 step 100/142 loss 1.242 episode-acc 0.969\n"}
-,{"stream_name":"stdout","time":1712.288082969,"data":"[crop-all] epoch 4/12 | loss 0.9416 (proto 0.047, arc 0.894) | train episode acc 0.9897 | train cls acc 0.9469 | 82s\n"}
-,{"stream_name":"stdout","time":1713.821197908,"data":"  [crop-all] epoch 5 step 0/142 loss 0.649 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":1742.236172448,"data":"  [crop-all] epoch 5 step 50/142 loss 1.371 episode-acc 0.969\n"}
-,{"stream_name":"stdout","time":1770.603278264,"data":"  [crop-all] epoch 5 step 100/142 loss 0.462 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":1794.098621668,"data":"[crop-all] epoch 5/12 | loss 0.5846 (proto 0.027, arc 0.558) | train episode acc 0.9941 | train cls acc 0.9676 | 82s\n"}
-,{"stream_name":"stdout","time":1795.637605743,"data":"  [crop-all] epoch 6 step 0/142 loss 0.105 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":1824.028929495,"data":"  [crop-all] epoch 6 step 50/142 loss 0.852 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":1852.405391858,"data":"  [crop-all] epoch 6 step 100/142 loss 0.235 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":1875.9016578,"data":"[crop-all] epoch 6/12 | loss 0.3865 (proto 0.018, arc 0.368) | train episode acc 0.9971 | train cls acc 0.9802 | 82s\n"}
-,{"stream_name":"stdout","time":1877.375072406,"data":"  [crop-all] epoch 7 step 0/142 loss 0.106 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":1905.760860064,"data":"  [crop-all] epoch 7 step 50/142 loss 0.115 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":1934.148273107,"data":"  [crop-all] epoch 7 step 100/142 loss 0.107 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":1957.650439683,"data":"[crop-all] epoch 7/12 | loss 0.2312 (proto 0.011, arc 0.221) | train episode acc 0.9982 | train cls acc 0.9891 | 82s\n"}
-,{"stream_name":"stdout","time":1959.068636734,"data":"  [crop-all] epoch 8 step 0/142 loss 0.012 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":1987.449110968,"data":"  [crop-all] epoch 8 step 50/142 loss 0.096 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":2015.853944141,"data":"  [crop-all] epoch 8 step 100/142 loss 0.171 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":2039.308294198,"data":"[crop-all] epoch 8/12 | loss 0.1566 (proto 0.010, arc 0.146) | train episode acc 0.9980 | train cls acc 0.9933 | 82s\n"}
-,{"stream_name":"stdout","time":2040.839817806,"data":"  [crop-all] epoch 9 step 0/142 loss 0.242 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":2069.245221314,"data":"  [crop-all] epoch 9 step 50/142 loss 0.028 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":2097.61605864,"data":"  [crop-all] epoch 9 step 100/142 loss 0.070 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":2121.104410641,"data":"[crop-all] epoch 9/12 | loss 0.0980 (proto 0.008, arc 0.090) | train episode acc 0.9993 | train cls acc 0.9963 | 82s\n"}
-,{"stream_name":"stdout","time":2122.569905832,"data":"  [crop-all] epoch 10 step 0/142 loss 0.015 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":2150.983461843,"data":"  [crop-all] epoch 10 step 50/142 loss 0.051 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":2179.368060861,"data":"  [crop-all] epoch 10 step 100/142 loss 0.026 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":2202.849394936,"data":"[crop-all] epoch 10/12 | loss 0.0588 (proto 0.006, arc 0.053) | train episode acc 0.9996 | train cls acc 0.9988 | 82s\n"}
-,{"stream_name":"stdout","time":2204.323242891,"data":"  [crop-all] epoch 11 step 0/142 loss 0.052 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":2232.702939585,"data":"  [crop-all] epoch 11 step 50/142 loss 0.016 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":2261.065377654,"data":"  [crop-all] epoch 11 step 100/142 loss 0.031 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":2284.571128867,"data":"[crop-all] epoch 11/12 | loss 0.0467 (proto 0.005, arc 0.041) | train episode acc 0.9993 | train cls acc 0.9991 | 82s\n"}
-,{"stream_name":"stdout","time":2286.013682832,"data":"  [crop-all] epoch 12 step 0/142 loss 0.018 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":2314.393051132,"data":"  [crop-all] epoch 12 step 50/142 loss 0.037 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":2342.794367807,"data":"  [crop-all] epoch 12 step 100/142 loss 0.013 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":2366.139576436,"data":"[crop-all] epoch 12/12 | loss 0.0489 (proto 0.005, arc 0.044) | train episode acc 0.9996 | train cls acc 0.9982 | 82s\n"}
-,{"stream_name":"stdout","time":2453.198495682,"data":"saved /kaggle/working/models/bird_fewshot_crop_all.pt\n"}
-,{"stream_name":"stdout","time":2453.198527397,"data":"[crop] 195-way validation accuracy (prototypes from training images): top-1 0.9244 top-5 0.9791\n"}
-,{"stream_name":"stdout","time":2453.19853348,"data":"==================================================================================================== \n"}
-,{"stream_name":"stdout","time":2453.198539225,"data":"Experiment: seg\n"}
-,{"stream_name":"stdout","time":2453.198544008,"data":"====================================================================================================\n"}
-,{"stream_name":"stdout","time":2542.270400537,"data":"[seg-base] epoch 0 (pretrained backbone features): novel 5-way 1-shot 0.9478 | 5-shot 0.9828\n"}
-,{"stream_name":"stdout","time":2549.486683247,"data":"  [seg-base] epoch 1 step 0/107 loss 12.355 episode-acc 0.844\n"}
-,{"stream_name":"stdout","time":2607.662913145,"data":"  [seg-base] epoch 1 step 50/107 loss 5.923 episode-acc 0.969\n"}
-,{"stream_name":"stdout","time":2653.319174268,"data":"  [seg-base] epoch 1 step 100/107 loss 3.476 episode-acc 0.875\n"}
-,{"stream_name":"stdout","time":2677.230747088,"data":"[seg-base] epoch 1/12 | loss 6.7666 (proto 0.248, arc 6.518) | train episode acc 0.9252 | train cls acc 0.5117 | novel 5w1s 0.9434 5w5s 0.9834 | 115s\n"}
-,{"stream_name":"stdout","time":2680.39581904,"data":"  [seg-base] epoch 2 step 0/107 loss 4.132 episode-acc 0.969\n"}
-,{"stream_name":"stdout","time":2715.973025137,"data":"  [seg-base] epoch 2 step 50/107 loss 2.781 episode-acc 0.969\n"}
-,{"stream_name":"stdout","time":2748.342396452,"data":"  [seg-base] epoch 2 step 100/107 loss 1.864 episode-acc 0.938\n"}
-,{"stream_name":"stdout","time":2771.13269403,"data":"[seg-base] epoch 2/12 | loss 2.6431 (proto 0.154, arc 2.489) | train episode acc 0.9591 | train cls acc 0.8389 | novel 5w1s 0.9384 5w5s 0.9812 | 75s\n"}
-,{"stream_name":"stdout","time":2774.039653909,"data":"  [seg-base] epoch 3 step 0/107 loss 1.033 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":2803.569555118,"data":"  [seg-base] epoch 3 step 50/107 loss 1.515 episode-acc 0.938\n"}
-,{"stream_name":"stdout","time":2832.126560506,"data":"  [seg-base] epoch 3 step 100/107 loss 1.999 episode-acc 0.938\n"}
-,{"stream_name":"stdout","time":2855.058151615,"data":"[seg-base] epoch 3/12 | loss 1.8972 (proto 0.115, arc 1.783) | train episode acc 0.9688 | train cls acc 0.8819 | novel 5w1s 0.9400 5w5s 0.9814 | 65s\n"}
-,{"stream_name":"stdout","time":2857.358498102,"data":"  [seg-base] epoch 4 step 0/107 loss 1.809 episode-acc 0.969\n"}
-,{"stream_name":"stdout","time":2886.69591465,"data":"  [seg-base] epoch 4 step 50/107 loss 1.010 episode-acc 0.938\n"}
-,{"stream_name":"stdout","time":2914.947505484,"data":"  [seg-base] epoch 4 step 100/107 loss 0.356 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":2937.710691436,"data":"[seg-base] epoch 4/12 | loss 1.2798 (proto 0.082, arc 1.198) | train episode acc 0.9801 | train cls acc 0.9235 | novel 5w1s 0.9430 5w5s 0.9834 | 63s\n"}
-,{"stream_name":"stdout","time":2940.05579616,"data":"  [seg-base] epoch 5 step 0/107 loss 0.251 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":2969.222100412,"data":"  [seg-base] epoch 5 step 50/107 loss 0.873 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":2997.558454686,"data":"  [seg-base] epoch 5 step 100/107 loss 0.826 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":3020.120113508,"data":"[seg-base] epoch 5/12 | loss 0.9932 (proto 0.066, arc 0.927) | train episode acc 0.9834 | train cls acc 0.9423 | novel 5w1s 0.9388 5w5s 0.9804 | 63s\n"}
-,{"stream_name":"stdout","time":3022.352325927,"data":"  [seg-base] epoch 6 step 0/107 loss 1.127 episode-acc 0.969\n"}
-,{"stream_name":"stdout","time":3051.327983136,"data":"  [seg-base] epoch 6 step 50/107 loss 0.752 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":3079.915374413,"data":"  [seg-base] epoch 6 step 100/107 loss 0.148 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":3102.637365779,"data":"[seg-base] epoch 6/12 | loss 0.7410 (proto 0.046, arc 0.695) | train episode acc 0.9886 | train cls acc 0.9563 | novel 5w1s 0.9370 5w5s 0.9804 | 63s\n"}
-,{"stream_name":"stdout","time":3104.820216519,"data":"  [seg-base] epoch 7 step 0/107 loss 0.272 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":3133.667823822,"data":"  [seg-base] epoch 7 step 50/107 loss 0.259 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":3162.265513806,"data":"  [seg-base] epoch 7 step 100/107 loss 0.430 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":3184.834475161,"data":"[seg-base] epoch 7/12 | loss 0.4877 (proto 0.025, arc 0.462) | train episode acc 0.9962 | train cls acc 0.9727 | novel 5w1s 0.9330 5w5s 0.9792 | 63s\n"}
-,{"stream_name":"stdout","time":3187.015637042,"data":"  [seg-base] epoch 8 step 0/107 loss 0.703 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":3215.87635281,"data":"  [seg-base] epoch 8 step 50/107 loss 0.321 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":3244.491663985,"data":"  [seg-base] epoch 8 step 100/107 loss 0.059 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":3267.116813995,"data":"[seg-base] epoch 8/12 | loss 0.3580 (proto 0.023, arc 0.335) | train episode acc 0.9950 | train cls acc 0.9815 | novel 5w1s 0.9337 5w5s 0.9792 | 63s\n"}
-,{"stream_name":"stdout","time":3269.265553343,"data":"  [seg-base] epoch 9 step 0/107 loss 0.223 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":3298.181370106,"data":"  [seg-base] epoch 9 step 50/107 loss 0.341 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":3326.692602191,"data":"  [seg-base] epoch 9 step 100/107 loss 0.860 episode-acc 0.969\n"}
-,{"stream_name":"stdout","time":3349.325444473,"data":"[seg-base] epoch 9/12 | loss 0.2652 (proto 0.019, arc 0.246) | train episode acc 0.9968 | train cls acc 0.9877 | novel 5w1s 0.9339 5w5s 0.9791 | 63s\n"}
-,{"stream_name":"stdout","time":3351.532680897,"data":"  [seg-base] epoch 10 step 0/107 loss 0.220 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":3380.566804135,"data":"  [seg-base] epoch 10 step 50/107 loss 0.182 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":3409.137312545,"data":"  [seg-base] epoch 10 step 100/107 loss 0.166 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":3431.833613312,"data":"[seg-base] epoch 10/12 | loss 0.2136 (proto 0.016, arc 0.197) | train episode acc 0.9968 | train cls acc 0.9909 | novel 5w1s 0.9332 5w5s 0.9784 | 63s\n"}
-,{"stream_name":"stdout","time":3433.906896081,"data":"  [seg-base] epoch 11 step 0/107 loss 0.333 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":3463.191636722,"data":"  [seg-base] epoch 11 step 50/107 loss 0.212 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":3491.778523038,"data":"  [seg-base] epoch 11 step 100/107 loss 0.048 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":3514.793294061,"data":"[seg-base] epoch 11/12 | loss 0.1683 (proto 0.013, arc 0.155) | train episode acc 0.9982 | train cls acc 0.9923 | novel 5w1s 0.9327 5w5s 0.9781 | 63s\n"}
-,{"stream_name":"stdout","time":3516.978920652,"data":"  [seg-base] epoch 12 step 0/107 loss 0.166 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":3546.096565317,"data":"  [seg-base] epoch 12 step 50/107 loss 0.161 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":3574.576029646,"data":"  [seg-base] epoch 12 step 100/107 loss 0.123 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":3597.121417287,"data":"[seg-base] epoch 12/12 | loss 0.1450 (proto 0.012, arc 0.133) | train episode acc 0.9974 | train cls acc 0.9952 | novel 5w1s 0.9326 5w5s 0.9779 | 63s\n"}
-,{"stream_name":"stdout","time":3743.205722485,"data":"saved /kaggle/working/models/bird_fewshot_seg_base.pt\n"}
-,{"stream_name":"stdout","time":3743.205765163,"data":"[seg-base] base-class val acc 0.9101 | NOVEL 5w1s 0.9382±0.0047 5w5s 0.9805±0.0019 | novel 48-way 0.9329 | threshold {'threshold': 0.29, 'sim_accuracy': 0.876, 'argmax_acc_when_match_present': 0.944, 'gallery_size': 5}\n"}
-,{"stream_name":"stdout","time":3747.249019429,"data":"  [seg-all] epoch 1 step 0/142 loss 12.704 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":3775.610113745,"data":"  [seg-all] epoch 1 step 50/142 loss 5.865 episode-acc 0.875\n"}
-,{"stream_name":"stdout","time":3803.878860236,"data":"  [seg-all] epoch 1 step 100/142 loss 5.367 episode-acc 0.906\n"}
-,{"stream_name":"stdout","time":3827.41168588,"data":"[seg-all] epoch 1/12 | loss 7.0495 (proto 0.252, arc 6.797) | train episode acc 0.9318 | train cls acc 0.4882 | 83s\n"}
-,{"stream_name":"stdout","time":3829.549432716,"data":"  [seg-all] epoch 2 step 0/142 loss 5.369 episode-acc 0.875\n"}
-,{"stream_name":"stdout","time":3857.958446864,"data":"  [seg-all] epoch 2 step 50/142 loss 3.475 episode-acc 0.969\n"}
-,{"stream_name":"stdout","time":3886.327784987,"data":"  [seg-all] epoch 2 step 100/142 loss 0.914 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":3909.844143332,"data":"[seg-all] epoch 2/12 | loss 2.9458 (proto 0.157, arc 2.789) | train episode acc 0.9599 | train cls acc 0.8140 | 82s\n"}
-,{"stream_name":"stdout","time":3911.883821597,"data":"  [seg-all] epoch 3 step 0/142 loss 3.173 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":3940.318451545,"data":"  [seg-all] epoch 3 step 50/142 loss 1.030 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":3968.690084775,"data":"  [seg-all] epoch 3 step 100/142 loss 1.306 episode-acc 0.938\n"}
-,{"stream_name":"stdout","time":3992.182256166,"data":"[seg-all] epoch 3/12 | loss 1.7939 (proto 0.105, arc 1.689) | train episode acc 0.9740 | train cls acc 0.8901 | 82s\n"}
-,{"stream_name":"stdout","time":3994.288934041,"data":"  [seg-all] epoch 4 step 0/142 loss 1.053 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":4022.808439642,"data":"  [seg-all] epoch 4 step 50/142 loss 1.893 episode-acc 0.969\n"}
-,{"stream_name":"stdout","time":4051.164166003,"data":"  [seg-all] epoch 4 step 100/142 loss 1.531 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":4074.662712893,"data":"[seg-all] epoch 4/12 | loss 1.4411 (proto 0.077, arc 1.364) | train episode acc 0.9784 | train cls acc 0.9148 | 82s\n"}
-,{"stream_name":"stdout","time":4076.809003486,"data":"  [seg-all] epoch 5 step 0/142 loss 0.990 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":4105.227928838,"data":"  [seg-all] epoch 5 step 50/142 loss 1.509 episode-acc 0.969\n"}
-,{"stream_name":"stdout","time":4133.580523245,"data":"  [seg-all] epoch 5 step 100/142 loss 0.849 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":4157.091738767,"data":"[seg-all] epoch 5/12 | loss 1.0265 (proto 0.055, arc 0.971) | train episode acc 0.9839 | train cls acc 0.9410 | 82s\n"}
-,{"stream_name":"stdout","time":4159.302587043,"data":"  [seg-all] epoch 6 step 0/142 loss 0.633 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":4187.682739057,"data":"  [seg-all] epoch 6 step 50/142 loss 1.470 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":4216.022986586,"data":"  [seg-all] epoch 6 step 100/142 loss 0.408 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":4239.535899684,"data":"[seg-all] epoch 6/12 | loss 0.7977 (proto 0.039, arc 0.758) | train episode acc 0.9899 | train cls acc 0.9537 | 82s\n"}
-,{"stream_name":"stdout","time":4241.721329272,"data":"  [seg-all] epoch 7 step 0/142 loss 0.669 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":4270.097267674,"data":"  [seg-all] epoch 7 step 50/142 loss 0.358 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":4298.462696665,"data":"  [seg-all] epoch 7 step 100/142 loss 0.252 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":4321.974534969,"data":"[seg-all] epoch 7/12 | loss 0.5374 (proto 0.028, arc 0.509) | train episode acc 0.9932 | train cls acc 0.9723 | 82s\n"}
-,{"stream_name":"stdout","time":4324.018750556,"data":"  [seg-all] epoch 8 step 0/142 loss 0.227 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":4352.416398619,"data":"  [seg-all] epoch 8 step 50/142 loss 0.403 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":4380.783806001,"data":"  [seg-all] epoch 8 step 100/142 loss 0.648 episode-acc 0.969\n"}
-,{"stream_name":"stdout","time":4404.271577526,"data":"[seg-all] epoch 8/12 | loss 0.4238 (proto 0.026, arc 0.398) | train episode acc 0.9947 | train cls acc 0.9782 | 82s\n"}
-,{"stream_name":"stdout","time":4406.3879132,"data":"  [seg-all] epoch 9 step 0/142 loss 0.653 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":4434.795150705,"data":"  [seg-all] epoch 9 step 50/142 loss 0.219 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":4463.128660841,"data":"  [seg-all] epoch 9 step 100/142 loss 0.184 episode-acc 0.969\n"}
-,{"stream_name":"stdout","time":4486.642199362,"data":"[seg-all] epoch 9/12 | loss 0.3170 (proto 0.020, arc 0.297) | train episode acc 0.9963 | train cls acc 0.9856 | 82s\n"}
-,{"stream_name":"stdout","time":4488.741172249,"data":"  [seg-all] epoch 10 step 0/142 loss 0.194 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":4517.090929508,"data":"  [seg-all] epoch 10 step 50/142 loss 0.137 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":4545.451914788,"data":"  [seg-all] epoch 10 step 100/142 loss 0.189 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":4568.950386418,"data":"[seg-all] epoch 10/12 | loss 0.2352 (proto 0.018, arc 0.218) | train episode acc 0.9963 | train cls acc 0.9890 | 82s\n"}
-,{"stream_name":"stdout","time":4571.163148652,"data":"  [seg-all] epoch 11 step 0/142 loss 0.201 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":4599.433249091,"data":"  [seg-all] epoch 11 step 50/142 loss 0.286 episode-acc 0.969\n"}
-,{"stream_name":"stdout","time":4627.757519537,"data":"  [seg-all] epoch 11 step 100/142 loss 0.205 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":4651.273355875,"data":"[seg-all] epoch 11/12 | loss 0.2046 (proto 0.015, arc 0.190) | train episode acc 0.9971 | train cls acc 0.9914 | 82s\n"}
-,{"stream_name":"stdout","time":4653.331365655,"data":"  [seg-all] epoch 12 step 0/142 loss 0.075 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":4681.657492165,"data":"  [seg-all] epoch 12 step 50/142 loss 0.089 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":4709.988596159,"data":"  [seg-all] epoch 12 step 100/142 loss 0.030 episode-acc 1.000\n"}
-,{"stream_name":"stdout","time":4733.166235942,"data":"[seg-all] epoch 12/12 | loss 0.1883 (proto 0.012, arc 0.177) | train episode acc 0.9976 | train cls acc 0.9920 | 82s\n"}
-,{"stream_name":"stdout","time":4822.088745367,"data":"saved /kaggle/working/models/bird_fewshot_seg_all.pt\n"}
-,{"stream_name":"stdout","time":4822.088783386,"data":"[seg] 195-way validation accuracy (prototypes from training images): top-1 0.9066 top-5 0.9765\n"}
-,{"stream_name":"stdout","time":4822.926731597,"data":"saved /kaggle/working/models/bird_fewshot_thresholds.json\n"}
-,{"stream_name":"stdout","time":4858.790176287,"data":"detector: /kaggle/input/notebooks/minagergessamaan/vision-3/models/bird_detector_yolo.pt | segmenter: None\n"}
-,{"stream_name":"stdout","time":4860.300188081,"data":"Installing ultralytics ...\n"}
-,{"stream_name":"stdout","time":4865.499155925,"data":"Creating new Ultralytics Settings v0.0.8 file ✅ \n"}
-,{"stream_name":"stdout","time":4865.499183183,"data":"View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'\n"}
-,{"stream_name":"stdout","time":4865.499190079,"data":"Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings\n"}
-,{"stream_name":"stdout","time":4927.80859513,"data":"[crop] 195-way validation accuracy with predicted boxes: 0.9253\n"}
-,{"stream_name":"stdout","time":4927.808626662,"data":"skip seg: model not found\n"}
-,{"stream_name":"stdout","time":4937.996498786,"data":"saved /kaggle/working/results/bird_fewshot.json\n"}
-,{"stream_name":"stderr","time":4944.778435867,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
-,{"stream_name":"stderr","time":4944.778465682,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
-,{"stream_name":"stderr","time":4944.940852032,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
-,{"stream_name":"stderr","time":4944.940879112,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
-,{"stream_name":"stderr","time":4945.738696837,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
-,{"stream_name":"stderr","time":4945.919280767,"data":"[NbConvertApp] Writing 4821268 bytes to __notebook__.ipynb\n"}
-,{"stream_name":"stderr","time":4948.487238276,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
-,{"stream_name":"stderr","time":4949.319680539,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
-,{"stream_name":"stderr","time":4949.319707019,"data":"[NbConvertApp] Making directory __results___files\n"}
-,{"stream_name":"stderr","time":4949.319855429,"data":"[NbConvertApp] Making directory __results___files\n"}
-,{"stream_name":"stderr","time":4949.320094763,"data":"[NbConvertApp] Making directory __results___files\n"}
-,{"stream_name":"stderr","time":4949.320278388,"data":"[NbConvertApp] Making directory __results___files\n"}
-,{"stream_name":"stderr","time":4949.320474501,"data":"[NbConvertApp] Making directory __results___files\n"}
-,{"stream_name":"stderr","time":4949.321265159,"data":"[NbConvertApp] Making directory __results___files\n"}
-,{"stream_name":"stderr","time":4949.321903154,"data":"[NbConvertApp] Making directory __results___files\n"}
-,{"stream_name":"stderr","time":4949.322195335,"data":"[NbConvertApp] Making directory __results___files\n"}
-,{"stream_name":"stderr","time":4949.322488357,"data":"[NbConvertApp] Writing 590999 bytes to __results__.html\n"}
-]
+Kaggle=True  Colab=False  smoke_test=False
+Dataset root : /kaggle/input/datasets/minagergessamaan/vision-dataset
+Outputs      : /kaggle/working
+Torch 2.11.0+cu130 | device: cuda | GPU: Tesla T4 x2
+split    train   val
+species             
+bird      9129  2302
+cat       1369   345
+dog       3300   819
+195 bird classes: 147 base, 48 novel | 11431 images
+ResNet-12 from scratch: 12.8 M parameters, all randomly initialised
+==================================================================================================== 
+Experiment: crop
+====================================================================================================
+[crop-base] epoch 0 (random weights): novel 5-way 1-shot 0.2625 | 5-shot 0.3160
+  [crop-base] epoch 1 step 0/107 loss 10.201 episode-acc 0.125
+  [crop-base] epoch 1 step 50/107 loss 8.377 episode-acc 0.156
+  [crop-base] epoch 1 step 100/107 loss 8.414 episode-acc 0.062
+[crop-base] epoch 1/80 | loss 8.3983 (proto 2.943, cls 5.455) | train episode acc 0.1583 | train cls acc 0.0301 | 165s
+  [crop-base] epoch 2 step 0/107 loss 8.225 episode-acc 0.125
+  [crop-base] epoch 2 step 50/107 loss 7.660 episode-acc 0.188
+  [crop-base] epoch 2 step 100/107 loss 7.794 episode-acc 0.125
+[crop-base] epoch 2/80 | loss 7.9955 (proto 2.508, cls 5.487) | train episode acc 0.1998 | train cls acc 0.0421 | 80s
+  [crop-base] epoch 3 step 0/107 loss 8.022 episode-acc 0.219
+  [crop-base] epoch 3 step 50/107 loss 8.090 episode-acc 0.250
+  [crop-base] epoch 3 step 100/107 loss 8.092 episode-acc 0.281
+[crop-base] epoch 3/80 | loss 7.8176 (proto 2.369, cls 5.448) | train episode acc 0.2328 | train cls acc 0.0590 | 52s
+  [crop-base] epoch 4 step 0/107 loss 8.092 episode-acc 0.125
+  [crop-base] epoch 4 step 50/107 loss 8.083 episode-acc 0.188
+  [crop-base] epoch 4 step 100/107 loss 7.402 episode-acc 0.281
+[crop-base] epoch 4/80 | loss 7.6212 (proto 2.267, cls 5.354) | train episode acc 0.2696 | train cls acc 0.0756 | 51s
+  [crop-base] epoch 5 step 0/107 loss 7.448 episode-acc 0.250
+  [crop-base] epoch 5 step 50/107 loss 7.223 episode-acc 0.406
+  [crop-base] epoch 5 step 100/107 loss 7.009 episode-acc 0.312
+[crop-base] epoch 5/80 | loss 7.3363 (proto 2.125, cls 5.212) | train episode acc 0.3105 | train cls acc 0.1086 | novel 5w1s 0.4977 5w5s 0.6328 | 51s
+  [crop-base] epoch 6 step 0/107 loss 7.382 episode-acc 0.250
+  [crop-base] epoch 6 step 50/107 loss 7.518 episode-acc 0.219
+  [crop-base] epoch 6 step 100/107 loss 7.611 episode-acc 0.375
+[crop-base] epoch 6/80 | loss 7.1338 (proto 1.984, cls 5.149) | train episode acc 0.3516 | train cls acc 0.1341 | 51s
+  [crop-base] epoch 7 step 0/107 loss 6.794 episode-acc 0.406
+  [crop-base] epoch 7 step 50/107 loss 6.550 episode-acc 0.469
+  [crop-base] epoch 7 step 100/107 loss 7.145 episode-acc 0.281
+[crop-base] epoch 7/80 | loss 7.0014 (proto 1.874, cls 5.128) | train episode acc 0.3902 | train cls acc 0.1641 | 51s
+  [crop-base] epoch 8 step 0/107 loss 7.138 episode-acc 0.344
+  [crop-base] epoch 8 step 50/107 loss 6.337 episode-acc 0.562
+  [crop-base] epoch 8 step 100/107 loss 6.835 episode-acc 0.344
+[crop-base] epoch 8/80 | loss 6.8084 (proto 1.747, cls 5.062) | train episode acc 0.4191 | train cls acc 0.1891 | 51s
+  [crop-base] epoch 9 step 0/107 loss 6.667 episode-acc 0.469
+  [crop-base] epoch 9 step 50/107 loss 6.667 episode-acc 0.375
+  [crop-base] epoch 9 step 100/107 loss 6.993 episode-acc 0.469
+[crop-base] epoch 9/80 | loss 6.8752 (proto 1.721, cls 5.154) | train episode acc 0.4381 | train cls acc 0.2091 | 51s
+  [crop-base] epoch 10 step 0/107 loss 7.384 episode-acc 0.344
+  [crop-base] epoch 10 step 50/107 loss 6.378 episode-acc 0.469
+  [crop-base] epoch 10 step 100/107 loss 7.083 episode-acc 0.438
+[crop-base] epoch 10/80 | loss 6.6726 (proto 1.583, cls 5.090) | train episode acc 0.4737 | train cls acc 0.2317 | novel 5w1s 0.6100 5w5s 0.7604 | 51s
+  [crop-base] epoch 11 step 0/107 loss 7.082 episode-acc 0.438
+  [crop-base] epoch 11 step 50/107 loss 5.722 episode-acc 0.500
+  [crop-base] epoch 11 step 100/107 loss 6.800 episode-acc 0.406
+[crop-base] epoch 11/80 | loss 6.3656 (proto 1.516, cls 4.850) | train episode acc 0.4933 | train cls acc 0.2680 | 51s
+  [crop-base] epoch 12 step 0/107 loss 6.627 episode-acc 0.438
+  [crop-base] epoch 12 step 50/107 loss 6.111 episode-acc 0.438
+  [crop-base] epoch 12 step 100/107 loss 5.636 episode-acc 0.625
+[crop-base] epoch 12/80 | loss 6.0274 (proto 1.413, cls 4.614) | train episode acc 0.5327 | train cls acc 0.2979 | 51s
+  [crop-base] epoch 13 step 0/107 loss 6.792 episode-acc 0.406
+  [crop-base] epoch 13 step 50/107 loss 5.156 episode-acc 0.750
+  [crop-base] epoch 13 step 100/107 loss 6.068 episode-acc 0.531
+[crop-base] epoch 13/80 | loss 5.8024 (proto 1.333, cls 4.469) | train episode acc 0.5505 | train cls acc 0.3125 | 51s
+  [crop-base] epoch 14 step 0/107 loss 5.029 episode-acc 0.594
+  [crop-base] epoch 14 step 50/107 loss 4.697 episode-acc 0.594
+  [crop-base] epoch 14 step 100/107 loss 5.428 episode-acc 0.562
+[crop-base] epoch 14/80 | loss 5.5682 (proto 1.314, cls 4.254) | train episode acc 0.5672 | train cls acc 0.3527 | 51s
+  [crop-base] epoch 15 step 0/107 loss 4.882 episode-acc 0.594
+  [crop-base] epoch 15 step 50/107 loss 4.850 episode-acc 0.750
+  [crop-base] epoch 15 step 100/107 loss 5.490 episode-acc 0.594
+[crop-base] epoch 15/80 | loss 5.3179 (proto 1.229, cls 4.088) | train episode acc 0.5853 | train cls acc 0.3662 | novel 5w1s 0.6320 5w5s 0.7870 | 51s
+  [crop-base] epoch 16 step 0/107 loss 6.249 episode-acc 0.500
+  [crop-base] epoch 16 step 50/107 loss 5.125 episode-acc 0.594
+  [crop-base] epoch 16 step 100/107 loss 4.975 episode-acc 0.594
+[crop-base] epoch 16/80 | loss 5.1303 (proto 1.181, cls 3.949) | train episode acc 0.6016 | train cls acc 0.3906 | 51s
+  [crop-base] epoch 17 step 0/107 loss 5.486 episode-acc 0.625
+  [crop-base] epoch 17 step 50/107 loss 4.916 episode-acc 0.562
+  [crop-base] epoch 17 step 100/107 loss 4.699 episode-acc 0.500
+[crop-base] epoch 17/80 | loss 5.0476 (proto 1.153, cls 3.894) | train episode acc 0.6081 | train cls acc 0.3981 | 51s
+  [crop-base] epoch 18 step 0/107 loss 5.302 episode-acc 0.500
+  [crop-base] epoch 18 step 50/107 loss 4.514 episode-acc 0.750
+  [crop-base] epoch 18 step 100/107 loss 5.089 episode-acc 0.469
+[crop-base] epoch 18/80 | loss 4.7614 (proto 1.083, cls 3.678) | train episode acc 0.6349 | train cls acc 0.4268 | 51s
+  [crop-base] epoch 19 step 0/107 loss 5.670 episode-acc 0.688
+  [crop-base] epoch 19 step 50/107 loss 4.974 episode-acc 0.750
+  [crop-base] epoch 19 step 100/107 loss 6.070 episode-acc 0.531
+[crop-base] epoch 19/80 | loss 4.6648 (proto 1.026, cls 3.639) | train episode acc 0.6533 | train cls acc 0.4393 | 51s
+  [crop-base] epoch 20 step 0/107 loss 4.031 episode-acc 0.688
+  [crop-base] epoch 20 step 50/107 loss 4.713 episode-acc 0.688
+  [crop-base] epoch 20 step 100/107 loss 4.695 episode-acc 0.531
+[crop-base] epoch 20/80 | loss 4.5074 (proto 0.994, cls 3.513) | train episode acc 0.6703 | train cls acc 0.4582 | novel 5w1s 0.7039 5w5s 0.8386 | 51s
+  [crop-base] epoch 21 step 0/107 loss 3.847 episode-acc 0.750
+  [crop-base] epoch 21 step 50/107 loss 5.023 episode-acc 0.438
+  [crop-base] epoch 21 step 100/107 loss 4.042 episode-acc 0.719
+[crop-base] epoch 21/80 | loss 4.4053 (proto 0.957, cls 3.448) | train episode acc 0.6720 | train cls acc 0.4696 | 51s
+  [crop-base] epoch 22 step 0/107 loss 3.974 episode-acc 0.688
+  [crop-base] epoch 22 step 50/107 loss 4.472 episode-acc 0.531
+  [crop-base] epoch 22 step 100/107 loss 4.696 episode-acc 0.625
+[crop-base] epoch 22/80 | loss 4.1135 (proto 0.869, cls 3.244) | train episode acc 0.7150 | train cls acc 0.5105 | 51s
+  [crop-base] epoch 23 step 0/107 loss 4.443 episode-acc 0.750
+  [crop-base] epoch 23 step 50/107 loss 4.541 episode-acc 0.688
+  [crop-base] epoch 23 step 100/107 loss 3.393 episode-acc 0.781
+[crop-base] epoch 23/80 | loss 4.1617 (proto 0.899, cls 3.263) | train episode acc 0.7009 | train cls acc 0.4909 | 51s
+  [crop-base] epoch 24 step 0/107 loss 4.135 episode-acc 0.656
+  [crop-base] epoch 24 step 50/107 loss 3.313 episode-acc 0.781
+  [crop-base] epoch 24 step 100/107 loss 3.703 episode-acc 0.688
+[crop-base] epoch 24/80 | loss 4.0102 (proto 0.852, cls 3.158) | train episode acc 0.7150 | train cls acc 0.5207 | 51s
+  [crop-base] epoch 25 step 0/107 loss 3.089 episode-acc 0.844
+  [crop-base] epoch 25 step 50/107 loss 3.494 episode-acc 0.812
+  [crop-base] epoch 25 step 100/107 loss 4.295 episode-acc 0.656
+[crop-base] epoch 25/80 | loss 3.7939 (proto 0.766, cls 3.028) | train episode acc 0.7398 | train cls acc 0.5358 | novel 5w1s 0.7428 5w5s 0.8752 | 49s
+  [crop-base] epoch 26 step 0/107 loss 3.013 episode-acc 0.812
+  [crop-base] epoch 26 step 50/107 loss 3.469 episode-acc 0.812
+  [crop-base] epoch 26 step 100/107 loss 3.740 episode-acc 0.844
+[crop-base] epoch 26/80 | loss 3.7923 (proto 0.764, cls 3.028) | train episode acc 0.7450 | train cls acc 0.5429 | 49s
+  [crop-base] epoch 27 step 0/107 loss 3.533 episode-acc 0.812
+  [crop-base] epoch 27 step 50/107 loss 3.595 episode-acc 0.812
+  [crop-base] epoch 27 step 100/107 loss 3.346 episode-acc 0.750
+[crop-base] epoch 27/80 | loss 3.6725 (proto 0.750, cls 2.923) | train episode acc 0.7550 | train cls acc 0.5666 | 49s
+  [crop-base] epoch 28 step 0/107 loss 3.271 episode-acc 0.812
+  [crop-base] epoch 28 step 50/107 loss 3.426 episode-acc 0.750
+  [crop-base] epoch 28 step 100/107 loss 2.890 episode-acc 0.844
+[crop-base] epoch 28/80 | loss 3.5522 (proto 0.719, cls 2.833) | train episode acc 0.7634 | train cls acc 0.5740 | 49s
+  [crop-base] epoch 29 step 0/107 loss 3.815 episode-acc 0.812
+  [crop-base] epoch 29 step 50/107 loss 4.566 episode-acc 0.656
+  [crop-base] epoch 29 step 100/107 loss 3.064 episode-acc 0.812
+[crop-base] epoch 29/80 | loss 3.3925 (proto 0.650, cls 2.743) | train episode acc 0.7713 | train cls acc 0.5961 | 49s
+  [crop-base] epoch 30 step 0/107 loss 2.412 episode-acc 0.938
+  [crop-base] epoch 30 step 50/107 loss 2.725 episode-acc 0.812
+  [crop-base] epoch 30 step 100/107 loss 3.518 episode-acc 0.750
+[crop-base] epoch 30/80 | loss 3.2848 (proto 0.605, cls 2.679) | train episode acc 0.7973 | train cls acc 0.6094 | novel 5w1s 0.7428 5w5s 0.8728 | 49s
+  [crop-base] epoch 31 step 0/107 loss 2.814 episode-acc 0.781
+  [crop-base] epoch 31 step 50/107 loss 3.212 episode-acc 0.750
+  [crop-base] epoch 31 step 100/107 loss 3.278 episode-acc 0.781
+[crop-base] epoch 31/80 | loss 3.1473 (proto 0.616, cls 2.531) | train episode acc 0.7944 | train cls acc 0.6265 | 48s
+  [crop-base] epoch 32 step 0/107 loss 3.289 episode-acc 0.812
+  [crop-base] epoch 32 step 50/107 loss 2.749 episode-acc 0.844
+  [crop-base] epoch 32 step 100/107 loss 2.628 episode-acc 0.812
+[crop-base] epoch 32/80 | loss 3.0849 (proto 0.575, cls 2.509) | train episode acc 0.8043 | train cls acc 0.6374 | 49s
+  [crop-base] epoch 33 step 0/107 loss 3.115 episode-acc 0.781
+  [crop-base] epoch 33 step 50/107 loss 3.013 episode-acc 0.844
+  [crop-base] epoch 33 step 100/107 loss 2.673 episode-acc 0.812
+[crop-base] epoch 33/80 | loss 2.9907 (proto 0.538, cls 2.453) | train episode acc 0.8163 | train cls acc 0.6472 | 49s
+  [crop-base] epoch 34 step 0/107 loss 5.053 episode-acc 0.531
+  [crop-base] epoch 34 step 50/107 loss 2.280 episode-acc 0.969
+  [crop-base] epoch 34 step 100/107 loss 2.517 episode-acc 0.875
+[crop-base] epoch 34/80 | loss 2.9920 (proto 0.556, cls 2.436) | train episode acc 0.8143 | train cls acc 0.6488 | 48s
+  [crop-base] epoch 35 step 0/107 loss 3.111 episode-acc 0.719
+  [crop-base] epoch 35 step 50/107 loss 3.053 episode-acc 0.844
+  [crop-base] epoch 35 step 100/107 loss 2.692 episode-acc 0.844
+[crop-base] epoch 35/80 | loss 2.7965 (proto 0.507, cls 2.289) | train episode acc 0.8321 | train cls acc 0.6688 | novel 5w1s 0.7613 5w5s 0.8861 | 49s
+  [crop-base] epoch 36 step 0/107 loss 3.832 episode-acc 0.781
+  [crop-base] epoch 36 step 50/107 loss 2.545 episode-acc 0.938
+  [crop-base] epoch 36 step 100/107 loss 2.771 episode-acc 0.781
+[crop-base] epoch 36/80 | loss 2.7065 (proto 0.466, cls 2.241) | train episode acc 0.8452 | train cls acc 0.6904 | 48s
+  [crop-base] epoch 37 step 0/107 loss 2.883 episode-acc 0.812
+  [crop-base] epoch 37 step 50/107 loss 2.223 episode-acc 0.938
+  [crop-base] epoch 37 step 100/107 loss 2.484 episode-acc 0.906
+[crop-base] epoch 37/80 | loss 2.6376 (proto 0.449, cls 2.189) | train episode acc 0.8540 | train cls acc 0.6930 | 48s
+  [crop-base] epoch 38 step 0/107 loss 2.459 episode-acc 0.812
+  [crop-base] epoch 38 step 50/107 loss 2.922 episode-acc 0.719
+  [crop-base] epoch 38 step 100/107 loss 2.968 episode-acc 0.844
+[crop-base] epoch 38/80 | loss 2.5758 (proto 0.423, cls 2.153) | train episode acc 0.8619 | train cls acc 0.6944 | 48s
+  [crop-base] epoch 39 step 0/107 loss 2.172 episode-acc 0.812
+  [crop-base] epoch 39 step 50/107 loss 2.707 episode-acc 0.875
+  [crop-base] epoch 39 step 100/107 loss 1.876 episode-acc 0.906
+[crop-base] epoch 39/80 | loss 2.3752 (proto 0.369, cls 2.006) | train episode acc 0.8803 | train cls acc 0.7224 | 48s
+  [crop-base] epoch 40 step 0/107 loss 2.572 episode-acc 0.875
+  [crop-base] epoch 40 step 50/107 loss 3.202 episode-acc 0.844
+  [crop-base] epoch 40 step 100/107 loss 1.804 episode-acc 0.906
+[crop-base] epoch 40/80 | loss 2.3342 (proto 0.368, cls 1.966) | train episode acc 0.8759 | train cls acc 0.7364 | novel 5w1s 0.7745 5w5s 0.8958 | 49s
+  [crop-base] epoch 41 step 0/107 loss 2.396 episode-acc 0.750
+  [crop-base] epoch 41 step 50/107 loss 1.867 episode-acc 0.969
+  [crop-base] epoch 41 step 100/107 loss 1.894 episode-acc 0.938
+[crop-base] epoch 41/80 | loss 2.2607 (proto 0.352, cls 1.908) | train episode acc 0.8823 | train cls acc 0.7414 | 48s
+  [crop-base] epoch 42 step 0/107 loss 2.368 episode-acc 0.938
+  [crop-base] epoch 42 step 50/107 loss 2.053 episode-acc 0.969
+  [crop-base] epoch 42 step 100/107 loss 2.336 episode-acc 0.781
+[crop-base] epoch 42/80 | loss 2.1710 (proto 0.323, cls 1.848) | train episode acc 0.8864 | train cls acc 0.7485 | 49s
+  [crop-base] epoch 43 step 0/107 loss 1.763 episode-acc 0.938
+  [crop-base] epoch 43 step 50/107 loss 2.204 episode-acc 0.938
+  [crop-base] epoch 43 step 100/107 loss 1.894 episode-acc 0.875
+[crop-base] epoch 43/80 | loss 2.0804 (proto 0.308, cls 1.772) | train episode acc 0.8987 | train cls acc 0.7718 | 48s
+  [crop-base] epoch 44 step 0/107 loss 1.399 episode-acc 0.969
+  [crop-base] epoch 44 step 50/107 loss 2.053 episode-acc 0.875
+  [crop-base] epoch 44 step 100/107 loss 2.050 episode-acc 0.938
+[crop-base] epoch 44/80 | loss 2.0184 (proto 0.290, cls 1.729) | train episode acc 0.9007 | train cls acc 0.7721 | 48s
+  [crop-base] epoch 45 step 0/107 loss 2.419 episode-acc 0.781
+  [crop-base] epoch 45 step 50/107 loss 1.870 episode-acc 0.906
+  [crop-base] epoch 45 step 100/107 loss 1.984 episode-acc 0.812
+[crop-base] epoch 45/80 | loss 1.9731 (proto 0.306, cls 1.667) | train episode acc 0.8954 | train cls acc 0.7845 | novel 5w1s 0.7561 5w5s 0.8873 | 49s
+  [crop-base] epoch 46 step 0/107 loss 1.475 episode-acc 0.969
+  [crop-base] epoch 46 step 50/107 loss 2.610 episode-acc 0.812
+  [crop-base] epoch 46 step 100/107 loss 1.439 episode-acc 0.938
+[crop-base] epoch 46/80 | loss 1.8425 (proto 0.261, cls 1.581) | train episode acc 0.9112 | train cls acc 0.7950 | 48s
+  [crop-base] epoch 47 step 0/107 loss 1.155 episode-acc 1.000
+  [crop-base] epoch 47 step 50/107 loss 1.849 episode-acc 0.906
+  [crop-base] epoch 47 step 100/107 loss 2.140 episode-acc 0.906
+[crop-base] epoch 47/80 | loss 1.8178 (proto 0.246, cls 1.572) | train episode acc 0.9168 | train cls acc 0.7992 | 48s
+  [crop-base] epoch 48 step 0/107 loss 2.579 episode-acc 0.812
+  [crop-base] epoch 48 step 50/107 loss 1.377 episode-acc 1.000
+  [crop-base] epoch 48 step 100/107 loss 1.583 episode-acc 0.938
+[crop-base] epoch 48/80 | loss 1.8020 (proto 0.257, cls 1.545) | train episode acc 0.9095 | train cls acc 0.8024 | 49s
+  [crop-base] epoch 49 step 0/107 loss 1.709 episode-acc 0.906
+  [crop-base] epoch 49 step 50/107 loss 1.217 episode-acc 0.938
+  [crop-base] epoch 49 step 100/107 loss 2.170 episode-acc 0.906
+[crop-base] epoch 49/80 | loss 1.5920 (proto 0.191, cls 1.401) | train episode acc 0.9337 | train cls acc 0.8173 | 48s
+  [crop-base] epoch 50 step 0/107 loss 1.904 episode-acc 0.906
+  [crop-base] epoch 50 step 50/107 loss 1.494 episode-acc 0.969
+  [crop-base] epoch 50 step 100/107 loss 1.837 episode-acc 0.906
+[crop-base] epoch 50/80 | loss 1.6680 (proto 0.223, cls 1.445) | train episode acc 0.9232 | train cls acc 0.8119 | novel 5w1s 0.7738 5w5s 0.8950 | 49s
+  [crop-base] epoch 51 step 0/107 loss 2.400 episode-acc 0.969
+  [crop-base] epoch 51 step 50/107 loss 1.437 episode-acc 0.906
+  [crop-base] epoch 51 step 100/107 loss 1.420 episode-acc 0.938
+[crop-base] epoch 51/80 | loss 1.5301 (proto 0.205, cls 1.325) | train episode acc 0.9322 | train cls acc 0.8344 | 48s
+  [crop-base] epoch 52 step 0/107 loss 0.977 episode-acc 1.000
+  [crop-base] epoch 52 step 50/107 loss 1.157 episode-acc 1.000
+  [crop-base] epoch 52 step 100/107 loss 1.476 episode-acc 0.844
+[crop-base] epoch 52/80 | loss 1.4120 (proto 0.178, cls 1.234) | train episode acc 0.9428 | train cls acc 0.8532 | 48s
+  [crop-base] epoch 53 step 0/107 loss 1.742 episode-acc 0.844
+  [crop-base] epoch 53 step 50/107 loss 1.221 episode-acc 0.969
+  [crop-base] epoch 53 step 100/107 loss 1.267 episode-acc 0.969
+[crop-base] epoch 53/80 | loss 1.3798 (proto 0.173, cls 1.207) | train episode acc 0.9416 | train cls acc 0.8529 | 49s
+  [crop-base] epoch 54 step 0/107 loss 1.955 episode-acc 0.906
+  [crop-base] epoch 54 step 50/107 loss 0.911 episode-acc 1.000
+  [crop-base] epoch 54 step 100/107 loss 1.081 episode-acc 0.938
+[crop-base] epoch 54/80 | loss 1.2835 (proto 0.156, cls 1.127) | train episode acc 0.9463 | train cls acc 0.8699 | 48s
+  [crop-base] epoch 55 step 0/107 loss 1.251 episode-acc 0.969
+  [crop-base] epoch 55 step 50/107 loss 1.157 episode-acc 0.969
+  [crop-base] epoch 55 step 100/107 loss 1.121 episode-acc 0.875
+[crop-base] epoch 55/80 | loss 1.2316 (proto 0.138, cls 1.094) | train episode acc 0.9524 | train cls acc 0.8721 | novel 5w1s 0.7673 5w5s 0.8973 | 51s
+  [crop-base] epoch 56 step 0/107 loss 1.604 episode-acc 0.938
+  [crop-base] epoch 56 step 50/107 loss 0.863 episode-acc 1.000
+  [crop-base] epoch 56 step 100/107 loss 0.956 episode-acc 1.000
+[crop-base] epoch 56/80 | loss 1.1870 (proto 0.121, cls 1.066) | train episode acc 0.9550 | train cls acc 0.8791 | 50s
+  [crop-base] epoch 57 step 0/107 loss 1.115 episode-acc 0.969
+  [crop-base] epoch 57 step 50/107 loss 1.342 episode-acc 0.906
+  [crop-base] epoch 57 step 100/107 loss 1.079 episode-acc 0.938
+[crop-base] epoch 57/80 | loss 1.1962 (proto 0.152, cls 1.044) | train episode acc 0.9501 | train cls acc 0.8800 | 49s
+  [crop-base] epoch 58 step 0/107 loss 1.041 episode-acc 0.938
+  [crop-base] epoch 58 step 50/107 loss 1.007 episode-acc 1.000
+  [crop-base] epoch 58 step 100/107 loss 1.058 episode-acc 0.938
+[crop-base] epoch 58/80 | loss 1.0703 (proto 0.092, cls 0.978) | train episode acc 0.9699 | train cls acc 0.8940 | 49s
+  [crop-base] epoch 59 step 0/107 loss 1.294 episode-acc 0.938
+  [crop-base] epoch 59 step 50/107 loss 1.006 episode-acc 0.938
+  [crop-base] epoch 59 step 100/107 loss 0.579 episode-acc 0.969
+[crop-base] epoch 59/80 | loss 1.0423 (proto 0.112, cls 0.930) | train episode acc 0.9623 | train cls acc 0.9001 | 49s
+  [crop-base] epoch 60 step 0/107 loss 0.812 episode-acc 0.969
+  [crop-base] epoch 60 step 50/107 loss 1.011 episode-acc 0.969
+  [crop-base] epoch 60 step 100/107 loss 0.576 episode-acc 1.000
+[crop-base] epoch 60/80 | loss 1.0069 (proto 0.114, cls 0.892) | train episode acc 0.9641 | train cls acc 0.9062 | novel 5w1s 0.7701 5w5s 0.8943 | 49s
+  [crop-base] epoch 61 step 0/107 loss 0.944 episode-acc 0.906
+  [crop-base] epoch 61 step 50/107 loss 0.760 episode-acc 0.969
+  [crop-base] epoch 61 step 100/107 loss 1.029 episode-acc 1.000
+[crop-base] epoch 61/80 | loss 0.9037 (proto 0.086, cls 0.818) | train episode acc 0.9731 | train cls acc 0.9219 | 48s
+  [crop-base] epoch 62 step 0/107 loss 1.384 episode-acc 0.875
+  [crop-base] epoch 62 step 50/107 loss 0.803 episode-acc 0.969
+  [crop-base] epoch 62 step 100/107 loss 0.781 episode-acc 1.000
+[crop-base] epoch 62/80 | loss 0.9110 (proto 0.084, cls 0.827) | train episode acc 0.9685 | train cls acc 0.9200 | 48s
+  [crop-base] epoch 63 step 0/107 loss 0.866 episode-acc 1.000
+  [crop-base] epoch 63 step 50/107 loss 0.955 episode-acc 0.938
+  [crop-base] epoch 63 step 100/107 loss 0.784 episode-acc 1.000
+[crop-base] epoch 63/80 | loss 0.7715 (proto 0.059, cls 0.712) | train episode acc 0.9793 | train cls acc 0.9340 | 48s
+  [crop-base] epoch 64 step 0/107 loss 0.752 episode-acc 0.938
+  [crop-base] epoch 64 step 50/107 loss 0.834 episode-acc 0.969
+  [crop-base] epoch 64 step 100/107 loss 0.675 episode-acc 0.938
+[crop-base] epoch 64/80 | loss 0.7994 (proto 0.064, cls 0.735) | train episode acc 0.9763 | train cls acc 0.9333 | 48s
+  [crop-base] epoch 65 step 0/107 loss 0.907 episode-acc 0.969
+  [crop-base] epoch 65 step 50/107 loss 0.532 episode-acc 1.000
+  [crop-base] epoch 65 step 100/107 loss 0.649 episode-acc 1.000
+[crop-base] epoch 65/80 | loss 0.7322 (proto 0.048, cls 0.684) | train episode acc 0.9822 | train cls acc 0.9378 | novel 5w1s 0.7680 5w5s 0.8944 | 48s
+  [crop-base] epoch 66 step 0/107 loss 1.076 episode-acc 0.938
+  [crop-base] epoch 66 step 50/107 loss 0.559 episode-acc 1.000
+  [crop-base] epoch 66 step 100/107 loss 0.417 episode-acc 1.000
+[crop-base] epoch 66/80 | loss 0.7026 (proto 0.044, cls 0.658) | train episode acc 0.9857 | train cls acc 0.9439 | 48s
+  [crop-base] epoch 67 step 0/107 loss 0.733 episode-acc 0.969
+  [crop-base] epoch 67 step 50/107 loss 0.601 episode-acc 1.000
+  [crop-base] epoch 67 step 100/107 loss 0.456 episode-acc 1.000
+[crop-base] epoch 67/80 | loss 0.7113 (proto 0.056, cls 0.655) | train episode acc 0.9819 | train cls acc 0.9448 | 48s
+  [crop-base] epoch 68 step 0/107 loss 0.841 episode-acc 0.969
+  [crop-base] epoch 68 step 50/107 loss 0.479 episode-acc 1.000
+  [crop-base] epoch 68 step 100/107 loss 0.720 episode-acc 0.969
+[crop-base] epoch 68/80 | loss 0.6579 (proto 0.049, cls 0.609) | train episode acc 0.9834 | train cls acc 0.9470 | 48s
+  [crop-base] epoch 69 step 0/107 loss 0.523 episode-acc 1.000
+  [crop-base] epoch 69 step 50/107 loss 0.308 episode-acc 1.000
+  [crop-base] epoch 69 step 100/107 loss 0.557 episode-acc 1.000
+[crop-base] epoch 69/80 | loss 0.6399 (proto 0.044, cls 0.595) | train episode acc 0.9834 | train cls acc 0.9533 | 48s
+  [crop-base] epoch 70 step 0/107 loss 0.413 episode-acc 1.000
+  [crop-base] epoch 70 step 50/107 loss 0.640 episode-acc 1.000
+  [crop-base] epoch 70 step 100/107 loss 0.399 episode-acc 1.000
+[crop-base] epoch 70/80 | loss 0.5982 (proto 0.044, cls 0.554) | train episode acc 0.9839 | train cls acc 0.9547 | novel 5w1s 0.7616 5w5s 0.8893 | 48s
+  [crop-base] epoch 71 step 0/107 loss 0.713 episode-acc 0.969
+  [crop-base] epoch 71 step 50/107 loss 0.459 episode-acc 1.000
+  [crop-base] epoch 71 step 100/107 loss 0.719 episode-acc 1.000
+[crop-base] epoch 71/80 | loss 0.5750 (proto 0.035, cls 0.540) | train episode acc 0.9880 | train cls acc 0.9582 | 48s
+  [crop-base] epoch 72 step 0/107 loss 0.446 episode-acc 1.000
+  [crop-base] epoch 72 step 50/107 loss 0.658 episode-acc 1.000
+  [crop-base] epoch 72 step 100/107 loss 0.376 episode-acc 1.000
+[crop-base] epoch 72/80 | loss 0.5573 (proto 0.034, cls 0.523) | train episode acc 0.9886 | train cls acc 0.9579 | 48s
+  [crop-base] epoch 73 step 0/107 loss 1.276 episode-acc 0.875
+  [crop-base] epoch 73 step 50/107 loss 0.449 episode-acc 1.000
+  [crop-base] epoch 73 step 100/107 loss 0.587 episode-acc 1.000
+[crop-base] epoch 73/80 | loss 0.5913 (proto 0.044, cls 0.547) | train episode acc 0.9863 | train cls acc 0.9596 | 48s
+  [crop-base] epoch 74 step 0/107 loss 0.332 episode-acc 1.000
+  [crop-base] epoch 74 step 50/107 loss 0.935 episode-acc 1.000
+  [crop-base] epoch 74 step 100/107 loss 0.515 episode-acc 1.000
+[crop-base] epoch 74/80 | loss 0.5427 (proto 0.034, cls 0.509) | train episode acc 0.9886 | train cls acc 0.9617 | 48s
+  [crop-base] epoch 75 step 0/107 loss 0.538 episode-acc 0.938
+  [crop-base] epoch 75 step 50/107 loss 0.433 episode-acc 1.000
+  [crop-base] epoch 75 step 100/107 loss 0.731 episode-acc 0.938
+[crop-base] epoch 75/80 | loss 0.5483 (proto 0.040, cls 0.508) | train episode acc 0.9860 | train cls acc 0.9613 | novel 5w1s 0.7619 5w5s 0.8904 | 48s
+  [crop-base] epoch 76 step 0/107 loss 0.742 episode-acc 1.000
+  [crop-base] epoch 76 step 50/107 loss 0.550 episode-acc 0.969
+  [crop-base] epoch 76 step 100/107 loss 0.259 episode-acc 1.000
+[crop-base] epoch 76/80 | loss 0.5383 (proto 0.037, cls 0.501) | train episode acc 0.9863 | train cls acc 0.9645 | 48s
+  [crop-base] epoch 77 step 0/107 loss 0.445 episode-acc 1.000
+  [crop-base] epoch 77 step 50/107 loss 0.432 episode-acc 0.969
+  [crop-base] epoch 77 step 100/107 loss 0.511 episode-acc 1.000
+[crop-base] epoch 77/80 | loss 0.5459 (proto 0.036, cls 0.510) | train episode acc 0.9874 | train cls acc 0.9641 | 48s
+  [crop-base] epoch 78 step 0/107 loss 0.941 episode-acc 0.938
+  [crop-base] epoch 78 step 50/107 loss 0.384 episode-acc 1.000
+  [crop-base] epoch 78 step 100/107 loss 0.396 episode-acc 1.000
+[crop-base] epoch 78/80 | loss 0.5314 (proto 0.035, cls 0.497) | train episode acc 0.9880 | train cls acc 0.9658 | 48s
+  [crop-base] epoch 79 step 0/107 loss 0.549 episode-acc 0.969
+  [crop-base] epoch 79 step 50/107 loss 0.534 episode-acc 1.000
+  [crop-base] epoch 79 step 100/107 loss 0.472 episode-acc 1.000
+[crop-base] epoch 79/80 | loss 0.4966 (proto 0.023, cls 0.474) | train episode acc 0.9939 | train cls acc 0.9692 | 48s
+  [crop-base] epoch 80 step 0/107 loss 0.417 episode-acc 1.000
+  [crop-base] epoch 80 step 50/107 loss 0.601 episode-acc 1.000
+  [crop-base] epoch 80 step 100/107 loss 0.359 episode-acc 1.000
+[crop-base] epoch 80/80 | loss 0.4952 (proto 0.025, cls 0.470) | train episode acc 0.9912 | train cls acc 0.9701 | novel 5w1s 0.7588 5w5s 0.8896 | 48s
+saved /kaggle/working/models/bird_fewshot_crop_base.pt
+[crop-base] base val acc 0.7984 | novel 5w1s 0.7612±0.0082 5w5s 0.8937±0.0047 | novel 48-way 0.7226
+  [crop-all] epoch 1 step 0/142 loss 11.106 episode-acc 0.125
+  [crop-all] epoch 1 step 50/142 loss 7.931 episode-acc 0.156
+  [crop-all] epoch 1 step 100/142 loss 8.389 episode-acc 0.062
+[crop-all] epoch 1/80 | loss 8.6517 (proto 2.898, cls 5.754) | train episode acc 0.1585 | train cls acc 0.0227 | 60s
+  [crop-all] epoch 2 step 0/142 loss 8.755 episode-acc 0.125
+  [crop-all] epoch 2 step 50/142 loss 8.281 episode-acc 0.219
+  [crop-all] epoch 2 step 100/142 loss 8.450 episode-acc 0.156
+[crop-all] epoch 2/80 | loss 8.2239 (proto 2.476, cls 5.748) | train episode acc 0.2115 | train cls acc 0.0380 | 61s
+  [crop-all] epoch 3 step 0/142 loss 8.306 episode-acc 0.281
+  [crop-all] epoch 3 step 50/142 loss 8.195 episode-acc 0.344
+  [crop-all] epoch 3 step 100/142 loss 8.136 episode-acc 0.188
+[crop-all] epoch 3/80 | loss 7.9242 (proto 2.322, cls 5.602) | train episode acc 0.2496 | train cls acc 0.0509 | 62s
+  [crop-all] epoch 4 step 0/142 loss 7.460 episode-acc 0.375
+  [crop-all] epoch 4 step 50/142 loss 7.075 episode-acc 0.406
+  [crop-all] epoch 4 step 100/142 loss 7.625 episode-acc 0.281
+[crop-all] epoch 4/80 | loss 7.6403 (proto 2.153, cls 5.487) | train episode acc 0.3037 | train cls acc 0.0728 | 63s
+  [crop-all] epoch 5 step 0/142 loss 8.396 episode-acc 0.344
+  [crop-all] epoch 5 step 50/142 loss 8.089 episode-acc 0.281
+  [crop-all] epoch 5 step 100/142 loss 7.641 episode-acc 0.406
+[crop-all] epoch 5/80 | loss 7.3822 (proto 2.029, cls 5.353) | train episode acc 0.3433 | train cls acc 0.0972 | 63s
+  [crop-all] epoch 6 step 0/142 loss 7.527 episode-acc 0.344
+  [crop-all] epoch 6 step 50/142 loss 7.039 episode-acc 0.375
+  [crop-all] epoch 6 step 100/142 loss 7.582 episode-acc 0.469
+[crop-all] epoch 6/80 | loss 7.0516 (proto 1.836, cls 5.216) | train episode acc 0.3952 | train cls acc 0.1344 | 64s
+  [crop-all] epoch 7 step 0/142 loss 8.058 episode-acc 0.375
+  [crop-all] epoch 7 step 50/142 loss 7.131 episode-acc 0.375
+  [crop-all] epoch 7 step 100/142 loss 7.064 episode-acc 0.438
+[crop-all] epoch 7/80 | loss 6.9086 (proto 1.738, cls 5.171) | train episode acc 0.4263 | train cls acc 0.1586 | 67s
+  [crop-all] epoch 8 step 0/142 loss 6.351 episode-acc 0.406
+  [crop-all] epoch 8 step 50/142 loss 6.807 episode-acc 0.344
+  [crop-all] epoch 8 step 100/142 loss 7.270 episode-acc 0.344
+[crop-all] epoch 8/80 | loss 6.7149 (proto 1.604, cls 5.111) | train episode acc 0.4683 | train cls acc 0.1898 | 66s
+  [crop-all] epoch 9 step 0/142 loss 6.572 episode-acc 0.531
+  [crop-all] epoch 9 step 50/142 loss 6.076 episode-acc 0.531
+  [crop-all] epoch 9 step 100/142 loss 5.652 episode-acc 0.562
+[crop-all] epoch 9/80 | loss 6.6082 (proto 1.549, cls 5.059) | train episode acc 0.4927 | train cls acc 0.2279 | 65s
+  [crop-all] epoch 10 step 0/142 loss 5.710 episode-acc 0.562
+  [crop-all] epoch 10 step 50/142 loss 6.756 episode-acc 0.531
+  [crop-all] epoch 10 step 100/142 loss 6.271 episode-acc 0.562
+[crop-all] epoch 10/80 | loss 6.4846 (proto 1.443, cls 5.041) | train episode acc 0.5202 | train cls acc 0.2529 | 64s
+  [crop-all] epoch 11 step 0/142 loss 6.110 episode-acc 0.562
+  [crop-all] epoch 11 step 50/142 loss 6.483 episode-acc 0.469
+  [crop-all] epoch 11 step 100/142 loss 6.505 episode-acc 0.500
+[crop-all] epoch 11/80 | loss 6.1529 (proto 1.377, cls 4.776) | train episode acc 0.5475 | train cls acc 0.2875 | 64s
+  [crop-all] epoch 12 step 0/142 loss 6.029 episode-acc 0.625
+  [crop-all] epoch 12 step 50/142 loss 4.870 episode-acc 0.719
+  [crop-all] epoch 12 step 100/142 loss 5.794 episode-acc 0.656
+[crop-all] epoch 12/80 | loss 5.9710 (proto 1.329, cls 4.642) | train episode acc 0.5623 | train cls acc 0.2978 | 64s
+  [crop-all] epoch 13 step 0/142 loss 6.319 episode-acc 0.469
+  [crop-all] epoch 13 step 50/142 loss 6.258 episode-acc 0.500
+  [crop-all] epoch 13 step 100/142 loss 5.717 episode-acc 0.625
+[crop-all] epoch 13/80 | loss 5.7254 (proto 1.245, cls 4.480) | train episode acc 0.5841 | train cls acc 0.3281 | 64s
+  [crop-all] epoch 14 step 0/142 loss 4.982 episode-acc 0.656
+  [crop-all] epoch 14 step 50/142 loss 6.349 episode-acc 0.500
+  [crop-all] epoch 14 step 100/142 loss 5.359 episode-acc 0.719
+[crop-all] epoch 14/80 | loss 5.4860 (proto 1.192, cls 4.294) | train episode acc 0.6015 | train cls acc 0.3389 | 64s
+  [crop-all] epoch 15 step 0/142 loss 5.122 episode-acc 0.625
+  [crop-all] epoch 15 step 50/142 loss 5.881 episode-acc 0.562
+  [crop-all] epoch 15 step 100/142 loss 6.008 episode-acc 0.594
+[crop-all] epoch 15/80 | loss 5.2705 (proto 1.116, cls 4.154) | train episode acc 0.6243 | train cls acc 0.3582 | 64s
+  [crop-all] epoch 16 step 0/142 loss 4.911 episode-acc 0.688
+  [crop-all] epoch 16 step 50/142 loss 5.811 episode-acc 0.562
+  [crop-all] epoch 16 step 100/142 loss 5.039 episode-acc 0.750
+[crop-all] epoch 16/80 | loss 5.1009 (proto 1.098, cls 4.003) | train episode acc 0.6340 | train cls acc 0.3943 | 64s
+  [crop-all] epoch 17 step 0/142 loss 4.412 episode-acc 0.781
+  [crop-all] epoch 17 step 50/142 loss 4.851 episode-acc 0.750
+  [crop-all] epoch 17 step 100/142 loss 4.767 episode-acc 0.656
+[crop-all] epoch 17/80 | loss 4.9613 (proto 1.035, cls 3.926) | train episode acc 0.6551 | train cls acc 0.3966 | 64s
+  [crop-all] epoch 18 step 0/142 loss 4.829 episode-acc 0.562
+  [crop-all] epoch 18 step 50/142 loss 5.685 episode-acc 0.594
+  [crop-all] epoch 18 step 100/142 loss 4.260 episode-acc 0.781
+[crop-all] epoch 18/80 | loss 4.7605 (proto 0.975, cls 3.786) | train episode acc 0.6791 | train cls acc 0.4218 | 64s
+  [crop-all] epoch 19 step 0/142 loss 5.198 episode-acc 0.562
+  [crop-all] epoch 19 step 50/142 loss 5.691 episode-acc 0.594
+  [crop-all] epoch 19 step 100/142 loss 4.179 episode-acc 0.750
+[crop-all] epoch 19/80 | loss 4.6833 (proto 0.956, cls 3.727) | train episode acc 0.6818 | train cls acc 0.4298 | 64s
+  [crop-all] epoch 20 step 0/142 loss 4.143 episode-acc 0.625
+  [crop-all] epoch 20 step 50/142 loss 4.379 episode-acc 0.750
+  [crop-all] epoch 20 step 100/142 loss 5.148 episode-acc 0.594
+[crop-all] epoch 20/80 | loss 4.4953 (proto 0.889, cls 3.606) | train episode acc 0.6974 | train cls acc 0.4427 | 64s
+  [crop-all] epoch 21 step 0/142 loss 4.303 episode-acc 0.844
+  [crop-all] epoch 21 step 50/142 loss 5.159 episode-acc 0.625
+  [crop-all] epoch 21 step 100/142 loss 4.924 episode-acc 0.781
+[crop-all] epoch 21/80 | loss 4.3393 (proto 0.835, cls 3.504) | train episode acc 0.7234 | train cls acc 0.4613 | 64s
+  [crop-all] epoch 22 step 0/142 loss 4.130 episode-acc 0.656
+  [crop-all] epoch 22 step 50/142 loss 3.855 episode-acc 0.812
+  [crop-all] epoch 22 step 100/142 loss 3.445 episode-acc 0.938
+[crop-all] epoch 22/80 | loss 4.2452 (proto 0.831, cls 3.414) | train episode acc 0.7236 | train cls acc 0.4878 | 64s
+  [crop-all] epoch 23 step 0/142 loss 4.779 episode-acc 0.750
+  [crop-all] epoch 23 step 50/142 loss 4.127 episode-acc 0.719
+  [crop-all] epoch 23 step 100/142 loss 4.345 episode-acc 0.625
+[crop-all] epoch 23/80 | loss 4.1759 (proto 0.829, cls 3.347) | train episode acc 0.7254 | train cls acc 0.4982 | 64s
+  [crop-all] epoch 24 step 0/142 loss 3.568 episode-acc 0.781
+  [crop-all] epoch 24 step 50/142 loss 4.415 episode-acc 0.625
+  [crop-all] epoch 24 step 100/142 loss 3.423 episode-acc 0.875
+[crop-all] epoch 24/80 | loss 4.0437 (proto 0.772, cls 3.271) | train episode acc 0.7471 | train cls acc 0.5084 | 64s
+  [crop-all] epoch 25 step 0/142 loss 3.982 episode-acc 0.656
+  [crop-all] epoch 25 step 50/142 loss 4.105 episode-acc 0.750
+  [crop-all] epoch 25 step 100/142 loss 3.259 episode-acc 0.875
+[crop-all] epoch 25/80 | loss 3.9279 (proto 0.758, cls 3.170) | train episode acc 0.7500 | train cls acc 0.5330 | 64s
+  [crop-all] epoch 26 step 0/142 loss 3.350 episode-acc 0.750
+  [crop-all] epoch 26 step 50/142 loss 4.421 episode-acc 0.656
+  [crop-all] epoch 26 step 100/142 loss 3.510 episode-acc 0.875
+[crop-all] epoch 26/80 | loss 3.7281 (proto 0.668, cls 3.061) | train episode acc 0.7733 | train cls acc 0.5447 | 64s
+  [crop-all] epoch 27 step 0/142 loss 4.568 episode-acc 0.719
+  [crop-all] epoch 27 step 50/142 loss 3.259 episode-acc 0.844
+  [crop-all] epoch 27 step 100/142 loss 3.801 episode-acc 0.688
+[crop-all] epoch 27/80 | loss 3.6286 (proto 0.661, cls 2.968) | train episode acc 0.7835 | train cls acc 0.5616 | 64s
+  [crop-all] epoch 28 step 0/142 loss 3.192 episode-acc 0.844
+  [crop-all] epoch 28 step 50/142 loss 3.382 episode-acc 0.844
+  [crop-all] epoch 28 step 100/142 loss 3.855 episode-acc 0.812
+[crop-all] epoch 28/80 | loss 3.5040 (proto 0.619, cls 2.885) | train episode acc 0.8000 | train cls acc 0.5778 | 64s
+  [crop-all] epoch 29 step 0/142 loss 3.695 episode-acc 0.781
+  [crop-all] epoch 29 step 50/142 loss 3.652 episode-acc 0.844
+  [crop-all] epoch 29 step 100/142 loss 3.833 episode-acc 0.812
+[crop-all] epoch 29/80 | loss 3.4286 (proto 0.583, cls 2.846) | train episode acc 0.7993 | train cls acc 0.5903 | 64s
+  [crop-all] epoch 30 step 0/142 loss 3.681 episode-acc 0.750
+  [crop-all] epoch 30 step 50/142 loss 3.661 episode-acc 0.844
+  [crop-all] epoch 30 step 100/142 loss 3.671 episode-acc 0.812
+[crop-all] epoch 30/80 | loss 3.3413 (proto 0.573, cls 2.768) | train episode acc 0.8090 | train cls acc 0.6071 | 64s
+  [crop-all] epoch 31 step 0/142 loss 3.631 episode-acc 0.812
+  [crop-all] epoch 31 step 50/142 loss 3.026 episode-acc 0.844
+  [crop-all] epoch 31 step 100/142 loss 2.842 episode-acc 0.969
+[crop-all] epoch 31/80 | loss 3.2461 (proto 0.560, cls 2.686) | train episode acc 0.8129 | train cls acc 0.6149 | 64s
+  [crop-all] epoch 32 step 0/142 loss 3.827 episode-acc 0.750
+  [crop-all] epoch 32 step 50/142 loss 3.048 episode-acc 0.812
+  [crop-all] epoch 32 step 100/142 loss 2.760 episode-acc 0.875
+[crop-all] epoch 32/80 | loss 3.2009 (proto 0.538, cls 2.663) | train episode acc 0.8202 | train cls acc 0.6274 | 64s
+  [crop-all] epoch 33 step 0/142 loss 3.489 episode-acc 0.781
+  [crop-all] epoch 33 step 50/142 loss 2.851 episode-acc 0.812
+  [crop-all] epoch 33 step 100/142 loss 3.923 episode-acc 0.812
+[crop-all] epoch 33/80 | loss 3.0760 (proto 0.521, cls 2.555) | train episode acc 0.8237 | train cls acc 0.6436 | 64s
+  [crop-all] epoch 34 step 0/142 loss 2.878 episode-acc 0.719
+  [crop-all] epoch 34 step 50/142 loss 3.603 episode-acc 0.781
+  [crop-all] epoch 34 step 100/142 loss 3.247 episode-acc 0.906
+[crop-all] epoch 34/80 | loss 3.0097 (proto 0.492, cls 2.518) | train episode acc 0.8319 | train cls acc 0.6484 | 64s
+  [crop-all] epoch 35 step 0/142 loss 1.872 episode-acc 0.938
+  [crop-all] epoch 35 step 50/142 loss 2.835 episode-acc 0.812
+  [crop-all] epoch 35 step 100/142 loss 2.854 episode-acc 0.844
+[crop-all] epoch 35/80 | loss 2.8393 (proto 0.447, cls 2.392) | train episode acc 0.8519 | train cls acc 0.6693 | 67s
+  [crop-all] epoch 36 step 0/142 loss 3.096 episode-acc 0.844
+  [crop-all] epoch 36 step 50/142 loss 3.105 episode-acc 0.688
+  [crop-all] epoch 36 step 100/142 loss 3.062 episode-acc 0.875
+[crop-all] epoch 36/80 | loss 2.7828 (proto 0.438, cls 2.344) | train episode acc 0.8512 | train cls acc 0.6775 | 66s
+  [crop-all] epoch 37 step 0/142 loss 2.981 episode-acc 0.781
+  [crop-all] epoch 37 step 50/142 loss 2.683 episode-acc 0.781
+  [crop-all] epoch 37 step 100/142 loss 2.909 episode-acc 0.750
+[crop-all] epoch 37/80 | loss 2.6947 (proto 0.408, cls 2.287) | train episode acc 0.8600 | train cls acc 0.6910 | 65s
+  [crop-all] epoch 38 step 0/142 loss 3.665 episode-acc 0.906
+  [crop-all] epoch 38 step 50/142 loss 3.038 episode-acc 0.906
+  [crop-all] epoch 38 step 100/142 loss 1.975 episode-acc 0.969
+[crop-all] epoch 38/80 | loss 2.7129 (proto 0.417, cls 2.296) | train episode acc 0.8585 | train cls acc 0.6874 | 65s
+  [crop-all] epoch 39 step 0/142 loss 2.579 episode-acc 0.906
+  [crop-all] epoch 39 step 50/142 loss 2.681 episode-acc 0.750
+  [crop-all] epoch 39 step 100/142 loss 2.143 episode-acc 0.969
+[crop-all] epoch 39/80 | loss 2.4983 (proto 0.361, cls 2.138) | train episode acc 0.8776 | train cls acc 0.7127 | 64s
+  [crop-all] epoch 40 step 0/142 loss 3.302 episode-acc 0.844
+  [crop-all] epoch 40 step 50/142 loss 2.266 episode-acc 0.906
+  [crop-all] epoch 40 step 100/142 loss 1.905 episode-acc 0.875
+[crop-all] epoch 40/80 | loss 2.4587 (proto 0.355, cls 2.104) | train episode acc 0.8803 | train cls acc 0.7169 | 64s
+  [crop-all] epoch 41 step 0/142 loss 3.938 episode-acc 0.750
+  [crop-all] epoch 41 step 50/142 loss 2.514 episode-acc 0.906
+  [crop-all] epoch 41 step 100/142 loss 2.909 episode-acc 0.812
+[crop-all] epoch 41/80 | loss 2.4574 (proto 0.367, cls 2.091) | train episode acc 0.8785 | train cls acc 0.7175 | 64s
+  [crop-all] epoch 42 step 0/142 loss 2.469 episode-acc 0.906
+  [crop-all] epoch 42 step 50/142 loss 3.163 episode-acc 0.750
+  [crop-all] epoch 42 step 100/142 loss 2.254 episode-acc 0.969
+[crop-all] epoch 42/80 | loss 2.3629 (proto 0.340, cls 2.022) | train episode acc 0.8908 | train cls acc 0.7361 | 64s
+  [crop-all] epoch 43 step 0/142 loss 2.367 episode-acc 0.906
+  [crop-all] epoch 43 step 50/142 loss 2.796 episode-acc 0.875
+  [crop-all] epoch 43 step 100/142 loss 2.719 episode-acc 0.750
+[crop-all] epoch 43/80 | loss 2.1746 (proto 0.304, cls 1.870) | train episode acc 0.8985 | train cls acc 0.7589 | 64s
+  [crop-all] epoch 44 step 0/142 loss 2.159 episode-acc 0.844
+  [crop-all] epoch 44 step 50/142 loss 2.075 episode-acc 0.938
+  [crop-all] epoch 44 step 100/142 loss 2.519 episode-acc 0.750
+[crop-all] epoch 44/80 | loss 2.1596 (proto 0.292, cls 1.868) | train episode acc 0.9018 | train cls acc 0.7546 | 64s
+  [crop-all] epoch 45 step 0/142 loss 1.821 episode-acc 0.938
+  [crop-all] epoch 45 step 50/142 loss 1.769 episode-acc 0.969
+  [crop-all] epoch 45 step 100/142 loss 2.031 episode-acc 0.906
+[crop-all] epoch 45/80 | loss 2.0388 (proto 0.265, cls 1.773) | train episode acc 0.9115 | train cls acc 0.7695 | 64s
+  [crop-all] epoch 46 step 0/142 loss 1.983 episode-acc 0.969
+  [crop-all] epoch 46 step 50/142 loss 1.789 episode-acc 0.906
+  [crop-all] epoch 46 step 100/142 loss 2.011 episode-acc 0.875
+[crop-all] epoch 46/80 | loss 2.0217 (proto 0.262, cls 1.760) | train episode acc 0.9100 | train cls acc 0.7753 | 64s
+  [crop-all] epoch 47 step 0/142 loss 1.715 episode-acc 1.000
+  [crop-all] epoch 47 step 50/142 loss 1.575 episode-acc 0.969
+  [crop-all] epoch 47 step 100/142 loss 1.783 episode-acc 0.906
+[crop-all] epoch 47/80 | loss 1.9597 (proto 0.244, cls 1.716) | train episode acc 0.9098 | train cls acc 0.7815 | 64s
+  [crop-all] epoch 48 step 0/142 loss 2.089 episode-acc 0.906
+  [crop-all] epoch 48 step 50/142 loss 1.822 episode-acc 0.875
+  [crop-all] epoch 48 step 100/142 loss 2.350 episode-acc 0.938
+[crop-all] epoch 48/80 | loss 1.8766 (proto 0.237, cls 1.640) | train episode acc 0.9252 | train cls acc 0.8002 | 64s
+  [crop-all] epoch 49 step 0/142 loss 1.758 episode-acc 1.000
+  [crop-all] epoch 49 step 50/142 loss 2.225 episode-acc 0.906
+  [crop-all] epoch 49 step 100/142 loss 1.772 episode-acc 0.906
+[crop-all] epoch 49/80 | loss 1.7647 (proto 0.220, cls 1.545) | train episode acc 0.9261 | train cls acc 0.8144 | 64s
+  [crop-all] epoch 50 step 0/142 loss 1.086 episode-acc 0.969
+  [crop-all] epoch 50 step 50/142 loss 1.914 episode-acc 0.938
+  [crop-all] epoch 50 step 100/142 loss 0.994 episode-acc 1.000
+[crop-all] epoch 50/80 | loss 1.7452 (proto 0.231, cls 1.514) | train episode acc 0.9197 | train cls acc 0.8118 | 64s
+  [crop-all] epoch 51 step 0/142 loss 1.949 episode-acc 0.875
+  [crop-all] epoch 51 step 50/142 loss 1.636 episode-acc 0.938
+  [crop-all] epoch 51 step 100/142 loss 2.168 episode-acc 0.906
+[crop-all] epoch 51/80 | loss 1.6527 (proto 0.193, cls 1.459) | train episode acc 0.9335 | train cls acc 0.8257 | 64s
+  [crop-all] epoch 52 step 0/142 loss 1.456 episode-acc 0.906
+  [crop-all] epoch 52 step 50/142 loss 1.355 episode-acc 0.969
+  [crop-all] epoch 52 step 100/142 loss 1.008 episode-acc 1.000
+[crop-all] epoch 52/80 | loss 1.5439 (proto 0.176, cls 1.367) | train episode acc 0.9371 | train cls acc 0.8375 | 64s
+  [crop-all] epoch 53 step 0/142 loss 1.004 episode-acc 0.969
+  [crop-all] epoch 53 step 50/142 loss 1.150 episode-acc 0.969
+  [crop-all] epoch 53 step 100/142 loss 1.307 episode-acc 0.969
+[crop-all] epoch 53/80 | loss 1.5424 (proto 0.176, cls 1.366) | train episode acc 0.9384 | train cls acc 0.8363 | 64s
+  [crop-all] epoch 54 step 0/142 loss 1.199 episode-acc 0.969
+  [crop-all] epoch 54 step 50/142 loss 1.113 episode-acc 1.000
+  [crop-all] epoch 54 step 100/142 loss 1.794 episode-acc 0.906
+[crop-all] epoch 54/80 | loss 1.4538 (proto 0.145, cls 1.309) | train episode acc 0.9509 | train cls acc 0.8499 | 64s
+  [crop-all] epoch 55 step 0/142 loss 1.489 episode-acc 0.938
+  [crop-all] epoch 55 step 50/142 loss 1.732 episode-acc 0.969
+  [crop-all] epoch 55 step 100/142 loss 1.175 episode-acc 1.000
+[crop-all] epoch 55/80 | loss 1.3844 (proto 0.127, cls 1.258) | train episode acc 0.9549 | train cls acc 0.8551 | 64s
+  [crop-all] epoch 56 step 0/142 loss 1.131 episode-acc 0.969
+  [crop-all] epoch 56 step 50/142 loss 1.257 episode-acc 0.938
+  [crop-all] epoch 56 step 100/142 loss 1.148 episode-acc 0.938
+[crop-all] epoch 56/80 | loss 1.2729 (proto 0.118, cls 1.155) | train episode acc 0.9580 | train cls acc 0.8689 | 64s
+  [crop-all] epoch 57 step 0/142 loss 1.244 episode-acc 0.938
+  [crop-all] epoch 57 step 50/142 loss 1.168 episode-acc 1.000
+  [crop-all] epoch 57 step 100/142 loss 1.084 episode-acc 0.969
+[crop-all] epoch 57/80 | loss 1.2217 (proto 0.121, cls 1.101) | train episode acc 0.9604 | train cls acc 0.8836 | 64s
+  [crop-all] epoch 58 step 0/142 loss 1.436 episode-acc 0.938
+  [crop-all] epoch 58 step 50/142 loss 1.342 episode-acc 0.906
+  [crop-all] epoch 58 step 100/142 loss 1.008 episode-acc 1.000
+[crop-all] epoch 58/80 | loss 1.1451 (proto 0.094, cls 1.051) | train episode acc 0.9674 | train cls acc 0.8870 | 64s
+  [crop-all] epoch 59 step 0/142 loss 1.057 episode-acc 1.000
+  [crop-all] epoch 59 step 50/142 loss 1.211 episode-acc 0.969
+  [crop-all] epoch 59 step 100/142 loss 1.167 episode-acc 0.969
+[crop-all] epoch 59/80 | loss 1.1065 (proto 0.094, cls 1.012) | train episode acc 0.9688 | train cls acc 0.8927 | 64s
+  [crop-all] epoch 60 step 0/142 loss 0.759 episode-acc 1.000
+  [crop-all] epoch 60 step 50/142 loss 0.916 episode-acc 0.969
+  [crop-all] epoch 60 step 100/142 loss 1.219 episode-acc 0.969
+[crop-all] epoch 60/80 | loss 1.0575 (proto 0.097, cls 0.961) | train episode acc 0.9665 | train cls acc 0.8998 | 64s
+  [crop-all] epoch 61 step 0/142 loss 1.344 episode-acc 0.969
+  [crop-all] epoch 61 step 50/142 loss 0.981 episode-acc 1.000
+  [crop-all] epoch 61 step 100/142 loss 0.743 episode-acc 1.000
+[crop-all] epoch 61/80 | loss 0.9561 (proto 0.080, cls 0.876) | train episode acc 0.9721 | train cls acc 0.9186 | 64s
+  [crop-all] epoch 62 step 0/142 loss 0.881 episode-acc 1.000
+  [crop-all] epoch 62 step 50/142 loss 1.782 episode-acc 0.875
+  [crop-all] epoch 62 step 100/142 loss 0.901 episode-acc 1.000
+[crop-all] epoch 62/80 | loss 0.9136 (proto 0.070, cls 0.844) | train episode acc 0.9778 | train cls acc 0.9198 | 64s
+  [crop-all] epoch 63 step 0/142 loss 0.755 episode-acc 1.000
+  [crop-all] epoch 63 step 50/142 loss 0.703 episode-acc 1.000
+  [crop-all] epoch 63 step 100/142 loss 0.687 episode-acc 0.969
+[crop-all] epoch 63/80 | loss 0.8616 (proto 0.052, cls 0.809) | train episode acc 0.9824 | train cls acc 0.9272 | 65s
+  [crop-all] epoch 64 step 0/142 loss 0.766 episode-acc 0.938
+  [crop-all] epoch 64 step 50/142 loss 0.784 episode-acc 1.000
+  [crop-all] epoch 64 step 100/142 loss 0.824 episode-acc 0.969
+[crop-all] epoch 64/80 | loss 0.8414 (proto 0.062, cls 0.780) | train episode acc 0.9754 | train cls acc 0.9266 | 67s
+  [crop-all] epoch 65 step 0/142 loss 0.822 episode-acc 1.000
+  [crop-all] epoch 65 step 50/142 loss 0.583 episode-acc 1.000
+  [crop-all] epoch 65 step 100/142 loss 0.896 episode-acc 0.938
+[crop-all] epoch 65/80 | loss 0.7979 (proto 0.059, cls 0.739) | train episode acc 0.9809 | train cls acc 0.9345 | 66s
+  [crop-all] epoch 66 step 0/142 loss 0.551 episode-acc 1.000
+  [crop-all] epoch 66 step 50/142 loss 0.649 episode-acc 1.000
+  [crop-all] epoch 66 step 100/142 loss 0.707 episode-acc 0.969
+[crop-all] epoch 66/80 | loss 0.7323 (proto 0.047, cls 0.685) | train episode acc 0.9870 | train cls acc 0.9420 | 64s
+  [crop-all] epoch 67 step 0/142 loss 0.725 episode-acc 1.000
+  [crop-all] epoch 67 step 50/142 loss 0.638 episode-acc 1.000
+  [crop-all] epoch 67 step 100/142 loss 0.531 episode-acc 1.000
+[crop-all] epoch 67/80 | loss 0.7002 (proto 0.038, cls 0.662) | train episode acc 0.9886 | train cls acc 0.9473 | 64s
+  [crop-all] epoch 68 step 0/142 loss 0.490 episode-acc 0.969
+  [crop-all] epoch 68 step 50/142 loss 0.733 episode-acc 1.000
+  [crop-all] epoch 68 step 100/142 loss 0.553 episode-acc 1.000
+[crop-all] epoch 68/80 | loss 0.6744 (proto 0.031, cls 0.643) | train episode acc 0.9908 | train cls acc 0.9456 | 64s
+  [crop-all] epoch 69 step 0/142 loss 0.352 episode-acc 1.000
+  [crop-all] epoch 69 step 50/142 loss 0.809 episode-acc 0.969
+  [crop-all] epoch 69 step 100/142 loss 0.545 episode-acc 0.969
+[crop-all] epoch 69/80 | loss 0.6439 (proto 0.035, cls 0.609) | train episode acc 0.9877 | train cls acc 0.9496 | 64s
+  [crop-all] epoch 70 step 0/142 loss 0.680 episode-acc 0.969
+  [crop-all] epoch 70 step 50/142 loss 0.783 episode-acc 1.000
+  [crop-all] epoch 70 step 100/142 loss 0.556 episode-acc 1.000
+[crop-all] epoch 70/80 | loss 0.6386 (proto 0.039, cls 0.599) | train episode acc 0.9879 | train cls acc 0.9569 | 64s
+  [crop-all] epoch 71 step 0/142 loss 0.665 episode-acc 0.969
+  [crop-all] epoch 71 step 50/142 loss 0.523 episode-acc 1.000
+  [crop-all] epoch 71 step 100/142 loss 0.698 episode-acc 1.000
+[crop-all] epoch 71/80 | loss 0.6205 (proto 0.029, cls 0.591) | train episode acc 0.9905 | train cls acc 0.9531 | 64s
+  [crop-all] epoch 72 step 0/142 loss 0.682 episode-acc 0.969
+  [crop-all] epoch 72 step 50/142 loss 0.435 episode-acc 1.000
+  [crop-all] epoch 72 step 100/142 loss 0.774 episode-acc 1.000
+[crop-all] epoch 72/80 | loss 0.5749 (proto 0.026, cls 0.549) | train episode acc 0.9905 | train cls acc 0.9625 | 64s
+  [crop-all] epoch 73 step 0/142 loss 0.723 episode-acc 0.969
+  [crop-all] epoch 73 step 50/142 loss 0.400 episode-acc 1.000
+  [crop-all] epoch 73 step 100/142 loss 0.484 episode-acc 1.000
+[crop-all] epoch 73/80 | loss 0.5656 (proto 0.035, cls 0.530) | train episode acc 0.9875 | train cls acc 0.9638 | 64s
+  [crop-all] epoch 74 step 0/142 loss 0.589 episode-acc 1.000
+  [crop-all] epoch 74 step 50/142 loss 0.647 episode-acc 1.000
+  [crop-all] epoch 74 step 100/142 loss 0.367 episode-acc 1.000
+[crop-all] epoch 74/80 | loss 0.5510 (proto 0.030, cls 0.521) | train episode acc 0.9899 | train cls acc 0.9642 | 64s
+  [crop-all] epoch 75 step 0/142 loss 0.764 episode-acc 0.969
+  [crop-all] epoch 75 step 50/142 loss 0.738 episode-acc 0.969
+  [crop-all] epoch 75 step 100/142 loss 0.676 episode-acc 1.000
+[crop-all] epoch 75/80 | loss 0.5523 (proto 0.027, cls 0.526) | train episode acc 0.9923 | train cls acc 0.9609 | 64s
+  [crop-all] epoch 76 step 0/142 loss 0.518 episode-acc 1.000
+  [crop-all] epoch 76 step 50/142 loss 0.584 episode-acc 0.969
+  [crop-all] epoch 76 step 100/142 loss 0.326 episode-acc 1.000
+[crop-all] epoch 76/80 | loss 0.5477 (proto 0.027, cls 0.521) | train episode acc 0.9908 | train cls acc 0.9669 | 64s
+  [crop-all] epoch 77 step 0/142 loss 0.322 episode-acc 1.000
+  [crop-all] epoch 77 step 50/142 loss 0.529 episode-acc 1.000
+  [crop-all] epoch 77 step 100/142 loss 0.457 episode-acc 1.000
+[crop-all] epoch 77/80 | loss 0.5233 (proto 0.025, cls 0.498) | train episode acc 0.9910 | train cls acc 0.9668 | 64s
+  [crop-all] epoch 78 step 0/142 loss 0.565 episode-acc 1.000
+  [crop-all] epoch 78 step 50/142 loss 0.450 episode-acc 1.000
+  [crop-all] epoch 78 step 100/142 loss 0.389 episode-acc 1.000
+[crop-all] epoch 78/80 | loss 0.5379 (proto 0.026, cls 0.512) | train episode acc 0.9921 | train cls acc 0.9679 | 64s
+  [crop-all] epoch 79 step 0/142 loss 0.575 episode-acc 0.969
+  [crop-all] epoch 79 step 50/142 loss 0.495 episode-acc 1.000
+  [crop-all] epoch 79 step 100/142 loss 0.378 episode-acc 1.000
+[crop-all] epoch 79/80 | loss 0.5459 (proto 0.031, cls 0.515) | train episode acc 0.9888 | train cls acc 0.9667 | 64s
+  [crop-all] epoch 80 step 0/142 loss 0.368 episode-acc 1.000
+  [crop-all] epoch 80 step 50/142 loss 0.428 episode-acc 1.000
+  [crop-all] epoch 80 step 100/142 loss 0.370 episode-acc 1.000
+[crop-all] epoch 80/80 | loss 0.5182 (proto 0.023, cls 0.495) | train episode acc 0.9919 | train cls acc 0.9681 | 64s
+[crop] prototypes 0.7984 | prototypes+classifier 0.8019 -> using 'proto+classifier'
+saved /kaggle/working/models/bird_fewshot_crop_all.pt
+[crop] 195-way validation accuracy: top-1 0.8019 top-5 0.9453
+==================================================================================================== 
+Experiment: seg
+====================================================================================================
+[seg-base] epoch 0 (random weights): novel 5-way 1-shot 0.3583 | 5-shot 0.4482
+  [seg-base] epoch 1 step 0/107 loss 10.006 episode-acc 0.156
+  [seg-base] epoch 1 step 50/107 loss 7.782 episode-acc 0.219
+  [seg-base] epoch 1 step 100/107 loss 7.033 episode-acc 0.312
+[seg-base] epoch 1/80 | loss 7.8961 (proto 2.627, cls 5.269) | train episode acc 0.2290 | train cls acc 0.0434 | 107s
+  [seg-base] epoch 2 step 0/107 loss 7.304 episode-acc 0.312
+  [seg-base] epoch 2 step 50/107 loss 7.447 episode-acc 0.250
+  [seg-base] epoch 2 step 100/107 loss 6.611 episode-acc 0.188
+[seg-base] epoch 2/80 | loss 7.2775 (proto 2.157, cls 5.120) | train episode acc 0.2947 | train cls acc 0.0685 | 68s
+  [seg-base] epoch 3 step 0/107 loss 6.886 episode-acc 0.312
+  [seg-base] epoch 3 step 50/107 loss 6.332 episode-acc 0.375
+  [seg-base] epoch 3 step 100/107 loss 7.131 episode-acc 0.406
+[seg-base] epoch 3/80 | loss 6.9230 (proto 1.969, cls 4.954) | train episode acc 0.3586 | train cls acc 0.1060 | 58s
+  [seg-base] epoch 4 step 0/107 loss 6.981 episode-acc 0.312
+  [seg-base] epoch 4 step 50/107 loss 6.640 episode-acc 0.438
+  [seg-base] epoch 4 step 100/107 loss 5.507 episode-acc 0.594
+[seg-base] epoch 4/80 | loss 6.3236 (proto 1.747, cls 4.576) | train episode acc 0.4287 | train cls acc 0.1503 | 56s
+  [seg-base] epoch 5 step 0/107 loss 6.188 episode-acc 0.312
+  [seg-base] epoch 5 step 50/107 loss 5.689 episode-acc 0.344
+  [seg-base] epoch 5 step 100/107 loss 5.134 episode-acc 0.562
+[seg-base] epoch 5/80 | loss 5.8909 (proto 1.571, cls 4.320) | train episode acc 0.4816 | train cls acc 0.2148 | novel 5w1s 0.6593 5w5s 0.7905 | 55s
+  [seg-base] epoch 6 step 0/107 loss 5.838 episode-acc 0.500
+  [seg-base] epoch 6 step 50/107 loss 5.987 episode-acc 0.562
+  [seg-base] epoch 6 step 100/107 loss 5.163 episode-acc 0.562
+[seg-base] epoch 6/80 | loss 5.7016 (proto 1.492, cls 4.210) | train episode acc 0.5114 | train cls acc 0.2484 | 55s
+  [seg-base] epoch 7 step 0/107 loss 5.584 episode-acc 0.688
+  [seg-base] epoch 7 step 50/107 loss 5.194 episode-acc 0.562
+  [seg-base] epoch 7 step 100/107 loss 5.173 episode-acc 0.562
+[seg-base] epoch 7/80 | loss 5.4749 (proto 1.366, cls 4.109) | train episode acc 0.5499 | train cls acc 0.2925 | 55s
+  [seg-base] epoch 8 step 0/107 loss 4.824 episode-acc 0.719
+  [seg-base] epoch 8 step 50/107 loss 4.597 episode-acc 0.688
+  [seg-base] epoch 8 step 100/107 loss 5.419 episode-acc 0.531
+[seg-base] epoch 8/80 | loss 5.2070 (proto 1.256, cls 3.951) | train episode acc 0.5821 | train cls acc 0.3478 | 55s
+  [seg-base] epoch 9 step 0/107 loss 5.698 episode-acc 0.500
+  [seg-base] epoch 9 step 50/107 loss 5.034 episode-acc 0.625
+  [seg-base] epoch 9 step 100/107 loss 5.379 episode-acc 0.656
+[seg-base] epoch 9/80 | loss 5.2704 (proto 1.242, cls 4.029) | train episode acc 0.5888 | train cls acc 0.3687 | 55s
+  [seg-base] epoch 10 step 0/107 loss 5.598 episode-acc 0.469
+  [seg-base] epoch 10 step 50/107 loss 4.314 episode-acc 0.656
+  [seg-base] epoch 10 step 100/107 loss 5.712 episode-acc 0.500
+[seg-base] epoch 10/80 | loss 5.0788 (proto 1.151, cls 3.928) | train episode acc 0.6031 | train cls acc 0.3969 | novel 5w1s 0.6636 5w5s 0.8186 | 55s
+  [seg-base] epoch 11 step 0/107 loss 5.466 episode-acc 0.625
+  [seg-base] epoch 11 step 50/107 loss 4.457 episode-acc 0.656
+  [seg-base] epoch 11 step 100/107 loss 4.499 episode-acc 0.562
+[seg-base] epoch 11/80 | loss 4.9081 (proto 1.137, cls 3.771) | train episode acc 0.6165 | train cls acc 0.4346 | 55s
+  [seg-base] epoch 12 step 0/107 loss 4.710 episode-acc 0.688
+  [seg-base] epoch 12 step 50/107 loss 5.592 episode-acc 0.594
+  [seg-base] epoch 12 step 100/107 loss 3.552 episode-acc 0.812
+[seg-base] epoch 12/80 | loss 4.6589 (proto 1.043, cls 3.616) | train episode acc 0.6647 | train cls acc 0.4515 | 55s
+  [seg-base] epoch 13 step 0/107 loss 5.321 episode-acc 0.656
+  [seg-base] epoch 13 step 50/107 loss 4.110 episode-acc 0.625
+  [seg-base] epoch 13 step 100/107 loss 5.644 episode-acc 0.500
+[seg-base] epoch 13/80 | loss 4.4785 (proto 0.983, cls 3.496) | train episode acc 0.6682 | train cls acc 0.4699 | 55s
+  [seg-base] epoch 14 step 0/107 loss 4.476 episode-acc 0.656
+  [seg-base] epoch 14 step 50/107 loss 4.009 episode-acc 0.781
+  [seg-base] epoch 14 step 100/107 loss 4.711 episode-acc 0.625
+[seg-base] epoch 14/80 | loss 4.3036 (proto 0.953, cls 3.351) | train episode acc 0.6904 | train cls acc 0.5016 | 55s
+  [seg-base] epoch 15 step 0/107 loss 3.031 episode-acc 0.812
+  [seg-base] epoch 15 step 50/107 loss 3.808 episode-acc 0.750
+  [seg-base] epoch 15 step 100/107 loss 4.332 episode-acc 0.719
+[seg-base] epoch 15/80 | loss 4.1645 (proto 0.901, cls 3.263) | train episode acc 0.7004 | train cls acc 0.5042 | novel 5w1s 0.6504 5w5s 0.8319 | 55s
+  [seg-base] epoch 16 step 0/107 loss 3.704 episode-acc 0.719
+  [seg-base] epoch 16 step 50/107 loss 3.548 episode-acc 0.781
+  [seg-base] epoch 16 step 100/107 loss 3.902 episode-acc 0.844
+[seg-base] epoch 16/80 | loss 4.0380 (proto 0.864, cls 3.174) | train episode acc 0.7173 | train cls acc 0.5289 | 55s
+  [seg-base] epoch 17 step 0/107 loss 3.797 episode-acc 0.750
+  [seg-base] epoch 17 step 50/107 loss 3.981 episode-acc 0.688
+  [seg-base] epoch 17 step 100/107 loss 4.211 episode-acc 0.656
+[seg-base] epoch 17/80 | loss 4.0463 (proto 0.870, cls 3.176) | train episode acc 0.7059 | train cls acc 0.5311 | 55s
+  [seg-base] epoch 18 step 0/107 loss 4.421 episode-acc 0.656
+  [seg-base] epoch 18 step 50/107 loss 2.939 episode-acc 0.875
+  [seg-base] epoch 18 step 100/107 loss 4.418 episode-acc 0.719
+[seg-base] epoch 18/80 | loss 3.7595 (proto 0.781, cls 2.979) | train episode acc 0.7474 | train cls acc 0.5555 | 55s
+  [seg-base] epoch 19 step 0/107 loss 3.943 episode-acc 0.844
+  [seg-base] epoch 19 step 50/107 loss 4.021 episode-acc 0.781
+  [seg-base] epoch 19 step 100/107 loss 5.021 episode-acc 0.531
+[seg-base] epoch 19/80 | loss 3.7394 (proto 0.747, cls 2.992) | train episode acc 0.7520 | train cls acc 0.5533 | 55s
+  [seg-base] epoch 20 step 0/107 loss 3.204 episode-acc 0.844
+  [seg-base] epoch 20 step 50/107 loss 3.305 episode-acc 0.781
+  [seg-base] epoch 20 step 100/107 loss 3.480 episode-acc 0.750
+[seg-base] epoch 20/80 | loss 3.6198 (proto 0.761, cls 2.859) | train episode acc 0.7468 | train cls acc 0.5727 | novel 5w1s 0.6653 5w5s 0.8226 | 55s
+  [seg-base] epoch 21 step 0/107 loss 2.740 episode-acc 0.812
+  [seg-base] epoch 21 step 50/107 loss 3.622 episode-acc 0.750
+  [seg-base] epoch 21 step 100/107 loss 3.378 episode-acc 0.750
+[seg-base] epoch 21/80 | loss 3.6373 (proto 0.758, cls 2.879) | train episode acc 0.7509 | train cls acc 0.5790 | 55s
+  [seg-base] epoch 22 step 0/107 loss 3.103 episode-acc 0.781
+  [seg-base] epoch 22 step 50/107 loss 3.619 episode-acc 0.625
+  [seg-base] epoch 22 step 100/107 loss 4.205 episode-acc 0.781
+[seg-base] epoch 22/80 | loss 3.3844 (proto 0.684, cls 2.700) | train episode acc 0.7775 | train cls acc 0.6082 | 55s
+  [seg-base] epoch 23 step 0/107 loss 3.183 episode-acc 0.812
+  [seg-base] epoch 23 step 50/107 loss 4.406 episode-acc 0.719
+  [seg-base] epoch 23 step 100/107 loss 3.317 episode-acc 0.781
+[seg-base] epoch 23/80 | loss 3.3522 (proto 0.667, cls 2.685) | train episode acc 0.7769 | train cls acc 0.5942 | 55s
+  [seg-base] epoch 24 step 0/107 loss 3.129 episode-acc 0.812
+  [seg-base] epoch 24 step 50/107 loss 2.907 episode-acc 0.812
+  [seg-base] epoch 24 step 100/107 loss 3.231 episode-acc 0.719
+[seg-base] epoch 24/80 | loss 3.2754 (proto 0.656, cls 2.619) | train episode acc 0.7877 | train cls acc 0.6284 | 55s
+  [seg-base] epoch 25 step 0/107 loss 3.243 episode-acc 0.812
+  [seg-base] epoch 25 step 50/107 loss 3.187 episode-acc 0.875
+  [seg-base] epoch 25 step 100/107 loss 3.355 episode-acc 0.750
+[seg-base] epoch 25/80 | loss 3.1559 (proto 0.610, cls 2.546) | train episode acc 0.7950 | train cls acc 0.6303 | novel 5w1s 0.6834 5w5s 0.8522 | 55s
+  [seg-base] epoch 26 step 0/107 loss 2.824 episode-acc 0.812
+  [seg-base] epoch 26 step 50/107 loss 2.471 episode-acc 0.875
+  [seg-base] epoch 26 step 100/107 loss 3.393 episode-acc 0.750
+[seg-base] epoch 26/80 | loss 3.0944 (proto 0.576, cls 2.518) | train episode acc 0.8055 | train cls acc 0.6370 | 55s
+  [seg-base] epoch 27 step 0/107 loss 3.274 episode-acc 0.719
+  [seg-base] epoch 27 step 50/107 loss 3.713 episode-acc 0.688
+  [seg-base] epoch 27 step 100/107 loss 2.946 episode-acc 0.625
+[seg-base] epoch 27/80 | loss 3.0734 (proto 0.589, cls 2.484) | train episode acc 0.8017 | train cls acc 0.6466 | 55s
+  [seg-base] epoch 28 step 0/107 loss 2.976 episode-acc 0.812
+  [seg-base] epoch 28 step 50/107 loss 3.058 episode-acc 0.750
+  [seg-base] epoch 28 step 100/107 loss 2.100 episode-acc 0.969
+[seg-base] epoch 28/80 | loss 2.9283 (proto 0.564, cls 2.365) | train episode acc 0.8128 | train cls acc 0.6644 | 55s
+  [seg-base] epoch 29 step 0/107 loss 2.490 episode-acc 0.938
+  [seg-base] epoch 29 step 50/107 loss 3.283 episode-acc 0.719
+  [seg-base] epoch 29 step 100/107 loss 2.839 episode-acc 0.781
+[seg-base] epoch 29/80 | loss 2.8297 (proto 0.526, cls 2.304) | train episode acc 0.8216 | train cls acc 0.6758 | 55s
+  [seg-base] epoch 30 step 0/107 loss 1.959 episode-acc 0.969
+  [seg-base] epoch 30 step 50/107 loss 2.374 episode-acc 0.812
+  [seg-base] epoch 30 step 100/107 loss 2.945 episode-acc 0.844
+[seg-base] epoch 30/80 | loss 2.8391 (proto 0.526, cls 2.313) | train episode acc 0.8224 | train cls acc 0.6787 | novel 5w1s 0.6547 5w5s 0.8297 | 55s
+  [seg-base] epoch 31 step 0/107 loss 2.414 episode-acc 0.875
+  [seg-base] epoch 31 step 50/107 loss 2.387 episode-acc 0.844
+  [seg-base] epoch 31 step 100/107 loss 2.604 episode-acc 0.875
+[seg-base] epoch 31/80 | loss 2.6921 (proto 0.473, cls 2.219) | train episode acc 0.8408 | train cls acc 0.6888 | 55s
+  [seg-base] epoch 32 step 0/107 loss 2.690 episode-acc 0.812
+  [seg-base] epoch 32 step 50/107 loss 2.138 episode-acc 0.844
+  [seg-base] epoch 32 step 100/107 loss 1.978 episode-acc 0.844
+[seg-base] epoch 32/80 | loss 2.6004 (proto 0.455, cls 2.145) | train episode acc 0.8496 | train cls acc 0.6990 | 55s
+  [seg-base] epoch 33 step 0/107 loss 2.634 episode-acc 0.812
+  [seg-base] epoch 33 step 50/107 loss 2.589 episode-acc 0.844
+  [seg-base] epoch 33 step 100/107 loss 2.132 episode-acc 0.875
+[seg-base] epoch 33/80 | loss 2.5395 (proto 0.447, cls 2.093) | train episode acc 0.8496 | train cls acc 0.7126 | 55s
+  [seg-base] epoch 34 step 0/107 loss 3.381 episode-acc 0.625
+  [seg-base] epoch 34 step 50/107 loss 2.388 episode-acc 0.875
+  [seg-base] epoch 34 step 100/107 loss 2.114 episode-acc 0.875
+[seg-base] epoch 34/80 | loss 2.5216 (proto 0.443, cls 2.079) | train episode acc 0.8551 | train cls acc 0.7098 | 55s
+  [seg-base] epoch 35 step 0/107 loss 2.686 episode-acc 0.875
+  [seg-base] epoch 35 step 50/107 loss 3.055 episode-acc 0.781
+  [seg-base] epoch 35 step 100/107 loss 2.111 episode-acc 0.844
+[seg-base] epoch 35/80 | loss 2.4755 (proto 0.449, cls 2.026) | train episode acc 0.8473 | train cls acc 0.7179 | novel 5w1s 0.7819 5w5s 0.9065 | 55s
+  [seg-base] epoch 36 step 0/107 loss 3.200 episode-acc 0.812
+  [seg-base] epoch 36 step 50/107 loss 2.126 episode-acc 0.906
+  [seg-base] epoch 36 step 100/107 loss 2.171 episode-acc 0.875
+[seg-base] epoch 36/80 | loss 2.2711 (proto 0.362, cls 1.909) | train episode acc 0.8794 | train cls acc 0.7436 | 54s
+  [seg-base] epoch 37 step 0/107 loss 1.573 episode-acc 0.938
+  [seg-base] epoch 37 step 50/107 loss 2.347 episode-acc 0.844
+  [seg-base] epoch 37 step 100/107 loss 2.392 episode-acc 0.906
+[seg-base] epoch 37/80 | loss 2.3196 (proto 0.399, cls 1.921) | train episode acc 0.8700 | train cls acc 0.7494 | 55s
+  [seg-base] epoch 38 step 0/107 loss 2.135 episode-acc 0.906
+  [seg-base] epoch 38 step 50/107 loss 2.321 episode-acc 0.875
+  [seg-base] epoch 38 step 100/107 loss 2.701 episode-acc 0.875
+[seg-base] epoch 38/80 | loss 2.2783 (proto 0.363, cls 1.916) | train episode acc 0.8808 | train cls acc 0.7345 | 55s
+  [seg-base] epoch 39 step 0/107 loss 2.216 episode-acc 0.812
+  [seg-base] epoch 39 step 50/107 loss 2.068 episode-acc 0.906
+  [seg-base] epoch 39 step 100/107 loss 1.573 episode-acc 0.875
+[seg-base] epoch 39/80 | loss 2.1800 (proto 0.358, cls 1.822) | train episode acc 0.8765 | train cls acc 0.7487 | 55s
+  [seg-base] epoch 40 step 0/107 loss 2.686 episode-acc 0.844
+  [seg-base] epoch 40 step 50/107 loss 3.337 episode-acc 0.688
+  [seg-base] epoch 40 step 100/107 loss 1.726 episode-acc 0.969
+[seg-base] epoch 40/80 | loss 2.0713 (proto 0.311, cls 1.761) | train episode acc 0.8911 | train cls acc 0.7656 | novel 5w1s 0.7983 5w5s 0.9142 | 56s
+  [seg-base] epoch 41 step 0/107 loss 2.391 episode-acc 0.750
+  [seg-base] epoch 41 step 50/107 loss 1.520 episode-acc 0.969
+  [seg-base] epoch 41 step 100/107 loss 1.889 episode-acc 0.969
+[seg-base] epoch 41/80 | loss 2.0370 (proto 0.320, cls 1.717) | train episode acc 0.8908 | train cls acc 0.7726 | 55s
+  [seg-base] epoch 42 step 0/107 loss 1.369 episode-acc 1.000
+  [seg-base] epoch 42 step 50/107 loss 2.164 episode-acc 0.875
+  [seg-base] epoch 42 step 100/107 loss 1.729 episode-acc 0.906
+[seg-base] epoch 42/80 | loss 1.9718 (proto 0.309, cls 1.663) | train episode acc 0.8972 | train cls acc 0.7782 | 56s
+  [seg-base] epoch 43 step 0/107 loss 1.670 episode-acc 0.938
+  [seg-base] epoch 43 step 50/107 loss 1.627 episode-acc 0.969
+  [seg-base] epoch 43 step 100/107 loss 1.714 episode-acc 0.906
+[seg-base] epoch 43/80 | loss 1.8822 (proto 0.286, cls 1.596) | train episode acc 0.9051 | train cls acc 0.7944 | 55s
+  [seg-base] epoch 44 step 0/107 loss 1.324 episode-acc 0.938
+  [seg-base] epoch 44 step 50/107 loss 1.484 episode-acc 1.000
+  [seg-base] epoch 44 step 100/107 loss 1.879 episode-acc 0.906
+[seg-base] epoch 44/80 | loss 1.9109 (proto 0.291, cls 1.620) | train episode acc 0.9027 | train cls acc 0.7831 | 55s
+  [seg-base] epoch 45 step 0/107 loss 1.962 episode-acc 0.875
+  [seg-base] epoch 45 step 50/107 loss 1.515 episode-acc 0.906
+  [seg-base] epoch 45 step 100/107 loss 2.127 episode-acc 0.812
+[seg-base] epoch 45/80 | loss 1.8918 (proto 0.296, cls 1.596) | train episode acc 0.9001 | train cls acc 0.7913 | novel 5w1s 0.7760 5w5s 0.9054 | 55s
+  [seg-base] epoch 46 step 0/107 loss 1.285 episode-acc 0.969
+  [seg-base] epoch 46 step 50/107 loss 2.149 episode-acc 0.906
+  [seg-base] epoch 46 step 100/107 loss 1.601 episode-acc 0.906
+[seg-base] epoch 46/80 | loss 1.7678 (proto 0.257, cls 1.511) | train episode acc 0.9150 | train cls acc 0.8058 | 55s
+  [seg-base] epoch 47 step 0/107 loss 1.509 episode-acc 0.906
+  [seg-base] epoch 47 step 50/107 loss 2.402 episode-acc 0.781
+  [seg-base] epoch 47 step 100/107 loss 2.143 episode-acc 0.938
+[seg-base] epoch 47/80 | loss 1.7451 (proto 0.257, cls 1.488) | train episode acc 0.9098 | train cls acc 0.8064 | 54s
+  [seg-base] epoch 48 step 0/107 loss 1.751 episode-acc 0.875
+  [seg-base] epoch 48 step 50/107 loss 1.417 episode-acc 0.938
+  [seg-base] epoch 48 step 100/107 loss 1.318 episode-acc 0.938
+[seg-base] epoch 48/80 | loss 1.7239 (proto 0.251, cls 1.473) | train episode acc 0.9115 | train cls acc 0.8091 | 55s
+  [seg-base] epoch 49 step 0/107 loss 1.626 episode-acc 0.969
+  [seg-base] epoch 49 step 50/107 loss 1.240 episode-acc 0.969
+  [seg-base] epoch 49 step 100/107 loss 2.023 episode-acc 0.906
+[seg-base] epoch 49/80 | loss 1.5668 (proto 0.216, cls 1.351) | train episode acc 0.9273 | train cls acc 0.8337 | 54s
+  [seg-base] epoch 50 step 0/107 loss 1.563 episode-acc 0.938
+  [seg-base] epoch 50 step 50/107 loss 1.486 episode-acc 0.938
+  [seg-base] epoch 50 step 100/107 loss 1.247 episode-acc 0.969
+[seg-base] epoch 50/80 | loss 1.5618 (proto 0.206, cls 1.356) | train episode acc 0.9264 | train cls acc 0.8274 | novel 5w1s 0.7061 5w5s 0.8813 | 55s
+  [seg-base] epoch 51 step 0/107 loss 2.118 episode-acc 0.969
+  [seg-base] epoch 51 step 50/107 loss 1.435 episode-acc 0.938
+  [seg-base] epoch 51 step 100/107 loss 1.200 episode-acc 1.000
+[seg-base] epoch 51/80 | loss 1.5232 (proto 0.218, cls 1.305) | train episode acc 0.9232 | train cls acc 0.8455 | 55s
+  [seg-base] epoch 52 step 0/107 loss 0.652 episode-acc 1.000
+  [seg-base] epoch 52 step 50/107 loss 1.261 episode-acc 0.969
+  [seg-base] epoch 52 step 100/107 loss 1.393 episode-acc 0.875
+[seg-base] epoch 52/80 | loss 1.4039 (proto 0.181, cls 1.223) | train episode acc 0.9393 | train cls acc 0.8550 | 55s
+  [seg-base] epoch 53 step 0/107 loss 1.004 episode-acc 1.000
+  [seg-base] epoch 53 step 50/107 loss 1.201 episode-acc 0.938
+  [seg-base] epoch 53 step 100/107 loss 1.948 episode-acc 0.844
+[seg-base] epoch 53/80 | loss 1.3569 (proto 0.171, cls 1.186) | train episode acc 0.9381 | train cls acc 0.8603 | 55s
+  [seg-base] epoch 54 step 0/107 loss 1.816 episode-acc 0.938
+  [seg-base] epoch 54 step 50/107 loss 1.066 episode-acc 0.938
+  [seg-base] epoch 54 step 100/107 loss 1.317 episode-acc 0.906
+[seg-base] epoch 54/80 | loss 1.2852 (proto 0.164, cls 1.121) | train episode acc 0.9442 | train cls acc 0.8689 | 55s
+  [seg-base] epoch 55 step 0/107 loss 1.359 episode-acc 0.938
+  [seg-base] epoch 55 step 50/107 loss 1.022 episode-acc 1.000
+  [seg-base] epoch 55 step 100/107 loss 1.190 episode-acc 0.969
+[seg-base] epoch 55/80 | loss 1.2651 (proto 0.162, cls 1.103) | train episode acc 0.9425 | train cls acc 0.8678 | novel 5w1s 0.7705 5w5s 0.9065 | 54s
+  [seg-base] epoch 56 step 0/107 loss 1.589 episode-acc 0.969
+  [seg-base] epoch 56 step 50/107 loss 0.972 episode-acc 0.969
+  [seg-base] epoch 56 step 100/107 loss 0.909 episode-acc 1.000
+[seg-base] epoch 56/80 | loss 1.2445 (proto 0.156, cls 1.088) | train episode acc 0.9480 | train cls acc 0.8747 | 54s
+  [seg-base] epoch 57 step 0/107 loss 1.293 episode-acc 0.938
+  [seg-base] epoch 57 step 50/107 loss 1.537 episode-acc 0.844
+  [seg-base] epoch 57 step 100/107 loss 0.852 episode-acc 0.969
+[seg-base] epoch 57/80 | loss 1.1555 (proto 0.143, cls 1.013) | train episode acc 0.9483 | train cls acc 0.8858 | 54s
+  [seg-base] epoch 58 step 0/107 loss 0.860 episode-acc 1.000
+  [seg-base] epoch 58 step 50/107 loss 1.411 episode-acc 1.000
+  [seg-base] epoch 58 step 100/107 loss 1.128 episode-acc 0.938
+[seg-base] epoch 58/80 | loss 1.1179 (proto 0.130, cls 0.988) | train episode acc 0.9600 | train cls acc 0.8909 | 55s
+  [seg-base] epoch 59 step 0/107 loss 1.318 episode-acc 0.906
+  [seg-base] epoch 59 step 50/107 loss 0.985 episode-acc 1.000
+  [seg-base] epoch 59 step 100/107 loss 1.081 episode-acc 0.938
+[seg-base] epoch 59/80 | loss 1.0984 (proto 0.127, cls 0.971) | train episode acc 0.9562 | train cls acc 0.8925 | 54s
+  [seg-base] epoch 60 step 0/107 loss 0.751 episode-acc 1.000
+  [seg-base] epoch 60 step 50/107 loss 0.870 episode-acc 1.000
+  [seg-base] epoch 60 step 100/107 loss 0.694 episode-acc 1.000
+[seg-base] epoch 60/80 | loss 1.0395 (proto 0.123, cls 0.917) | train episode acc 0.9574 | train cls acc 0.9008 | novel 5w1s 0.7298 5w5s 0.8919 | 54s
+  [seg-base] epoch 61 step 0/107 loss 1.023 episode-acc 0.875
+  [seg-base] epoch 61 step 50/107 loss 0.804 episode-acc 0.969
+  [seg-base] epoch 61 step 100/107 loss 1.081 episode-acc 0.938
+[seg-base] epoch 61/80 | loss 0.9620 (proto 0.096, cls 0.866) | train episode acc 0.9670 | train cls acc 0.9080 | 54s
+  [seg-base] epoch 62 step 0/107 loss 1.166 episode-acc 0.906
+  [seg-base] epoch 62 step 50/107 loss 1.293 episode-acc 0.938
+  [seg-base] epoch 62 step 100/107 loss 0.883 episode-acc 0.969
+[seg-base] epoch 62/80 | loss 1.0046 (proto 0.122, cls 0.883) | train episode acc 0.9579 | train cls acc 0.9070 | 54s
+  [seg-base] epoch 63 step 0/107 loss 0.905 episode-acc 1.000
+  [seg-base] epoch 63 step 50/107 loss 0.767 episode-acc 0.969
+  [seg-base] epoch 63 step 100/107 loss 0.849 episode-acc 0.969
+[seg-base] epoch 63/80 | loss 0.8935 (proto 0.097, cls 0.797) | train episode acc 0.9711 | train cls acc 0.9159 | 55s
+  [seg-base] epoch 64 step 0/107 loss 1.419 episode-acc 0.938
+  [seg-base] epoch 64 step 50/107 loss 0.791 episode-acc 0.969
+  [seg-base] epoch 64 step 100/107 loss 0.835 episode-acc 0.938
+[seg-base] epoch 64/80 | loss 0.8757 (proto 0.095, cls 0.780) | train episode acc 0.9667 | train cls acc 0.9239 | 54s
+  [seg-base] epoch 65 step 0/107 loss 1.107 episode-acc 1.000
+  [seg-base] epoch 65 step 50/107 loss 0.600 episode-acc 1.000
+  [seg-base] epoch 65 step 100/107 loss 0.532 episode-acc 1.000
+[seg-base] epoch 65/80 | loss 0.8105 (proto 0.077, cls 0.734) | train episode acc 0.9720 | train cls acc 0.9295 | novel 5w1s 0.8099 5w5s 0.9204 | 54s
+  [seg-base] epoch 66 step 0/107 loss 1.014 episode-acc 0.969
+  [seg-base] epoch 66 step 50/107 loss 0.664 episode-acc 1.000
+  [seg-base] epoch 66 step 100/107 loss 0.345 episode-acc 1.000
+[seg-base] epoch 66/80 | loss 0.8214 (proto 0.076, cls 0.745) | train episode acc 0.9725 | train cls acc 0.9260 | 54s
+  [seg-base] epoch 67 step 0/107 loss 0.756 episode-acc 1.000
+  [seg-base] epoch 67 step 50/107 loss 0.723 episode-acc 1.000
+  [seg-base] epoch 67 step 100/107 loss 0.649 episode-acc 0.969
+[seg-base] epoch 67/80 | loss 0.7714 (proto 0.066, cls 0.705) | train episode acc 0.9758 | train cls acc 0.9356 | 53s
+  [seg-base] epoch 68 step 0/107 loss 0.823 episode-acc 0.969
+  [seg-base] epoch 68 step 50/107 loss 0.499 episode-acc 1.000
+  [seg-base] epoch 68 step 100/107 loss 1.213 episode-acc 0.906
+[seg-base] epoch 68/80 | loss 0.7573 (proto 0.075, cls 0.682) | train episode acc 0.9711 | train cls acc 0.9338 | 54s
+  [seg-base] epoch 69 step 0/107 loss 0.636 episode-acc 0.969
+  [seg-base] epoch 69 step 50/107 loss 0.290 episode-acc 1.000
+  [seg-base] epoch 69 step 100/107 loss 0.541 episode-acc 1.000
+[seg-base] epoch 69/80 | loss 0.7188 (proto 0.062, cls 0.657) | train episode acc 0.9790 | train cls acc 0.9400 | 54s
+  [seg-base] epoch 70 step 0/107 loss 0.469 episode-acc 1.000
+  [seg-base] epoch 70 step 50/107 loss 0.632 episode-acc 1.000
+  [seg-base] epoch 70 step 100/107 loss 0.488 episode-acc 1.000
+[seg-base] epoch 70/80 | loss 0.6843 (proto 0.056, cls 0.629) | train episode acc 0.9813 | train cls acc 0.9417 | novel 5w1s 0.7895 5w5s 0.9119 | 55s
+  [seg-base] epoch 71 step 0/107 loss 0.675 episode-acc 1.000
+  [seg-base] epoch 71 step 50/107 loss 0.529 episode-acc 0.969
+  [seg-base] epoch 71 step 100/107 loss 0.679 episode-acc 1.000
+[seg-base] epoch 71/80 | loss 0.6911 (proto 0.061, cls 0.630) | train episode acc 0.9801 | train cls acc 0.9438 | 54s
+  [seg-base] epoch 72 step 0/107 loss 0.607 episode-acc 1.000
+  [seg-base] epoch 72 step 50/107 loss 0.927 episode-acc 0.969
+  [seg-base] epoch 72 step 100/107 loss 0.784 episode-acc 0.938
+[seg-base] epoch 72/80 | loss 0.6554 (proto 0.049, cls 0.606) | train episode acc 0.9842 | train cls acc 0.9467 | 54s
+  [seg-base] epoch 73 step 0/107 loss 1.309 episode-acc 0.906
+  [seg-base] epoch 73 step 50/107 loss 0.507 episode-acc 0.938
+  [seg-base] epoch 73 step 100/107 loss 0.700 episode-acc 1.000
+[seg-base] epoch 73/80 | loss 0.6453 (proto 0.048, cls 0.597) | train episode acc 0.9831 | train cls acc 0.9471 | 54s
+  [seg-base] epoch 74 step 0/107 loss 0.377 episode-acc 1.000
+  [seg-base] epoch 74 step 50/107 loss 0.960 episode-acc 1.000
+  [seg-base] epoch 74 step 100/107 loss 0.469 episode-acc 1.000
+[seg-base] epoch 74/80 | loss 0.6076 (proto 0.045, cls 0.562) | train episode acc 0.9863 | train cls acc 0.9525 | 54s
+  [seg-base] epoch 75 step 0/107 loss 0.730 episode-acc 0.969
+  [seg-base] epoch 75 step 50/107 loss 0.621 episode-acc 0.969
+  [seg-base] epoch 75 step 100/107 loss 0.695 episode-acc 1.000
+[seg-base] epoch 75/80 | loss 0.6268 (proto 0.052, cls 0.575) | train episode acc 0.9796 | train cls acc 0.9504 | novel 5w1s 0.7980 5w5s 0.9156 | 54s
+  [seg-base] epoch 76 step 0/107 loss 0.985 episode-acc 0.969
+  [seg-base] epoch 76 step 50/107 loss 0.632 episode-acc 0.969
+  [seg-base] epoch 76 step 100/107 loss 0.410 episode-acc 1.000
+[seg-base] epoch 76/80 | loss 0.6047 (proto 0.038, cls 0.567) | train episode acc 0.9892 | train cls acc 0.9527 | 54s
+  [seg-base] epoch 77 step 0/107 loss 0.583 episode-acc 1.000
+  [seg-base] epoch 77 step 50/107 loss 0.430 episode-acc 1.000
+  [seg-base] epoch 77 step 100/107 loss 0.486 episode-acc 1.000
+[seg-base] epoch 77/80 | loss 0.6375 (proto 0.055, cls 0.583) | train episode acc 0.9819 | train cls acc 0.9522 | 54s
+  [seg-base] epoch 78 step 0/107 loss 0.698 episode-acc 0.969
+  [seg-base] epoch 78 step 50/107 loss 0.414 episode-acc 1.000
+  [seg-base] epoch 78 step 100/107 loss 0.455 episode-acc 1.000
+[seg-base] epoch 78/80 | loss 0.6114 (proto 0.047, cls 0.564) | train episode acc 0.9831 | train cls acc 0.9546 | 54s
+  [seg-base] epoch 79 step 0/107 loss 0.446 episode-acc 1.000
+  [seg-base] epoch 79 step 50/107 loss 0.429 episode-acc 1.000
+  [seg-base] epoch 79 step 100/107 loss 0.663 episode-acc 1.000
+[seg-base] epoch 79/80 | loss 0.5713 (proto 0.035, cls 0.536) | train episode acc 0.9869 | train cls acc 0.9566 | 54s
+  [seg-base] epoch 80 step 0/107 loss 0.639 episode-acc 1.000
+  [seg-base] epoch 80 step 50/107 loss 0.689 episode-acc 1.000
+  [seg-base] epoch 80 step 100/107 loss 0.630 episode-acc 1.000
+[seg-base] epoch 80/80 | loss 0.5948 (proto 0.041, cls 0.554) | train episode acc 0.9869 | train cls acc 0.9539 | novel 5w1s 0.7932 5w5s 0.9156 | 54s
+saved /kaggle/working/models/bird_fewshot_seg_base.pt
+[seg-base] base val acc 0.8335 | novel 5w1s 0.7965±0.0075 5w5s 0.9158±0.0040 | novel 48-way 0.7509
+  [seg-all] epoch 1 step 0/142 loss 10.997 episode-acc 0.156
+  [seg-all] epoch 1 step 50/142 loss 7.936 episode-acc 0.250
+  [seg-all] epoch 1 step 100/142 loss 7.701 episode-acc 0.156
+[seg-all] epoch 1/80 | loss 8.1094 (proto 2.553, cls 5.556) | train episode acc 0.2551 | train cls acc 0.0357 | 71s
+  [seg-all] epoch 2 step 0/142 loss 7.205 episode-acc 0.375
+  [seg-all] epoch 2 step 50/142 loss 7.366 episode-acc 0.219
+  [seg-all] epoch 2 step 100/142 loss 6.892 episode-acc 0.312
+[seg-all] epoch 2/80 | loss 7.4763 (proto 2.108, cls 5.368) | train episode acc 0.3224 | train cls acc 0.0614 | 71s
+  [seg-all] epoch 3 step 0/142 loss 7.540 episode-acc 0.375
+  [seg-all] epoch 3 step 50/142 loss 7.251 episode-acc 0.500
+  [seg-all] epoch 3 step 100/142 loss 6.953 episode-acc 0.375
+[seg-all] epoch 3/80 | loss 6.8379 (proto 1.822, cls 5.016) | train episode acc 0.4018 | train cls acc 0.0935 | 72s
+  [seg-all] epoch 4 step 0/142 loss 6.591 episode-acc 0.531
+  [seg-all] epoch 4 step 50/142 loss 6.011 episode-acc 0.500
+  [seg-all] epoch 4 step 100/142 loss 6.454 episode-acc 0.375
+[seg-all] epoch 4/80 | loss 6.2637 (proto 1.617, cls 4.646) | train episode acc 0.4699 | train cls acc 0.1572 | 71s
+  [seg-all] epoch 5 step 0/142 loss 6.298 episode-acc 0.375
+  [seg-all] epoch 5 step 50/142 loss 6.666 episode-acc 0.500
+  [seg-all] epoch 5 step 100/142 loss 6.444 episode-acc 0.438
+[seg-all] epoch 5/80 | loss 5.8703 (proto 1.479, cls 4.391) | train episode acc 0.5042 | train cls acc 0.2099 | 72s
+  [seg-all] epoch 6 step 0/142 loss 5.858 episode-acc 0.469
+  [seg-all] epoch 6 step 50/142 loss 4.970 episode-acc 0.688
+  [seg-all] epoch 6 step 100/142 loss 6.088 episode-acc 0.594
+[seg-all] epoch 6/80 | loss 5.6283 (proto 1.362, cls 4.266) | train episode acc 0.5484 | train cls acc 0.2471 | 71s
+  [seg-all] epoch 7 step 0/142 loss 6.032 episode-acc 0.625
+  [seg-all] epoch 7 step 50/142 loss 5.149 episode-acc 0.625
+  [seg-all] epoch 7 step 100/142 loss 4.716 episode-acc 0.656
+[seg-all] epoch 7/80 | loss 5.4624 (proto 1.296, cls 4.167) | train episode acc 0.5750 | train cls acc 0.2892 | 72s
+  [seg-all] epoch 8 step 0/142 loss 5.329 episode-acc 0.562
+  [seg-all] epoch 8 step 50/142 loss 4.977 episode-acc 0.625
+  [seg-all] epoch 8 step 100/142 loss 5.394 episode-acc 0.719
+[seg-all] epoch 8/80 | loss 5.2896 (proto 1.197, cls 4.092) | train episode acc 0.6048 | train cls acc 0.3319 | 71s
+  [seg-all] epoch 9 step 0/142 loss 5.400 episode-acc 0.719
+  [seg-all] epoch 9 step 50/142 loss 5.604 episode-acc 0.438
+  [seg-all] epoch 9 step 100/142 loss 4.365 episode-acc 0.719
+[seg-all] epoch 9/80 | loss 5.2474 (proto 1.144, cls 4.103) | train episode acc 0.6144 | train cls acc 0.3520 | 72s
+  [seg-all] epoch 10 step 0/142 loss 5.032 episode-acc 0.719
+  [seg-all] epoch 10 step 50/142 loss 5.373 episode-acc 0.625
+  [seg-all] epoch 10 step 100/142 loss 5.253 episode-acc 0.656
+[seg-all] epoch 10/80 | loss 5.1836 (proto 1.087, cls 4.097) | train episode acc 0.6435 | train cls acc 0.3844 | 72s
+  [seg-all] epoch 11 step 0/142 loss 4.538 episode-acc 0.750
+  [seg-all] epoch 11 step 50/142 loss 4.970 episode-acc 0.625
+  [seg-all] epoch 11 step 100/142 loss 5.562 episode-acc 0.562
+[seg-all] epoch 11/80 | loss 4.9446 (proto 1.047, cls 3.898) | train episode acc 0.6545 | train cls acc 0.4242 | 72s
+  [seg-all] epoch 12 step 0/142 loss 4.791 episode-acc 0.656
+  [seg-all] epoch 12 step 50/142 loss 4.232 episode-acc 0.688
+  [seg-all] epoch 12 step 100/142 loss 4.419 episode-acc 0.812
+[seg-all] epoch 12/80 | loss 4.7212 (proto 0.980, cls 3.742) | train episode acc 0.6780 | train cls acc 0.4383 | 72s
+  [seg-all] epoch 13 step 0/142 loss 5.019 episode-acc 0.531
+  [seg-all] epoch 13 step 50/142 loss 5.644 episode-acc 0.469
+  [seg-all] epoch 13 step 100/142 loss 4.153 episode-acc 0.750
+[seg-all] epoch 13/80 | loss 4.6252 (proto 0.936, cls 3.689) | train episode acc 0.6901 | train cls acc 0.4505 | 71s
+  [seg-all] epoch 14 step 0/142 loss 3.881 episode-acc 0.719
+  [seg-all] epoch 14 step 50/142 loss 4.996 episode-acc 0.656
+  [seg-all] epoch 14 step 100/142 loss 4.735 episode-acc 0.719
+[seg-all] epoch 14/80 | loss 4.4468 (proto 0.893, cls 3.554) | train episode acc 0.7058 | train cls acc 0.4710 | 71s
+  [seg-all] epoch 15 step 0/142 loss 4.110 episode-acc 0.750
+  [seg-all] epoch 15 step 50/142 loss 4.165 episode-acc 0.688
+  [seg-all] epoch 15 step 100/142 loss 4.784 episode-acc 0.719
+[seg-all] epoch 15/80 | loss 4.2956 (proto 0.841, cls 3.455) | train episode acc 0.7276 | train cls acc 0.4869 | 72s
+  [seg-all] epoch 16 step 0/142 loss 3.926 episode-acc 0.781
+  [seg-all] epoch 16 step 50/142 loss 4.383 episode-acc 0.688
+  [seg-all] epoch 16 step 100/142 loss 4.967 episode-acc 0.750
+[seg-all] epoch 16/80 | loss 4.1291 (proto 0.812, cls 3.317) | train episode acc 0.7315 | train cls acc 0.5129 | 71s
+  [seg-all] epoch 17 step 0/142 loss 3.448 episode-acc 0.812
+  [seg-all] epoch 17 step 50/142 loss 4.099 episode-acc 0.844
+  [seg-all] epoch 17 step 100/142 loss 3.573 episode-acc 0.875
+[seg-all] epoch 17/80 | loss 4.1440 (proto 0.816, cls 3.328) | train episode acc 0.7344 | train cls acc 0.5161 | 72s
+  [seg-all] epoch 18 step 0/142 loss 4.055 episode-acc 0.750
+  [seg-all] epoch 18 step 50/142 loss 4.161 episode-acc 0.750
+  [seg-all] epoch 18 step 100/142 loss 3.861 episode-acc 0.656
+[seg-all] epoch 18/80 | loss 4.0134 (proto 0.786, cls 3.228) | train episode acc 0.7388 | train cls acc 0.5289 | 72s
+  [seg-all] epoch 19 step 0/142 loss 3.839 episode-acc 0.781
+  [seg-all] epoch 19 step 50/142 loss 4.775 episode-acc 0.656
+  [seg-all] epoch 19 step 100/142 loss 3.145 episode-acc 0.938
+[seg-all] epoch 19/80 | loss 3.8821 (proto 0.751, cls 3.131) | train episode acc 0.7498 | train cls acc 0.5416 | 72s
+  [seg-all] epoch 20 step 0/142 loss 3.669 episode-acc 0.719
+  [seg-all] epoch 20 step 50/142 loss 3.796 episode-acc 0.781
+  [seg-all] epoch 20 step 100/142 loss 3.786 episode-acc 0.719
+[seg-all] epoch 20/80 | loss 3.7547 (proto 0.700, cls 3.054) | train episode acc 0.7687 | train cls acc 0.5585 | 72s
+  [seg-all] epoch 21 step 0/142 loss 3.467 episode-acc 0.781
+  [seg-all] epoch 21 step 50/142 loss 4.388 episode-acc 0.719
+  [seg-all] epoch 21 step 100/142 loss 4.802 episode-acc 0.719
+[seg-all] epoch 21/80 | loss 3.6609 (proto 0.672, cls 2.989) | train episode acc 0.7766 | train cls acc 0.5691 | 72s
+  [seg-all] epoch 22 step 0/142 loss 3.790 episode-acc 0.750
+  [seg-all] epoch 22 step 50/142 loss 3.926 episode-acc 0.750
+  [seg-all] epoch 22 step 100/142 loss 3.285 episode-acc 0.812
+[seg-all] epoch 22/80 | loss 3.6047 (proto 0.673, cls 2.932) | train episode acc 0.7760 | train cls acc 0.5774 | 72s
+  [seg-all] epoch 23 step 0/142 loss 3.925 episode-acc 0.844
+  [seg-all] epoch 23 step 50/142 loss 3.837 episode-acc 0.750
+  [seg-all] epoch 23 step 100/142 loss 4.187 episode-acc 0.719
+[seg-all] epoch 23/80 | loss 3.4885 (proto 0.651, cls 2.838) | train episode acc 0.7881 | train cls acc 0.5987 | 71s
+  [seg-all] epoch 24 step 0/142 loss 3.640 episode-acc 0.625
+  [seg-all] epoch 24 step 50/142 loss 3.850 episode-acc 0.688
+  [seg-all] epoch 24 step 100/142 loss 3.081 episode-acc 0.844
+[seg-all] epoch 24/80 | loss 3.4414 (proto 0.627, cls 2.814) | train episode acc 0.7874 | train cls acc 0.6017 | 71s
+  [seg-all] epoch 25 step 0/142 loss 3.189 episode-acc 0.812
+  [seg-all] epoch 25 step 50/142 loss 3.976 episode-acc 0.688
+  [seg-all] epoch 25 step 100/142 loss 3.124 episode-acc 0.781
+[seg-all] epoch 25/80 | loss 3.3671 (proto 0.624, cls 2.744) | train episode acc 0.8008 | train cls acc 0.6161 | 72s
+  [seg-all] epoch 26 step 0/142 loss 3.529 episode-acc 0.719
+  [seg-all] epoch 26 step 50/142 loss 3.304 episode-acc 0.781
+  [seg-all] epoch 26 step 100/142 loss 3.237 episode-acc 0.750
+[seg-all] epoch 26/80 | loss 3.2432 (proto 0.551, cls 2.692) | train episode acc 0.8127 | train cls acc 0.6248 | 71s
+  [seg-all] epoch 27 step 0/142 loss 4.135 episode-acc 0.688
+  [seg-all] epoch 27 step 50/142 loss 2.825 episode-acc 0.875
+  [seg-all] epoch 27 step 100/142 loss 3.868 episode-acc 0.688
+[seg-all] epoch 27/80 | loss 3.1627 (proto 0.557, cls 2.605) | train episode acc 0.8103 | train cls acc 0.6404 | 72s
+  [seg-all] epoch 28 step 0/142 loss 3.137 episode-acc 0.781
+  [seg-all] epoch 28 step 50/142 loss 2.751 episode-acc 0.906
+  [seg-all] epoch 28 step 100/142 loss 3.182 episode-acc 0.875
+[seg-all] epoch 28/80 | loss 3.0707 (proto 0.530, cls 2.541) | train episode acc 0.8270 | train cls acc 0.6472 | 72s
+  [seg-all] epoch 29 step 0/142 loss 2.996 episode-acc 0.906
+  [seg-all] epoch 29 step 50/142 loss 2.777 episode-acc 0.812
+  [seg-all] epoch 29 step 100/142 loss 3.736 episode-acc 0.750
+[seg-all] epoch 29/80 | loss 2.9453 (proto 0.496, cls 2.449) | train episode acc 0.8371 | train cls acc 0.6651 | 73s
+  [seg-all] epoch 30 step 0/142 loss 3.131 episode-acc 0.812
+  [seg-all] epoch 30 step 50/142 loss 2.771 episode-acc 0.875
+  [seg-all] epoch 30 step 100/142 loss 3.162 episode-acc 0.875
+[seg-all] epoch 30/80 | loss 2.9173 (proto 0.493, cls 2.424) | train episode acc 0.8407 | train cls acc 0.6583 | 72s
+  [seg-all] epoch 31 step 0/142 loss 2.395 episode-acc 0.875
+  [seg-all] epoch 31 step 50/142 loss 2.579 episode-acc 0.938
+  [seg-all] epoch 31 step 100/142 loss 2.720 episode-acc 0.875
+[seg-all] epoch 31/80 | loss 2.8307 (proto 0.477, cls 2.354) | train episode acc 0.8407 | train cls acc 0.6797 | 72s
+  [seg-all] epoch 32 step 0/142 loss 3.225 episode-acc 0.812
+  [seg-all] epoch 32 step 50/142 loss 2.172 episode-acc 0.938
+  [seg-all] epoch 32 step 100/142 loss 2.390 episode-acc 0.906
+[seg-all] epoch 32/80 | loss 2.8335 (proto 0.479, cls 2.354) | train episode acc 0.8438 | train cls acc 0.6858 | 72s
+  [seg-all] epoch 33 step 0/142 loss 3.599 episode-acc 0.844
+  [seg-all] epoch 33 step 50/142 loss 2.213 episode-acc 0.938
+  [seg-all] epoch 33 step 100/142 loss 3.000 episode-acc 0.750
+[seg-all] epoch 33/80 | loss 2.7278 (proto 0.454, cls 2.274) | train episode acc 0.8523 | train cls acc 0.6972 | 73s
+  [seg-all] epoch 34 step 0/142 loss 1.962 episode-acc 0.938
+  [seg-all] epoch 34 step 50/142 loss 3.258 episode-acc 0.875
+  [seg-all] epoch 34 step 100/142 loss 3.002 episode-acc 0.844
+[seg-all] epoch 34/80 | loss 2.6874 (proto 0.458, cls 2.230) | train episode acc 0.8506 | train cls acc 0.7018 | 74s
+  [seg-all] epoch 35 step 0/142 loss 1.596 episode-acc 0.969
+  [seg-all] epoch 35 step 50/142 loss 2.608 episode-acc 0.906
+  [seg-all] epoch 35 step 100/142 loss 2.371 episode-acc 0.938
+[seg-all] epoch 35/80 | loss 2.5169 (proto 0.390, cls 2.127) | train episode acc 0.8776 | train cls acc 0.7206 | 73s
+  [seg-all] epoch 36 step 0/142 loss 3.117 episode-acc 0.844
+  [seg-all] epoch 36 step 50/142 loss 2.915 episode-acc 0.844
+  [seg-all] epoch 36 step 100/142 loss 2.518 episode-acc 0.844
+[seg-all] epoch 36/80 | loss 2.4938 (proto 0.383, cls 2.111) | train episode acc 0.8697 | train cls acc 0.7218 | 73s
+  [seg-all] epoch 37 step 0/142 loss 2.761 episode-acc 0.906
+  [seg-all] epoch 37 step 50/142 loss 2.550 episode-acc 0.938
+  [seg-all] epoch 37 step 100/142 loss 2.917 episode-acc 0.781
+[seg-all] epoch 37/80 | loss 2.4470 (proto 0.365, cls 2.082) | train episode acc 0.8816 | train cls acc 0.7205 | 73s
+  [seg-all] epoch 38 step 0/142 loss 3.041 episode-acc 0.938
+  [seg-all] epoch 38 step 50/142 loss 2.402 episode-acc 0.875
+  [seg-all] epoch 38 step 100/142 loss 2.014 episode-acc 0.906
+[seg-all] epoch 38/80 | loss 2.4266 (proto 0.386, cls 2.040) | train episode acc 0.8759 | train cls acc 0.7304 | 72s
+  [seg-all] epoch 39 step 0/142 loss 2.163 episode-acc 0.844
+  [seg-all] epoch 39 step 50/142 loss 2.459 episode-acc 0.719
+  [seg-all] epoch 39 step 100/142 loss 2.047 episode-acc 0.938
+[seg-all] epoch 39/80 | loss 2.2260 (proto 0.308, cls 1.918) | train episode acc 0.8957 | train cls acc 0.7502 | 73s
+  [seg-all] epoch 40 step 0/142 loss 2.651 episode-acc 0.938
+  [seg-all] epoch 40 step 50/142 loss 1.603 episode-acc 1.000
+  [seg-all] epoch 40 step 100/142 loss 1.621 episode-acc 0.906
+[seg-all] epoch 40/80 | loss 2.1979 (proto 0.309, cls 1.889) | train episode acc 0.8970 | train cls acc 0.7557 | 73s
+  [seg-all] epoch 41 step 0/142 loss 3.434 episode-acc 0.719
+  [seg-all] epoch 41 step 50/142 loss 2.352 episode-acc 0.906
+  [seg-all] epoch 41 step 100/142 loss 1.788 episode-acc 0.938
+[seg-all] epoch 41/80 | loss 2.2188 (proto 0.330, cls 1.888) | train episode acc 0.8926 | train cls acc 0.7566 | 73s
+  [seg-all] epoch 42 step 0/142 loss 2.693 episode-acc 0.906
+  [seg-all] epoch 42 step 50/142 loss 2.911 episode-acc 0.781
+  [seg-all] epoch 42 step 100/142 loss 1.930 episode-acc 0.938
+[seg-all] epoch 42/80 | loss 2.1648 (proto 0.324, cls 1.841) | train episode acc 0.8948 | train cls acc 0.7658 | 72s
+  [seg-all] epoch 43 step 0/142 loss 2.343 episode-acc 0.906
+  [seg-all] epoch 43 step 50/142 loss 2.403 episode-acc 0.812
+  [seg-all] epoch 43 step 100/142 loss 2.169 episode-acc 0.875
+[seg-all] epoch 43/80 | loss 1.9869 (proto 0.278, cls 1.709) | train episode acc 0.9034 | train cls acc 0.7873 | 72s
+  [seg-all] epoch 44 step 0/142 loss 1.981 episode-acc 0.906
+  [seg-all] epoch 44 step 50/142 loss 2.651 episode-acc 0.906
+  [seg-all] epoch 44 step 100/142 loss 2.359 episode-acc 0.875
+[seg-all] epoch 44/80 | loss 1.9989 (proto 0.259, cls 1.740) | train episode acc 0.9162 | train cls acc 0.7831 | 73s
+  [seg-all] epoch 45 step 0/142 loss 1.771 episode-acc 0.906
+  [seg-all] epoch 45 step 50/142 loss 1.358 episode-acc 0.938
+  [seg-all] epoch 45 step 100/142 loss 1.899 episode-acc 0.938
+[seg-all] epoch 45/80 | loss 1.9035 (proto 0.265, cls 1.639) | train episode acc 0.9111 | train cls acc 0.7983 | 73s
+  [seg-all] epoch 46 step 0/142 loss 1.751 episode-acc 0.969
+  [seg-all] epoch 46 step 50/142 loss 1.442 episode-acc 0.938
+  [seg-all] epoch 46 step 100/142 loss 1.402 episode-acc 0.969
+[seg-all] epoch 46/80 | loss 1.8454 (proto 0.236, cls 1.609) | train episode acc 0.9184 | train cls acc 0.7967 | 73s
+  [seg-all] epoch 47 step 0/142 loss 1.599 episode-acc 0.969
+  [seg-all] epoch 47 step 50/142 loss 2.026 episode-acc 0.906
+  [seg-all] epoch 47 step 100/142 loss 1.126 episode-acc 1.000
+[seg-all] epoch 47/80 | loss 1.8704 (proto 0.257, cls 1.614) | train episode acc 0.9159 | train cls acc 0.8023 | 73s
+  [seg-all] epoch 48 step 0/142 loss 1.733 episode-acc 0.844
+  [seg-all] epoch 48 step 50/142 loss 1.239 episode-acc 0.938
+  [seg-all] epoch 48 step 100/142 loss 2.264 episode-acc 0.906
+[seg-all] epoch 48/80 | loss 1.7574 (proto 0.218, cls 1.540) | train episode acc 0.9274 | train cls acc 0.8181 | 72s
+  [seg-all] epoch 49 step 0/142 loss 1.743 episode-acc 0.969
+  [seg-all] epoch 49 step 50/142 loss 2.358 episode-acc 0.906
+  [seg-all] epoch 49 step 100/142 loss 2.122 episode-acc 0.906
+[seg-all] epoch 49/80 | loss 1.6577 (proto 0.199, cls 1.459) | train episode acc 0.9309 | train cls acc 0.8242 | 72s
+  [seg-all] epoch 50 step 0/142 loss 1.450 episode-acc 0.906
+  [seg-all] epoch 50 step 50/142 loss 1.667 episode-acc 0.938
+  [seg-all] epoch 50 step 100/142 loss 1.286 episode-acc 0.938
+[seg-all] epoch 50/80 | loss 1.6710 (proto 0.218, cls 1.453) | train episode acc 0.9221 | train cls acc 0.8257 | 72s
+  [seg-all] epoch 51 step 0/142 loss 1.691 episode-acc 0.938
+  [seg-all] epoch 51 step 50/142 loss 2.326 episode-acc 0.875
+  [seg-all] epoch 51 step 100/142 loss 1.929 episode-acc 0.844
+[seg-all] epoch 51/80 | loss 1.5940 (proto 0.193, cls 1.401) | train episode acc 0.9388 | train cls acc 0.8397 | 72s
+  [seg-all] epoch 52 step 0/142 loss 1.317 episode-acc 0.938
+  [seg-all] epoch 52 step 50/142 loss 1.102 episode-acc 0.969
+  [seg-all] epoch 52 step 100/142 loss 1.238 episode-acc 0.969
+[seg-all] epoch 52/80 | loss 1.5429 (proto 0.195, cls 1.348) | train episode acc 0.9360 | train cls acc 0.8424 | 72s
+  [seg-all] epoch 53 step 0/142 loss 1.027 episode-acc 1.000
+  [seg-all] epoch 53 step 50/142 loss 1.085 episode-acc 0.938
+  [seg-all] epoch 53 step 100/142 loss 1.220 episode-acc 1.000
+[seg-all] epoch 53/80 | loss 1.4774 (proto 0.179, cls 1.298) | train episode acc 0.9426 | train cls acc 0.8553 | 72s
+  [seg-all] epoch 54 step 0/142 loss 1.501 episode-acc 0.938
+  [seg-all] epoch 54 step 50/142 loss 0.946 episode-acc 1.000
+  [seg-all] epoch 54 step 100/142 loss 1.246 episode-acc 1.000
+[seg-all] epoch 54/80 | loss 1.4562 (proto 0.171, cls 1.285) | train episode acc 0.9390 | train cls acc 0.8556 | 72s
+  [seg-all] epoch 55 step 0/142 loss 1.473 episode-acc 0.969
+  [seg-all] epoch 55 step 50/142 loss 1.625 episode-acc 0.906
+  [seg-all] epoch 55 step 100/142 loss 0.984 episode-acc 0.938
+[seg-all] epoch 55/80 | loss 1.3399 (proto 0.139, cls 1.201) | train episode acc 0.9555 | train cls acc 0.8661 | 72s
+  [seg-all] epoch 56 step 0/142 loss 1.693 episode-acc 1.000
+  [seg-all] epoch 56 step 50/142 loss 1.432 episode-acc 0.969
+  [seg-all] epoch 56 step 100/142 loss 1.068 episode-acc 0.969
+[seg-all] epoch 56/80 | loss 1.2746 (proto 0.130, cls 1.145) | train episode acc 0.9560 | train cls acc 0.8761 | 72s
+  [seg-all] epoch 57 step 0/142 loss 1.517 episode-acc 0.938
+  [seg-all] epoch 57 step 50/142 loss 0.977 episode-acc 0.969
+  [seg-all] epoch 57 step 100/142 loss 1.421 episode-acc 0.969
+[seg-all] epoch 57/80 | loss 1.2447 (proto 0.142, cls 1.103) | train episode acc 0.9503 | train cls acc 0.8773 | 72s
+  [seg-all] epoch 58 step 0/142 loss 1.174 episode-acc 1.000
+  [seg-all] epoch 58 step 50/142 loss 1.116 episode-acc 0.906
+  [seg-all] epoch 58 step 100/142 loss 1.204 episode-acc 1.000
+[seg-all] epoch 58/80 | loss 1.1803 (proto 0.103, cls 1.078) | train episode acc 0.9641 | train cls acc 0.8819 | 71s
+  [seg-all] epoch 59 step 0/142 loss 1.209 episode-acc 0.938
+  [seg-all] epoch 59 step 50/142 loss 1.278 episode-acc 0.938
+  [seg-all] epoch 59 step 100/142 loss 0.971 episode-acc 1.000
+[seg-all] epoch 59/80 | loss 1.1317 (proto 0.105, cls 1.026) | train episode acc 0.9624 | train cls acc 0.8904 | 72s
+  [seg-all] epoch 60 step 0/142 loss 1.054 episode-acc 1.000
+  [seg-all] epoch 60 step 50/142 loss 0.600 episode-acc 1.000
+  [seg-all] epoch 60 step 100/142 loss 1.290 episode-acc 0.938
+[seg-all] epoch 60/80 | loss 1.0914 (proto 0.101, cls 0.990) | train episode acc 0.9688 | train cls acc 0.8974 | 72s
+  [seg-all] epoch 61 step 0/142 loss 1.187 episode-acc 1.000
+  [seg-all] epoch 61 step 50/142 loss 1.012 episode-acc 0.969
+  [seg-all] epoch 61 step 100/142 loss 0.933 episode-acc 0.969
+[seg-all] epoch 61/80 | loss 1.0014 (proto 0.088, cls 0.914) | train episode acc 0.9714 | train cls acc 0.9083 | 71s
+  [seg-all] epoch 62 step 0/142 loss 1.097 episode-acc 0.938
+  [seg-all] epoch 62 step 50/142 loss 1.307 episode-acc 0.906
+  [seg-all] epoch 62 step 100/142 loss 1.018 episode-acc 1.000
+[seg-all] epoch 62/80 | loss 0.9480 (proto 0.074, cls 0.874) | train episode acc 0.9754 | train cls acc 0.9163 | 72s
+  [seg-all] epoch 63 step 0/142 loss 0.873 episode-acc 0.969
+  [seg-all] epoch 63 step 50/142 loss 1.102 episode-acc 0.938
+  [seg-all] epoch 63 step 100/142 loss 0.570 episode-acc 1.000
+[seg-all] epoch 63/80 | loss 0.9384 (proto 0.078, cls 0.860) | train episode acc 0.9743 | train cls acc 0.9154 | 72s
+  [seg-all] epoch 64 step 0/142 loss 0.989 episode-acc 0.969
+  [seg-all] epoch 64 step 50/142 loss 0.591 episode-acc 1.000
+  [seg-all] epoch 64 step 100/142 loss 1.020 episode-acc 0.938
+[seg-all] epoch 64/80 | loss 0.8897 (proto 0.079, cls 0.810) | train episode acc 0.9734 | train cls acc 0.9237 | 72s
+  [seg-all] epoch 65 step 0/142 loss 0.868 episode-acc 0.938
+  [seg-all] epoch 65 step 50/142 loss 0.730 episode-acc 1.000
+  [seg-all] epoch 65 step 100/142 loss 1.033 episode-acc 0.875
+[seg-all] epoch 65/80 | loss 0.8359 (proto 0.067, cls 0.769) | train episode acc 0.9769 | train cls acc 0.9294 | 71s
+  [seg-all] epoch 66 step 0/142 loss 0.815 episode-acc 0.938
+  [seg-all] epoch 66 step 50/142 loss 1.039 episode-acc 1.000
+  [seg-all] epoch 66 step 100/142 loss 0.809 episode-acc 0.969
+[seg-all] epoch 66/80 | loss 0.7817 (proto 0.049, cls 0.732) | train episode acc 0.9835 | train cls acc 0.9323 | 71s
+  [seg-all] epoch 67 step 0/142 loss 1.248 episode-acc 0.969
+  [seg-all] epoch 67 step 50/142 loss 0.927 episode-acc 1.000
+  [seg-all] epoch 67 step 100/142 loss 0.619 episode-acc 1.000
+[seg-all] epoch 67/80 | loss 0.7804 (proto 0.066, cls 0.714) | train episode acc 0.9751 | train cls acc 0.9351 | 71s
+  [seg-all] epoch 68 step 0/142 loss 0.618 episode-acc 1.000
+  [seg-all] epoch 68 step 50/142 loss 0.784 episode-acc 0.969
+  [seg-all] epoch 68 step 100/142 loss 0.907 episode-acc 0.969
+[seg-all] epoch 68/80 | loss 0.7297 (proto 0.048, cls 0.681) | train episode acc 0.9837 | train cls acc 0.9416 | 71s
+  [seg-all] epoch 69 step 0/142 loss 0.558 episode-acc 1.000
+  [seg-all] epoch 69 step 50/142 loss 1.344 episode-acc 0.906
+  [seg-all] epoch 69 step 100/142 loss 0.809 episode-acc 1.000
+[seg-all] epoch 69/80 | loss 0.7102 (proto 0.047, cls 0.664) | train episode acc 0.9857 | train cls acc 0.9420 | 71s
+  [seg-all] epoch 70 step 0/142 loss 0.792 episode-acc 1.000
+  [seg-all] epoch 70 step 50/142 loss 0.787 episode-acc 0.938
+  [seg-all] epoch 70 step 100/142 loss 0.788 episode-acc 1.000
+[seg-all] epoch 70/80 | loss 0.7073 (proto 0.054, cls 0.653) | train episode acc 0.9822 | train cls acc 0.9440 | 72s
+  [seg-all] epoch 71 step 0/142 loss 0.588 episode-acc 1.000
+  [seg-all] epoch 71 step 50/142 loss 0.554 episode-acc 1.000
+  [seg-all] epoch 71 step 100/142 loss 0.680 episode-acc 1.000
+[seg-all] epoch 71/80 | loss 0.6951 (proto 0.051, cls 0.644) | train episode acc 0.9826 | train cls acc 0.9464 | 72s
+  [seg-all] epoch 72 step 0/142 loss 0.627 episode-acc 1.000
+  [seg-all] epoch 72 step 50/142 loss 0.683 episode-acc 1.000
+  [seg-all] epoch 72 step 100/142 loss 0.548 episode-acc 0.969
+[seg-all] epoch 72/80 | loss 0.6668 (proto 0.039, cls 0.628) | train episode acc 0.9859 | train cls acc 0.9453 | 71s
+  [seg-all] epoch 73 step 0/142 loss 0.559 episode-acc 1.000
+  [seg-all] epoch 73 step 50/142 loss 0.455 episode-acc 1.000
+  [seg-all] epoch 73 step 100/142 loss 0.615 episode-acc 1.000
+[seg-all] epoch 73/80 | loss 0.6302 (proto 0.042, cls 0.588) | train episode acc 0.9875 | train cls acc 0.9548 | 71s
+  [seg-all] epoch 74 step 0/142 loss 0.961 episode-acc 0.969
+  [seg-all] epoch 74 step 50/142 loss 0.747 episode-acc 1.000
+  [seg-all] epoch 74 step 100/142 loss 0.337 episode-acc 1.000
+[seg-all] epoch 74/80 | loss 0.6110 (proto 0.032, cls 0.579) | train episode acc 0.9890 | train cls acc 0.9532 | 72s
+  [seg-all] epoch 75 step 0/142 loss 0.635 episode-acc 1.000
+  [seg-all] epoch 75 step 50/142 loss 0.720 episode-acc 0.969
+  [seg-all] epoch 75 step 100/142 loss 0.626 episode-acc 0.969
+[seg-all] epoch 75/80 | loss 0.5980 (proto 0.037, cls 0.561) | train episode acc 0.9870 | train cls acc 0.9579 | 72s
+  [seg-all] epoch 76 step 0/142 loss 0.529 episode-acc 1.000
+  [seg-all] epoch 76 step 50/142 loss 0.886 episode-acc 0.969
+  [seg-all] epoch 76 step 100/142 loss 0.578 episode-acc 1.000
+[seg-all] epoch 76/80 | loss 0.6404 (proto 0.047, cls 0.593) | train episode acc 0.9842 | train cls acc 0.9526 | 72s
+  [seg-all] epoch 77 step 0/142 loss 0.642 episode-acc 0.969
+  [seg-all] epoch 77 step 50/142 loss 0.654 episode-acc 0.969
+  [seg-all] epoch 77 step 100/142 loss 0.908 episode-acc 1.000
+[seg-all] epoch 77/80 | loss 0.6094 (proto 0.037, cls 0.573) | train episode acc 0.9853 | train cls acc 0.9570 | 72s
+  [seg-all] epoch 78 step 0/142 loss 0.503 episode-acc 1.000
+  [seg-all] epoch 78 step 50/142 loss 0.722 episode-acc 1.000
+  [seg-all] epoch 78 step 100/142 loss 0.418 episode-acc 1.000
+[seg-all] epoch 78/80 | loss 0.6102 (proto 0.039, cls 0.571) | train episode acc 0.9870 | train cls acc 0.9553 | 72s
+  [seg-all] epoch 79 step 0/142 loss 0.522 episode-acc 1.000
+  [seg-all] epoch 79 step 50/142 loss 0.608 episode-acc 1.000
+  [seg-all] epoch 79 step 100/142 loss 0.499 episode-acc 1.000
+[seg-all] epoch 79/80 | loss 0.6152 (proto 0.041, cls 0.574) | train episode acc 0.9868 | train cls acc 0.9562 | 73s
+  [seg-all] epoch 80 step 0/142 loss 0.644 episode-acc 0.969
+  [seg-all] epoch 80 step 50/142 loss 0.533 episode-acc 1.000
+  [seg-all] epoch 80 step 100/142 loss 0.572 episode-acc 0.938
+[seg-all] epoch 80/80 | loss 0.5856 (proto 0.044, cls 0.542) | train episode acc 0.9861 | train cls acc 0.9610 | 72s
+[seg] prototypes 0.8297 | prototypes+classifier 0.8306 -> using 'proto+classifier'
+saved /kaggle/working/models/bird_fewshot_seg_all.pt
+[seg] 195-way validation accuracy: top-1 0.8306 top-5 0.9535
+saved /kaggle/working/models/bird_fewshot_thresholds.json
+detector: /kaggle/input/notebooks/minagergessamaan/vision-3/models/bird_detector_yolo.pt | segmenter: /kaggle/input/notebooks/minagergessamaan/vision-2/models/segmentation_segformer.pt
+Installing ultralytics ...
+Creating new Ultralytics Settings v0.0.8 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+[crop] accuracy with predicted boxes: 0.8006
+[seg] accuracy with predicted masks: 0.8254
+[crop + seg together] accuracy: 0.8458
+Installing grad-cam ...
+saved /kaggle/working/results/bird_fewshot.json

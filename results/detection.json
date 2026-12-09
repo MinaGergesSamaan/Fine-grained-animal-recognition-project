@@ -1,22 +1,22 @@
 {
-  "model": "yolo11s.pt",
-  "img_size": 512,
-  "epochs_run": 40,
+  "model": "yolo11m.pt",
+  "img_size": 640,
+  "epochs_run": 50,
   "train_images": 9129,
   "background_images": 700,
   "val_images": 2302,
   "val_metrics": {
-    "precision": 0.990191219468255,
-    "recall": 0.9908774978279756,
-    "mAP50": 0.9943219750791868,
-    "mAP50_95": 0.9219089109855041
+    "precision": 0.9887331838371818,
+    "recall": 0.9911649802741698,
+    "mAP50": 0.9892839721688472,
+    "mAP50_95": 0.9212546273053202
   },
   "top1_box_eval": {
-    "mean_IoU": 0.9410052874589317,
-    "acc_IoU>=0.5": 0.9960903562119896,
-    "acc_IoU>=0.75": 0.974370112945265,
-    "no_detection_at_conf0.25": 9,
-    "inference_ms_per_image": 17.20748074048504
+    "mean_IoU": 0.9413807053378096,
+    "acc_IoU>=0.5": 0.9969591659426585,
+    "acc_IoU>=0.75": 0.9700260642919201,
+    "no_detection_at_conf0.25": 10,
+    "inference_ms_per_image": 94.09729259931761
   },
-  "train_time_min": 62.36514047384262
+  "train_time_min": 232.63500910600027
 }

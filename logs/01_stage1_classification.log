@@ -1,0 +1,59 @@
+Kaggle=True  Colab=False  smoke_test=False
+Dataset root : /kaggle/input/datasets/minagergessamaan/vision-dataset
+Outputs      : /kaggle/working
+Torch 2.11.0+cu130 | device: cuda | GPU: Tesla T4 x2
+split    train   val
+species             
+bird      9129  2302
+cat       1369   345
+dog       3300   819
+train 13798 | val 3466 (20.1% validation)
+train counts: {'bird': np.int64(9129), 'cat': np.int64(1369), 'dog': np.int64(3300)} | class weights: [0.71 1.83 1.18]
+  epoch 1 step 0/215 loss 1.1363
+  epoch 1 step 50/215 loss 0.3896
+  epoch 1 step 100/215 loss 0.3685
+  epoch 1 step 150/215 loss 0.4148
+  epoch 1 step 200/215 loss 0.3783
+Epoch 1/5 | train loss 0.4507 acc 0.9706 | val loss 0.1297 acc 0.9994 | 360s
+  saved best model (val acc 0.9994)
+  epoch 2 step 0/215 loss 0.3598
+  epoch 2 step 50/215 loss 0.3704
+  epoch 2 step 100/215 loss 0.4236
+  epoch 2 step 150/215 loss 0.3690
+  epoch 2 step 200/215 loss 0.3910
+Epoch 2/5 | train loss 0.3895 acc 0.9984 | val loss 0.1150 acc 0.9997 | 81s
+  saved best model (val acc 0.9997)
+  epoch 3 step 0/215 loss 0.3907
+  epoch 3 step 50/215 loss 0.3873
+  epoch 3 step 100/215 loss 0.3746
+  epoch 3 step 150/215 loss 0.4055
+  epoch 3 step 200/215 loss 0.3807
+Epoch 3/5 | train loss 0.3850 acc 0.9998 | val loss 0.1149 acc 1.0000 | 80s
+  saved best model (val acc 1.0000)
+  epoch 4 step 0/215 loss 0.4151
+  epoch 4 step 50/215 loss 0.3539
+  epoch 4 step 100/215 loss 0.3696
+  epoch 4 step 150/215 loss 0.3921
+  epoch 4 step 200/215 loss 0.4239
+Epoch 4/5 | train loss 0.3844 acc 0.9999 | val loss 0.1160 acc 0.9997 | 79s
+  epoch 5 step 0/215 loss 0.4023
+  epoch 5 step 50/215 loss 0.3627
+  epoch 5 step 100/215 loss 0.3838
+  epoch 5 step 150/215 loss 0.4094
+  epoch 5 step 200/215 loss 0.4002
+Epoch 5/5 | train loss 0.3848 acc 0.9999 | val loss 0.1159 acc 1.0000 | 79s
+Training time: 11.3 min | best val acc 1.0000
+Validation accuracy (TTA): 1.0000  | inference 3.54 ms/image (batched)
+              precision    recall  f1-score   support
+
+        bird     1.0000    1.0000    1.0000      2302
+         cat     1.0000    1.0000    1.0000       345
+         dog     1.0000    1.0000    1.0000       819
+
+    accuracy                         1.0000      3466
+   macro avg     1.0000    1.0000    1.0000      3466
+weighted avg     1.0000    1.0000    1.0000      3466
+
+nothing to show for: Misclassified validation images
+Installing grad-cam ...
+saved /kaggle/working/results/stage1_classification.json

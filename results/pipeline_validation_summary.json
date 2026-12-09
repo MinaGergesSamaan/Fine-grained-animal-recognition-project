@@ -1,14 +1,15 @@
 {
   "n_images": 3466,
-  "stage1_acc": 0.9997114829774957,
-  "end_to_end_subclass_acc_all": 0.9425851125216388,
-  "bird_subclass_acc_fused": 0.924847958297133,
-  "bird_subclass_acc_detection_input": 0.924847958297133,
-  "bird_subclass_acc_segmentation_input": 0.9000868809730669,
-  "catdog_breed_acc_segmentation_input": 0.9776632302405498,
-  "mean_time_ms_per_image": 269.873042775246,
-  "catdog_breed_acc_original_input": 0.9819587628865979,
-  "end_to_end_acc_bird": 0.924847958297133,
-  "end_to_end_acc_cat": 0.9652173913043478,
-  "end_to_end_acc_dog": 0.9829059829059829
+  "stage1_acc": 1.0,
+  "end_to_end_subclass_acc_all": 0.8906520484708598,
+  "bird_subclass_acc_fused": 0.843614248479583,
+  "bird_subclass_acc_detection_input": 0.8006081668114683,
+  "bird_subclass_acc_segmentation_input": 0.8258036490008688,
+  "catdog_breed_acc_segmentation_input": 0.9836769759450171,
+  "mean_time_ms_per_image": 271.57732763527036,
+  "catdog_breed_acc_original_input": 0.9879725085910653,
+  "catdog_breed_acc_fused_orig_seg": 0.9853951890034365,
+  "end_to_end_acc_bird": 0.843614248479583,
+  "end_to_end_acc_cat": 0.9797101449275363,
+  "end_to_end_acc_dog": 0.9853479853479854
 }

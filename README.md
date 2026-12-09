@@ -4,11 +4,12 @@ Computer Vision course project (Fall 2026). The system takes an image, recognise
 then recognises the **fine-grained subclass**: one of 195 bird species, 9 cat breeds or 21 dog breeds.
 It also matches **new, unseen bird species** to a reference image with few-shot learning.
 
-> **Status: v2 branch (code ready, training pending).** The results below are still the **v1** results.
-> v2: the bird few-shot models are now a ResNet-12 trained **from scratch** (no pretrained weights, own few-shot code),
-> as the TA required. Other upgrades: higher resolution (336-512 px), YOLO11-m, layer-wise learning-rate decay, both Kaggle GPUs,
+> **Status: v2 branch, trained.** The results below are the **v2** runs (v1 results are on the `main` branch).
+> v2: the bird few-shot models are a ResNet-12 trained **from scratch** (no pretrained weights, own few-shot code),
+> as the TA required. Other upgrades: higher resolution (336-512 px), YOLO11-m, layer-wise learning-rate decay,
 > segmented inputs cropped around the animal, prototype+classifier fusion, stage-1 × segmentation cross-check,
-> an ensemble for unseen birds, and Grad-CAM explainability. Details and run plan: [`docs/V2_CHANGES.md`](docs/V2_CHANGES.md).
+> and Grad-CAM explainability. A v3 of notebook 04 (less overfitting) is being trained now; its numbers will replace
+> the bird rows below. Details: [`docs/V2_CHANGES.md`](docs/V2_CHANGES.md).
 
 ---
 
@@ -18,11 +19,11 @@ It also matches **new, unseen bird species** to a reference image with few-shot 
 flowchart LR
     A[Input image] --> B[Stage 1<br/>bird / cat / dog<br/>ConvNeXt-Tiny]
     A --> S[Segmentation<br/>background / bird / cat / dog<br/>SegFormer-B2]
-    B -->|bird| D[Bird detection<br/>YOLO11-s]
+    B -->|bird| D[Bird detection<br/>YOLO11-m]
     D --> C1[Crop of the detected bird]
     S --> C2[Segmented bird<br/>black background]
-    C1 --> F1[Few-shot model<br/>DINOv2 ViT-B + prototypes]
-    C2 --> F2[Few-shot model<br/>DINOv2 ViT-B + prototypes]
+    C1 --> F1[Few-shot model<br/>ResNet-12 from scratch + prototypes]
+    C2 --> F2[Few-shot model<br/>ResNet-12 from scratch + prototypes]
     F1 --> R[Bird species<br/>fused prediction]
     F2 --> R
     B -->|cat / dog| C3[Segmented animal<br/>black background]
@@ -37,35 +38,41 @@ See [`examples/pipeline/`](examples/pipeline).
 
 ---
 
-## Results (v1, validation split: 20 % of every subclass, never used for training)
+## Results (v2, validation split: 20 % of every subclass, never used for training)
 
-| Part | Model | Result |
-|---|---|---|
-| A. Stage 1: bird / cat / dog | ConvNeXt-Tiny (ImageNet-22k) | **99.97 %** accuracy (1 error in 3,466 images) |
-| B. 4-class segmentation | SegFormer-B2 (ADE20K) | **94.1 % mIoU**, 98.3 % pixel accuracy, 97.0 % mean Dice |
-| C. Bird detection | YOLO11-s (COCO) | **99.4 % mAP@0.5**, 92.2 % mAP@0.5:0.95, mean IoU 94.1 % |
-| D. Bird species, detected-bird input | DINOv2 ViT-B/14 + prototypical / ArcFace training | **92.4 %** (195-way), top-5 97.9 % |
-| D. Bird species, segmented-bird input | same | **90.7 %** (195-way), top-5 97.7 % |
-| D. Few-shot on 48 *unseen* bird species | same, trained without these species | 5-way 1-shot **95.8 %**, 5-way 5-shot **98.7 %** |
-| E. Cat / dog breeds, original input | DINOv2 ViT-B/14 fine-tuned | **98.3 %** (30 breeds) |
-| E. Cat / dog breeds, segmented input | same | **98.0 %** (97.9 % with predicted masks) |
+| Req. | Part | Model | Result |
+|---|---|---|---|
+| a | Stage 1: bird / cat / dog | ConvNeXt-Tiny (ImageNet-22k) | **100 %** accuracy (3,466 / 3,466 images) |
+| c | 4-class segmentation | SegFormer-B2 (ADE20K), 512 px | **94.4 % mIoU**, 98.4 % pixel accuracy, 97.1 % mean Dice |
+| b | Bird detection | YOLO11-m (COCO), 640 px | **98.9 % mAP@0.5**, 92.1 % mAP@0.5:0.95, mean IoU of top box 94.1 % |
+| d | Bird species, detected-bird input | ResNet-12 **from scratch** + prototypical / cosine-margin training | **80.2 %** (195-way), top-5 94.5 %; 80.1 % with YOLO boxes |
+| e | Bird species, segmented-bird input | same | **83.1 %** (195-way), top-5 95.4 %; 82.5 % with SegFormer masks |
+| d+e | Bird species, both inputs fused | same | **84.6 %** (predicted boxes and masks) |
+| d, e | Few-shot on 48 *unseen* bird species | same, trained without these species | crop: 5-way 1-shot **76.1 %**, 5-shot **89.4 %**; seg: 1-shot **79.7 %**, 5-shot **91.6 %** |
+| f | Cat / dog breeds, original input | DINOv2 ViT-B/14 fine-tuned, 336 px | **98.8 %** (30 breeds) |
+| g | Cat / dog breeds, segmented input | same | **98.4 %** (same with predicted masks) |
 
-**Full pipeline** (06), using *predicted* boxes and masks on all 3,466 validation images:
+The from-scratch bird models overfit (about 99 % on training images vs 80-83 % on validation); the v3 run of notebook 04
+adds stronger augmentation, label smoothing, EMA weights and feature centering to close that gap.
+For comparison, v1 used a pretrained DINOv2 for birds: 92.4 % (crop) / 90.7 % (seg).
+
+**Full pipeline** (06, requirement h1), using *predicted* boxes and masks on all 3,466 validation images:
 
 | | Accuracy |
 |---|---|
-| Stage 1 (bird / cat / dog) | 99.97 % |
-| Class **and** subclass both correct | **94.3 %** |
-| Birds: detection / segmentation / fused | 92.5 % / 90.0 % / 92.5 % |
-| Cats / dogs (segmented input) | 96.5 % / 98.3 % |
+| Stage 1 (bird / cat / dog) | 100 % |
+| Class **and** subclass both correct | **89.1 %** |
+| Birds: detection / segmentation / fused | 80.1 % / 82.6 % / 84.4 % |
+| Cats / dogs (end to end) | 98.0 % / 98.5 % |
+| Cat/dog breeds: original / segmented / both fused | 98.8 % / 98.4 % / 98.5 % |
 | Time per image (Kaggle T4) | 0.27 s |
 
-**Unseen-bird matching** (07): anchor vs. 5 images of unseen species, answering the matching species or "no match".
-The decision is correct in **88.6 %** of trials: 95.8 % right species when it is present, 89.3 % correct "no match" when absent.
-The threshold was calibrated on different unseen species than it was tested on. The hardest case is very similar species,
-for example Fox Sparrow vs Song Sparrow ([`examples/unseen_birds/`](examples/unseen_birds)).
+**Unseen-bird matching** (07, requirement h2): anchor vs. 5 images of unseen species, answering the matching species or "no match".
+The decision is correct in **71.9 %** of trials: 83.0 % right species when it is present, 80.6 % correct "no match" when absent
+(5-way 1-shot 83.4 %, 5-shot 93.8 % with crop + seg fused). The threshold (0.355) was calibrated on different unseen
+species than it was tested on. The hardest case is very similar species, for example Fox Sparrow vs Song Sparrow.
 
-All numbers come from [`results/`](results), and the plots are in [`figures/`](figures).
+All numbers come from [`results/`](results) and the logs in [`logs/`](logs). The plots in [`figures/`](figures) and the files in [`examples/`](examples) are still from v1 and will be replaced with the v2 ones.
 
 ---
 
@@ -75,9 +82,9 @@ All numbers come from [`results/`](results), and the plots are in [`figures/`](f
 |---|---|
 | [`notebooks/`](notebooks) | the 9 notebooks (run in order, see below) |
 | [`discussion_test.py`](discussion_test.py) | same as notebook 08: runs the test pipeline on a laptop for the project discussion |
-| [`results/`](results) | metrics of every model (JSON) and the full pipeline's per-image predictions (CSV) |
+| [`results/`](results) | metrics of every model (JSON) and YOLO's per-epoch metrics (CSV) |
 | [`figures/`](figures) | training curves, confusion matrices, validation visualisations |
-| [`logs/`](logs) | Kaggle training logs of notebooks 04-07 |
+| [`logs/`](logs) | Kaggle logs of notebooks 01-07 (v2 runs, plain text) |
 | [`examples/`](examples) | example pipeline outputs and unseen-bird matching results |
 | [`docs/HOW_TO_RUN.md`](docs/HOW_TO_RUN.md) | step-by-step: Kaggle, Colab, local PC, discussion day |
 | [`docs/V2_CHANGES.md`](docs/V2_CHANGES.md) | v2 upgrades and the v2 run plan |
