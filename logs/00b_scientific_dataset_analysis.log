@@ -1,0 +1,244 @@
+[{"stream_name":"stderr","time":7.947050498,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":7.947100861,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":7.947105414,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":7.947107915,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":8.538618659,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":8.538658499,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":8.538664535,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":8.538668822,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":82.666559003,"data":"Device: cuda | DATA_ROOT: /kaggle/input/datasets/minaboktor/cvdatasetfall26\n"}
+,{"stream_name":"stdout","time":82.666591569,"data":"Total images: 17,264 | Subclasses: 225\n"}
+,{"stream_name":"stdout","time":83.897257009,"data":"Stage-1 species shares: {'bird': 0.6621, 'dog': 0.2386, 'cat': 0.0993} | rho = 6.67\n"}
+,{"stream_name":"stdout","time":83.897319154,"data":"Split stratification Chi2 p-values (\u003e0.05 = balanced): {'bird': 1.0, 'cat': 1.0, 'dog': 1.0}\n"}
+,{"stream_name":"stdout","time":967.642069124,"data":"Photometric + NR-IQA audit on 17,264 images finished in 883.5s | Corrupt: 0\n"}
+,{"stream_name":"stdout","time":967.642124383,"data":"EXIF \u0026 Geometry Forensics: {'corrupt_count': 0, 'color_modes': {'RGB': 17256, 'L': 8}, 'exif_orient_non1_count': 939, 'pct_with_exif_camera': 5.120481927710843, 'iqr_size_outlier_count': 2793, 'iqr_eff_size_bounds': [370.59123531682934, 470.46558183745327]}\n"}
+,{"stream_name":"stdout","time":1216.7063149,"data":"Bird BBox-vs-Mask Consistency: {'mean_iou': 0.9904390617397154, 'pct_iou_lt_075': 0.0, 'median_gt_box_area_frac': 0.2961772853185596, 'invalid_gt_boxes': 0, 'coco_scale_pct_at_512px': {'Large(\u003e96^2)': 100.0, 'Small(\u003c32^2)': 0.0, 'Medium(32-96^2)': 0.0}, 'yolo_kmeans5_anchors_norm': [[0.296, 0.427], [0.482, 0.381], [0.422, 0.673], [0.632, 0.555], [0.734, 0.779]], 'yolo_kmeans5_mean_iou': 0.7792}\n"}
+,{"stream_name":"stdout","time":1252.088701021,"data":"Tier 1 (SHA-256) + Tier 2 (dHash \u003c= 6) Leakage Audit: {\n"}
+,{"stream_name":"stdout","time":1252.08877373,"data":"  \"tier1_exact_sha256_groups\": 1,\n"}
+,{"stream_name":"stdout","time":1252.088782772,"data":"  \"tier1_exact_train_val_leak_groups\": 1,\n"}
+,{"stream_name":"stdout","time":1252.088788089,"data":"  \"tier1_exact_label_conflict_groups\": 0,\n"}
+,{"stream_name":"stdout","time":1252.088792889,"data":"  \"tier2_near_dup_pairs_hamming_le_6\": 512,\n"}
+,{"stream_name":"stdout","time":1252.088797393,"data":"  \"tier2_train_val_leak_pairs\": 153,\n"}
+,{"stream_name":"stdout","time":1252.088801941,"data":"  \"tier2_cross_subclass_collision_pairs\": 458,\n"}
+,{"stream_name":"stdout","time":1252.08880677,"data":"  \"tier2_base_novel_leak_pairs\": 32\n"}
+,{"stream_name":"stdout","time":1252.088811567,"data":"}\n"}
+,{"stream_name":"stdout","time":1371.24562654,"data":"Part 6A Non-Semantic Metadata Shortcut Probe: {\n"}
+,{"stream_name":"stdout","time":1371.245681943,"data":"  \"Stage1 (3-way)\": {\n"}
+,{"stream_name":"stdout","time":1371.2456877,"data":"    \"chance_bal_acc\": 0.3333,\n"}
+,{"stream_name":"stdout","time":1371.245692985,"data":"    \"metadata_bal_acc\": 0.6243,\n"}
+,{"stream_name":"stdout","time":1371.245712716,"data":"    \"lift_over_chance\": 1.87,\n"}
+,{"stream_name":"stdout","time":1371.245716656,"data":"    \"top_drivers\": {\n"}
+,{"stream_name":"stdout","time":1371.245720213,"data":"      \"rms_contrast\": 0.1978,\n"}
+,{"stream_name":"stdout","time":1371.245724356,"data":"      \"mscn_kurtosis\": 0.1453,\n"}
+,{"stream_name":"stdout","time":1371.24572799,"data":"      \"lum_entropy\": 0.1306,\n"}
+,{"stream_name":"stdout","time":1371.245731578,"data":"      \"lap_var\": 0.1033\n"}
+,{"stream_name":"stdout","time":1371.245735138,"data":"    }\n"}
+,{"stream_name":"stdout","time":1371.245739287,"data":"  },\n"}
+,{"stream_name":"stdout","time":1371.245742678,"data":"  \"Birds (subclasses)\": {\n"}
+,{"stream_name":"stdout","time":1371.245746231,"data":"    \"chance_bal_acc\": 0.0051,\n"}
+,{"stream_name":"stdout","time":1371.245750434,"data":"    \"metadata_bal_acc\": 0.0431,\n"}
+,{"stream_name":"stdout","time":1371.245754432,"data":"    \"lift_over_chance\": 8.4,\n"}
+,{"stream_name":"stdout","time":1371.245757989,"data":"    \"top_drivers\": {\n"}
+,{"stream_name":"stdout","time":1371.245761516,"data":"      \"colorfulness\": 0.1084,\n"}
+,{"stream_name":"stdout","time":1371.245765538,"data":"      \"bytes_per_pixel\": 0.1046,\n"}
+,{"stream_name":"stdout","time":1371.245770008,"data":"      \"rms_contrast\": 0.0951,\n"}
+,{"stream_name":"stdout","time":1371.24577372,"data":"      \"border_b\": 0.0944\n"}
+,{"stream_name":"stdout","time":1371.245777259,"data":"    }\n"}
+,{"stream_name":"stdout","time":1371.245780878,"data":"  },\n"}
+,{"stream_name":"stdout","time":1371.245784696,"data":"  \"Cats/Dogs (breeds)\": {\n"}
+,{"stream_name":"stdout","time":1371.245788188,"data":"    \"chance_bal_acc\": 0.0333,\n"}
+,{"stream_name":"stdout","time":1371.245791731,"data":"    \"metadata_bal_acc\": 0.1674,\n"}
+,{"stream_name":"stdout","time":1371.24579552,"data":"    \"lift_over_chance\": 5.02,\n"}
+,{"stream_name":"stdout","time":1371.24579973,"data":"    \"top_drivers\": {\n"}
+,{"stream_name":"stdout","time":1371.24580323,"data":"      \"bytes_per_pixel\": 0.1255,\n"}
+,{"stream_name":"stdout","time":1371.245806796,"data":"      \"rms_contrast\": 0.0959,\n"}
+,{"stream_name":"stdout","time":1371.245811698,"data":"      \"lap_var\": 0.0944,\n"}
+,{"stream_name":"stdout","time":1371.245815474,"data":"      \"height\": 0.0899\n"}
+,{"stream_name":"stdout","time":1371.245819093,"data":"    }\n"}
+,{"stream_name":"stdout","time":1371.245822506,"data":"  }\n"}
+,{"stream_name":"stdout","time":1371.245826624,"data":"}\n"}
+,{"stream_name":"stderr","time":1372.599657775,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":1372.599710698,"data":"\n"}
+,{"stream_name":"stderr","time":1372.599716713,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":1674.597822379,"data":"[OK] vit_base_patch14_dinov2.lvd142m: bird_LogME=1.436, catdog_NCM=0.929 (24.1s)\n"}
+,{"stream_name":"stdout","time":1696.846243542,"data":"[OK] convnext_tiny.fb_in22k: bird_LogME=1.400, catdog_NCM=0.925 (20.6s)\n"}
+,{"stream_name":"stdout","time":1746.192753549,"data":"[OK] convnext_small.fb_in22k_ft_in1k_384: bird_LogME=1.476, catdog_NCM=0.934 (47.5s)\n"}
+,{"stream_name":"stdout","time":1773.820020676,"data":"[OK] vit_base_patch16_siglip_224: bird_LogME=1.264, catdog_NCM=0.548 (25.8s)\n"}
+,{"stream_name":"stdout","time":1892.951680368,"data":"[OK] eva02_base_patch14_448.mim_in22k_ft_in22k_in1k: bird_LogME=1.500, catdog_NCM=0.946 (117.3s)\n"}
+,{"stream_name":"stdout","time":1928.345069294,"data":"[OK] swin_base_patch4_window7_224.ms_in22k_ft_in1k: bird_LogME=1.454, catdog_NCM=0.934 (32.5s)\n"}
+,{"stream_name":"stdout","time":1932.564067804,"data":"Frechet Domain Shift (FED): {'backbone': 'vit_base_patch14_dinov2.lvd142m', 'internal_train_null_FED': 0.014, 'train_vs_val_FED': 0.0127, 'base_vs_novel_bird_FED': 0.1733}\n"}
+,{"stream_name":"stdout","time":1937.911777518,"data":"Geometry, Vendi \u0026 OOD Summary: {\n"}
+,{"stream_name":"stdout","time":1937.911825915,"data":"  \"backbone\": \"vit_base_patch14_dinov2.lvd142m\",\n"}
+,{"stream_name":"stdout","time":1937.911861548,"data":"  \"twonn_id\": 17.99494313173115,\n"}
+,{"stream_name":"stdout","time":1937.911867383,"data":"  \"effective_rank\": 501.6937561035156,\n"}
+,{"stream_name":"stdout","time":1937.911872067,"data":"  \"hubness_skewness_k5\": 1.0520048736502867,\n"}
+,{"stream_name":"stdout","time":1937.911876626,"data":"  \"alignment\": 0.70778888463974,\n"}
+,{"stream_name":"stdout","time":1937.911881768,"data":"  \"uniformity\": -3.492875337600708,\n"}
+,{"stream_name":"stdout","time":1937.911886667,"data":"  \"anisotropy_mean_cos\": 0.07544117420911789,\n"}
+,{"stream_name":"stdout","time":1937.91189124,"data":"  \"nc1_ratio\": 8.38197387422804,\n"}
+,{"stream_name":"stdout","time":1937.911895816,"data":"  \"openset_novel_matching\": {\n"}
+,{"stream_name":"stdout","time":1937.911900724,"data":"    \"Raw Cosine\": {\n"}
+,{"stream_name":"stdout","time":1937.911905721,"data":"      \"auroc\": 0.9700933564915328,\n"}
+,{"stream_name":"stdout","time":1937.911910392,"data":"      \"fpr_at_95tpr\": 0.14361702127659576\n"}
+,{"stream_name":"stdout","time":1937.911915013,"data":"    },\n"}
+,{"stream_name":"stdout","time":1937.911919838,"data":"    \"SimpleShot Centered\": {\n"}
+,{"stream_name":"stdout","time":1937.911935189,"data":"      \"auroc\": 0.9693606165870603,\n"}
+,{"stream_name":"stdout","time":1937.911939992,"data":"      \"fpr_at_95tpr\": 0.15425531914893617\n"}
+,{"stream_name":"stdout","time":1937.911944738,"data":"    },\n"}
+,{"stream_name":"stdout","time":1937.911949245,"data":"    \"Centered + CSLS\": {\n"}
+,{"stream_name":"stdout","time":1937.911953606,"data":"      \"auroc\": 0.9819528875379939,\n"}
+,{"stream_name":"stdout","time":1937.91195831,"data":"      \"fpr_at_95tpr\": 0.0797872340425532\n"}
+,{"stream_name":"stdout","time":1937.911963146,"data":"    }\n"}
+,{"stream_name":"stdout","time":1937.911968217,"data":"  },\n"}
+,{"stream_name":"stdout","time":1937.911972699,"data":"  \"vendi_global\": {\n"}
+,{"stream_name":"stdout","time":1937.91197732,"data":"    \"bird\": {\n"}
+,{"stream_name":"stdout","time":1937.911982287,"data":"      \"vendi_score\": 149.85,\n"}
+,{"stream_name":"stdout","time":1937.911987092,"data":"      \"n_eval\": 800,\n"}
+,{"stream_name":"stdout","time":1937.911991724,"data":"      \"diversity_ratio\": 0.1873\n"}
+,{"stream_name":"stdout","time":1937.911996373,"data":"    },\n"}
+,{"stream_name":"stdout","time":1937.912000871,"data":"    \"cat\": {\n"}
+,{"stream_name":"stdout","time":1937.912005735,"data":"      \"vendi_score\": 27.45,\n"}
+,{"stream_name":"stdout","time":1937.912010447,"data":"      \"n_eval\": 356,\n"}
+,{"stream_name":"stdout","time":1937.912015202,"data":"      \"diversity_ratio\": 0.0771\n"}
+,{"stream_name":"stdout","time":1937.912020215,"data":"    },\n"}
+,{"stream_name":"stdout","time":1937.912024628,"data":"    \"dog\": {\n"}
+,{"stream_name":"stdout","time":1937.912029581,"data":"      \"vendi_score\": 121.8,\n"}
+,{"stream_name":"stdout","time":1937.912035247,"data":"      \"n_eval\": 800,\n"}
+,{"stream_name":"stdout","time":1937.912050338,"data":"      \"diversity_ratio\": 0.1523\n"}
+,{"stream_name":"stdout","time":1937.912054172,"data":"    }\n"}
+,{"stream_name":"stdout","time":1937.912057433,"data":"  },\n"}
+,{"stream_name":"stdout","time":1937.912060435,"data":"  \"lowest_vendi_subclasses\": [\n"}
+,{"stream_name":"stdout","time":1937.91206381,"data":"    {\n"}
+,{"stream_name":"stdout","time":1937.912067012,"data":"      \"subclass\": \"British_Shorthair\",\n"}
+,{"stream_name":"stdout","time":1937.912070421,"data":"      \"species\": \"cat\",\n"}
+,{"stream_name":"stdout","time":1937.91207439,"data":"      \"n\": 44,\n"}
+,{"stream_name":"stdout","time":1937.912078017,"data":"      \"vendi_score\": 3.83,\n"}
+,{"stream_name":"stdout","time":1937.912081623,"data":"      \"diversity_ratio\": 0.087\n"}
+,{"stream_name":"stdout","time":1937.91208538,"data":"    },\n"}
+,{"stream_name":"stdout","time":1937.912088932,"data":"    {\n"}
+,{"stream_name":"stdout","time":1937.912092328,"data":"      \"subclass\": \"Birman\",\n"}
+,{"stream_name":"stdout","time":1937.912096144,"data":"      \"species\": \"cat\",\n"}
+,{"stream_name":"stdout","time":1937.912099652,"data":"      \"n\": 33,\n"}
+,{"stream_name":"stdout","time":1937.912103402,"data":"      \"vendi_score\": 2.91,\n"}
+,{"stream_name":"stdout","time":1937.912107368,"data":"      \"diversity_ratio\": 0.088\n"}
+,{"stream_name":"stdout","time":1937.912110895,"data":"    },\n"}
+,{"stream_name":"stdout","time":1937.912114655,"data":"    {\n"}
+,{"stream_name":"stdout","time":1937.912118024,"data":"      \"subclass\": \"Sphynx\",\n"}
+,{"stream_name":"stdout","time":1937.912122263,"data":"      \"species\": \"cat\",\n"}
+,{"stream_name":"stdout","time":1937.912126308,"data":"      \"n\": 44,\n"}
+,{"stream_name":"stdout","time":1937.912130418,"data":"      \"vendi_score\": 4.1,\n"}
+,{"stream_name":"stdout","time":1937.912134713,"data":"      \"diversity_ratio\": 0.093\n"}
+,{"stream_name":"stdout","time":1937.912138155,"data":"    },\n"}
+,{"stream_name":"stdout","time":1937.912141819,"data":"    {\n"}
+,{"stream_name":"stdout","time":1937.912145362,"data":"      \"subclass\": \"Russian_Blue\",\n"}
+,{"stream_name":"stdout","time":1937.912149372,"data":"      \"species\": \"cat\",\n"}
+,{"stream_name":"stdout","time":1937.912153421,"data":"      \"n\": 30,\n"}
+,{"stream_name":"stdout","time":1937.912157227,"data":"      \"vendi_score\": 3.61,\n"}
+,{"stream_name":"stdout","time":1937.912161198,"data":"      \"diversity_ratio\": 0.12\n"}
+,{"stream_name":"stdout","time":1937.912164868,"data":"    },\n"}
+,{"stream_name":"stdout","time":1937.912168465,"data":"    {\n"}
+,{"stream_name":"stdout","time":1937.912172347,"data":"      \"subclass\": \"Cedar_Waxwing\",\n"}
+,{"stream_name":"stdout","time":1937.912176272,"data":"      \"species\": \"bird\",\n"}
+,{"stream_name":"stdout","time":1937.912180497,"data":"      \"n\": 15,\n"}
+,{"stream_name":"stdout","time":1937.912184135,"data":"      \"vendi_score\": 1.91,\n"}
+,{"stream_name":"stdout","time":1937.912187887,"data":"      \"diversity_ratio\": 0.127\n"}
+,{"stream_name":"stdout","time":1937.91219142,"data":"    },\n"}
+,{"stream_name":"stdout","time":1937.912194772,"data":"    {\n"}
+,{"stream_name":"stdout","time":1937.912198744,"data":"      \"subclass\": \"pug\",\n"}
+,{"stream_name":"stdout","time":1937.912202457,"data":"      \"species\": \"dog\",\n"}
+,{"stream_name":"stdout","time":1937.912206723,"data":"      \"n\": 40,\n"}
+,{"stream_name":"stdout","time":1937.912210625,"data":"      \"vendi_score\": 5.22,\n"}
+,{"stream_name":"stdout","time":1937.912214184,"data":"      \"diversity_ratio\": 0.13\n"}
+,{"stream_name":"stdout","time":1937.912223065,"data":"    },\n"}
+,{"stream_name":"stdout","time":1937.912227076,"data":"    {\n"}
+,{"stream_name":"stdout","time":1937.912230837,"data":"      \"subclass\": \"keeshond\",\n"}
+,{"stream_name":"stdout","time":1937.912234363,"data":"      \"species\": \"dog\",\n"}
+,{"stream_name":"stdout","time":1937.912237633,"data":"      \"n\": 41,\n"}
+,{"stream_name":"stdout","time":1937.912241765,"data":"      \"vendi_score\": 5.8,\n"}
+,{"stream_name":"stdout","time":1937.912245743,"data":"      \"diversity_ratio\": 0.141\n"}
+,{"stream_name":"stdout","time":1937.912252048,"data":"    },\n"}
+,{"stream_name":"stdout","time":1937.912255842,"data":"    {\n"}
+,{"stream_name":"stdout","time":1937.912259241,"data":"      \"subclass\": \"japanese_chin\",\n"}
+,{"stream_name":"stdout","time":1937.912263407,"data":"      \"species\": \"dog\",\n"}
+,{"stream_name":"stdout","time":1937.912267368,"data":"      \"n\": 40,\n"}
+,{"stream_name":"stdout","time":1937.912271257,"data":"      \"vendi_score\": 5.73,\n"}
+,{"stream_name":"stdout","time":1937.912274856,"data":"      \"diversity_ratio\": 0.143\n"}
+,{"stream_name":"stdout","time":1937.912278596,"data":"    }\n"}
+,{"stream_name":"stdout","time":1937.912282295,"data":"  ],\n"}
+,{"stream_name":"stdout","time":1937.912286128,"data":"  \"tier3_semantic_dups_gt096\": {\n"}
+,{"stream_name":"stdout","time":1937.912289425,"data":"    \"total\": 4,\n"}
+,{"stream_name":"stdout","time":1937.912292854,"data":"    \"train_val\": 0,\n"}
+,{"stream_name":"stdout","time":1937.912296773,"data":"    \"base_novel\": 0,\n"}
+,{"stream_name":"stdout","time":1937.912300892,"data":"    \"cross_class\": 0\n"}
+,{"stream_name":"stdout","time":1937.912304687,"data":"  },\n"}
+,{"stream_name":"stdout","time":1937.912307944,"data":"  \"lof_ood_count\": 102\n"}
+,{"stream_name":"stdout","time":1937.912311743,"data":"}\n"}
+,{"stream_name":"stdout","time":1937.912315353,"data":"Lowest Visual Diversity Subclasses (Vendi Ratio):\n"}
+,{"stream_name":"stdout","time":2070.397273604,"data":"Exported suspected label errors -\u003e /kaggle/working/results/00b_suspected_label_errors.csv\n"}
+,{"stream_name":"stdout","time":2070.39731303,"data":"Complexity, Confident Learning \u0026 PVI Summary: {\n"}
+,{"stream_name":"stdout","time":2070.397318349,"data":"  \"Birds\": {\n"}
+,{"stream_name":"stdout","time":2070.397322703,"data":"    \"n_samples_audited\": 2380,\n"}
+,{"stream_name":"stdout","time":2070.397326942,"data":"    \"lorena_N3_1nn_error\": 0.1731,\n"}
+,{"stream_name":"stdout","time":2070.397331204,"data":"    \"lorena_N2_overlap\": 0.4157,\n"}
+,{"stream_name":"stdout","time":2070.397335369,"data":"    \"silhouette_cosine\": 0.1811,\n"}
+,{"stream_name":"stdout","time":2070.397339467,"data":"    \"oof_acc\": 0.8638655462184874,\n"}
+,{"stream_name":"stdout","time":2070.397343669,"data":"    \"confident_learning_suspects\": 123,\n"}
+,{"stream_name":"stdout","time":2070.397347827,"data":"    \"suspect_rate_pct\": 5.168067226890756,\n"}
+,{"stream_name":"stdout","time":2070.397351964,"data":"    \"mean_pvi_bits\": 6.392517744594468,\n"}
+,{"stream_name":"stdout","time":2070.397356082,"data":"    \"pct_negative_pvi\": 0.42016806722689076,\n"}
+,{"stream_name":"stdout","time":2070.39736038,"data":"    \"top_confused_siblings\": {\n"}
+,{"stream_name":"stdout","time":2070.397364562,"data":"      \"Great_Grey_Shrike -\u003e Loggerhead_Shrike\": 7,\n"}
+,{"stream_name":"stdout","time":2070.39736884,"data":"      \"Anna_Hummingbird -\u003e Ruby_throated_Hummingbird\": 5,\n"}
+,{"stream_name":"stdout","time":2070.397373078,"data":"      \"Pelagic_Cormorant -\u003e Brandt_Cormorant\": 5,\n"}
+,{"stream_name":"stdout","time":2070.397386017,"data":"      \"Forsters_Tern -\u003e Common_Tern\": 5,\n"}
+,{"stream_name":"stdout","time":2070.397389595,"data":"      \"Fish_Crow -\u003e American_Crow\": 5,\n"}
+,{"stream_name":"stdout","time":2070.397393019,"data":"      \"Common_Tern -\u003e Forsters_Tern\": 5,\n"}
+,{"stream_name":"stdout","time":2070.397396447,"data":"      \"Western_Gull -\u003e California_Gull\": 5,\n"}
+,{"stream_name":"stdout","time":2070.397399855,"data":"      \"Herring_Gull -\u003e California_Gull\": 4\n"}
+,{"stream_name":"stdout","time":2070.39740323,"data":"    }\n"}
+,{"stream_name":"stdout","time":2070.397406859,"data":"  },\n"}
+,{"stream_name":"stdout","time":2070.397410104,"data":"  \"Cats_Dogs\": {\n"}
+,{"stream_name":"stdout","time":2070.397413385,"data":"    \"n_samples_audited\": 1214,\n"}
+,{"stream_name":"stdout","time":2070.397416803,"data":"    \"lorena_N3_1nn_error\": 0.0725,\n"}
+,{"stream_name":"stdout","time":2070.397420217,"data":"    \"lorena_N2_overlap\": 0.3461,\n"}
+,{"stream_name":"stdout","time":2070.397423523,"data":"    \"silhouette_cosine\": 0.2964,\n"}
+,{"stream_name":"stdout","time":2070.397426886,"data":"    \"oof_acc\": 0.9530477759472817,\n"}
+,{"stream_name":"stdout","time":2070.397430273,"data":"    \"confident_learning_suspects\": 6,\n"}
+,{"stream_name":"stdout","time":2070.397440505,"data":"    \"suspect_rate_pct\": 0.4942339373970346,\n"}
+,{"stream_name":"stdout","time":2070.397444009,"data":"    \"mean_pvi_bits\": 4.581483455077822,\n"}
+,{"stream_name":"stdout","time":2070.397447428,"data":"    \"pct_negative_pvi\": 0.2471169686985173,\n"}
+,{"stream_name":"stdout","time":2070.397450793,"data":"    \"top_confused_siblings\": {\n"}
+,{"stream_name":"stdout","time":2070.397454143,"data":"      \"Ragdoll -\u003e Birman\": 6,\n"}
+,{"stream_name":"stdout","time":2070.397457582,"data":"      \"Russian_Blue -\u003e British_Shorthair\": 5,\n"}
+,{"stream_name":"stdout","time":2070.397461018,"data":"      \"american_pit_bull_terrier -\u003e staffordshire_bull_terrier\": 5,\n"}
+,{"stream_name":"stdout","time":2070.397464633,"data":"      \"staffordshire_bull_terrier -\u003e american_pit_bull_terrier\": 5,\n"}
+,{"stream_name":"stdout","time":2070.397468169,"data":"      \"staffordshire_bull_terrier -\u003e american_bulldog\": 5,\n"}
+,{"stream_name":"stdout","time":2070.397471621,"data":"      \"american_pit_bull_terrier -\u003e american_bulldog\": 3,\n"}
+,{"stream_name":"stdout","time":2070.397475167,"data":"      \"British_Shorthair -\u003e Persian\": 2,\n"}
+,{"stream_name":"stdout","time":2070.397478627,"data":"      \"american_bulldog -\u003e american_pit_bull_terrier\": 2\n"}
+,{"stream_name":"stdout","time":2070.397482139,"data":"    }\n"}
+,{"stream_name":"stdout","time":2070.39748535,"data":"  }\n"}
+,{"stream_name":"stdout","time":2070.397488483,"data":"}\n"}
+,{"stream_name":"stdout","time":2070.577976772,"data":"Saved -\u003e /kaggle/working/results/00b_scientific_dataset_audit.json\n"}
+,{"stream_name":"stderr","time":2077.812392317,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2077.812458174,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2077.979789022,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2077.97982822,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2078.801810004,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":2078.979968121,"data":"[NbConvertApp] Writing 4706878 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":2081.667750277,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2082.754650722,"data":"[NbConvertApp] Support files will be in __results___files/\n"}
+,{"stream_name":"stderr","time":2082.754712085,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":2082.755148101,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":2082.755378015,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":2082.755597469,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":2082.755830744,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":2082.756430974,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":2082.756573729,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":2082.756774585,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":2082.75704684,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":2082.757239953,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":2082.757710875,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":2082.757949159,"data":"[NbConvertApp] Making directory __results___files\n"}
+,{"stream_name":"stderr","time":2082.758459993,"data":"[NbConvertApp] Writing 939140 bytes to __results__.html\n"}
+]
