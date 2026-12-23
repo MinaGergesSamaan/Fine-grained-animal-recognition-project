@@ -1,0 +1,66 @@
+Kernel:       minaboktor/05-catdog-recognition (v1)
+Stage:        Stage 3 - Part E: Cat/Dog Breed Recognition (Original Input, Part 1)
+Architecture: eva02_large_patch14_448 (3-fold) + vit_large_patch14_reg4_dinov2 (f0 ep 1-8)
+Runtime:      718.9 min (12.0 h)
+Hardware:     Kaggle 2x Tesla T4
+Summary:      EVA-02-L 3-fold CV complete: 98.33% OOF / 98.63% species-restricted val (cat 98.26%, dog 98.78%); DINOv2-L f0 ran through FT ep 8/10.
+================================================================================
+
+[    30.7s][stdout] Data root: /kaggle/input/datasets/minaboktor/cvdatasetfall26
+[    30.7s][stdout] Device: cuda | GPUs: 2 | Tesla T4
+[    34.3s][stdout] 30 breeds (9 cat, 21 dog) | train 4669 (3-fold) | held-out val 1164
+[    34.5s][stdout] 
+[    34.5s][stdout] === Mode: orig ===
+[    39.2s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[    39.2s][stderr] 
+[    39.2s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[   521.8s][stdout] [orig:eva02_large:f0] LP 1/2 | tr loss 1.5102 | oof acc 0.9660 | 465s
+[   978.0s][stdout] [orig:eva02_large:f0] LP 2/2 | tr loss 0.6692 | oof acc 0.9730 | 456s
+[  2001.7s][stdout] [orig:eva02_large:f0] FT 01/10 | tr loss 0.5963 | oof loss 0.0789 acc 0.9775 | 1022s
+[  3029.4s][stdout] [orig:eva02_large:f0] FT 02/10 | tr loss 0.6582 | oof loss 0.0760 acc 0.9807 | 1028s
+[  4052.0s][stdout] [orig:eva02_large:f0] FT 03/10 | tr loss 0.6165 | oof loss 0.0874 acc 0.9801 | 1023s
+[  5080.5s][stdout] [orig:eva02_large:f0] FT 04/10 | tr loss 0.6173 | oof loss 0.0899 acc 0.9782 | 1029s
+[  6102.7s][stdout] [orig:eva02_large:f0] FT 05/10 | tr loss 0.6217 | oof loss 0.0991 acc 0.9794 | 1022s
+[  7125.2s][stdout] [orig:eva02_large:f0] FT 06/10 | tr loss 0.6205 | oof loss 0.0990 acc 0.9833 | 1023s
+[  8154.6s][stdout] [orig:eva02_large:f0] FT 07/10 | tr loss 0.5750 | oof loss 0.0946 acc 0.9827 | 1029s
+[  9175.3s][stdout] [orig:eva02_large:f0] FT 08/10 | tr loss 0.5414 | oof loss 0.0952 acc 0.9827 | 1021s
+[ 10204.9s][stdout] [orig:eva02_large:f0] FT 09/10 | tr loss 0.5819 | oof loss 0.0949 acc 0.9833 | 1030s
+[ 11230.7s][stdout] [orig:eva02_large:f0] FT 10/10 | tr loss 0.5258 | oof loss 0.0946 acc 0.9827 | 1026s
+[ 12425.1s][stdout] [orig:eva02_large:f0] soup=2 | 6-view OOF 0.9839 | held-out val 0.9871
+[ 12888.2s][stdout] [orig:eva02_large:f1] LP 1/2 | tr loss 1.4902 | oof acc 0.9647 | 458s
+[ 13345.7s][stdout] [orig:eva02_large:f1] LP 2/2 | tr loss 0.6349 | oof acc 0.9717 | 458s
+[ 14373.7s][stdout] [orig:eva02_large:f1] FT 01/10 | tr loss 0.6264 | oof loss 0.1041 acc 0.9711 | 1026s
+[ 15404.6s][stdout] [orig:eva02_large:f1] FT 02/10 | tr loss 0.6192 | oof loss 0.0905 acc 0.9769 | 1031s
+[ 16428.7s][stdout] [orig:eva02_large:f1] FT 03/10 | tr loss 0.6463 | oof loss 0.0975 acc 0.9762 | 1024s
+[ 17460.4s][stdout] [orig:eva02_large:f1] FT 04/10 | tr loss 0.5979 | oof loss 0.0881 acc 0.9794 | 1032s
+[ 18485.6s][stdout] [orig:eva02_large:f1] FT 05/10 | tr loss 0.5921 | oof loss 0.0896 acc 0.9807 | 1025s
+[ 19506.3s][stdout] [orig:eva02_large:f1] FT 06/10 | tr loss 0.6465 | oof loss 0.0889 acc 0.9820 | 1021s
+[ 20535.1s][stdout] [orig:eva02_large:f1] FT 07/10 | tr loss 0.5858 | oof loss 0.0905 acc 0.9826 | 1029s
+[ 21556.6s][stdout] [orig:eva02_large:f1] FT 08/10 | tr loss 0.5609 | oof loss 0.0888 acc 0.9846 | 1022s
+[ 22585.1s][stdout] [orig:eva02_large:f1] FT 09/10 | tr loss 0.5379 | oof loss 0.0919 acc 0.9846 | 1028s
+[ 23608.5s][stdout] [orig:eva02_large:f1] FT 10/10 | tr loss 0.5333 | oof loss 0.0934 acc 0.9839 | 1023s
+[ 24803.0s][stdout] [orig:eva02_large:f1] soup=2 | 6-view OOF 0.9846 | held-out val 0.9828
+[ 25267.0s][stdout] [orig:eva02_large:f2] LP 1/2 | tr loss 1.5356 | oof acc 0.9666 | 459s
+[ 25725.1s][stdout] [orig:eva02_large:f2] LP 2/2 | tr loss 0.6520 | oof acc 0.9756 | 458s
+[ 26754.4s][stdout] [orig:eva02_large:f2] FT 01/10 | tr loss 0.6140 | oof loss 0.0965 acc 0.9749 | 1028s
+[ 27783.5s][stdout] [orig:eva02_large:f2] FT 02/10 | tr loss 0.6711 | oof loss 0.0868 acc 0.9769 | 1029s
+[ 28807.8s][stdout] [orig:eva02_large:f2] FT 03/10 | tr loss 0.6244 | oof loss 0.0987 acc 0.9769 | 1024s
+[ 29838.3s][stdout] [orig:eva02_large:f2] FT 04/10 | tr loss 0.6227 | oof loss 0.0973 acc 0.9807 | 1030s
+[ 30863.3s][stdout] [orig:eva02_large:f2] FT 05/10 | tr loss 0.5960 | oof loss 0.1055 acc 0.9801 | 1025s
+[ 31885.9s][stdout] [orig:eva02_large:f2] FT 06/10 | tr loss 0.6019 | oof loss 0.1105 acc 0.9801 | 1023s
+[ 32916.7s][stdout] [orig:eva02_large:f2] FT 07/10 | tr loss 0.5688 | oof loss 0.1109 acc 0.9801 | 1031s
+[ 33938.4s][stdout] [orig:eva02_large:f2] FT 08/10 | tr loss 0.5307 | oof loss 0.1129 acc 0.9794 | 1022s
+[ 34967.6s][stdout] [orig:eva02_large:f2] FT 09/10 | tr loss 0.5014 | oof loss 0.1143 acc 0.9794 | 1029s
+[ 35991.7s][stdout] [orig:eva02_large:f2] FT 10/10 | tr loss 0.5434 | oof loss 0.1151 acc 0.9794 | 1024s
+[ 37186.6s][stdout] [orig:eva02_large:f2] soup=1 | 6-view OOF 0.9814 | held-out val 0.9863
+[ 37187.7s][stdout] [orig:eva02_large] 3-fold CV | T=0.836 | OOF 0.9833 | held-out val restricted 0.9863 (cat 0.9826, dog 0.9878)
+[ 37506.4s][stdout] [orig:dinov2_large:f0] LP 1/2 | tr loss 3.6582 | oof acc 0.8741 | 305s
+[ 37809.8s][stdout] [orig:dinov2_large:f0] LP 2/2 | tr loss 2.2044 | oof acc 0.9236 | 303s
+[ 38475.7s][stdout] [orig:dinov2_large:f0] FT 01/10 | tr loss 1.8331 | oof loss 0.2155 acc 0.9403 | 664s
+[ 39142.5s][stdout] [orig:dinov2_large:f0] FT 02/10 | tr loss 1.6385 | oof loss 0.1576 acc 0.9518 | 667s
+[ 39806.0s][stdout] [orig:dinov2_large:f0] FT 03/10 | tr loss 1.4527 | oof loss 0.1249 acc 0.9634 | 663s
+[ 40474.1s][stdout] [orig:dinov2_large:f0] FT 04/10 | tr loss 1.4230 | oof loss 0.1132 acc 0.9653 | 668s
+[ 41139.2s][stdout] [orig:dinov2_large:f0] FT 05/10 | tr loss 1.4463 | oof loss 0.1073 acc 0.9679 | 665s
+[ 41800.6s][stdout] [orig:dinov2_large:f0] FT 06/10 | tr loss 1.2710 | oof loss 0.1047 acc 0.9679 | 661s
+[ 42467.0s][stdout] [orig:dinov2_large:f0] FT 07/10 | tr loss 1.1865 | oof loss 0.1049 acc 0.9692 | 666s
+[ 43132.5s][stdout] [orig:dinov2_large:f0] FT 08/10 | tr loss 1.0975 | oof loss 0.1049 acc 0.9698 | 665s

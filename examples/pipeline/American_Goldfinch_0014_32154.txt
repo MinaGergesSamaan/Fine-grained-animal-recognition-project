@@ -1,0 +1,4 @@
+bird
+American_Goldfinch
+detection_based: American_Goldfinch
+segmentation_based: American_Goldfinch

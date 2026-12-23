@@ -1,0 +1,57 @@
+Kernel:       minagergessamaan/vision-6 (v1 archive)
+Stage:        Stage 4: Integrated End-to-End Test Pipeline (v1 Evaluation)
+Architecture: ConvNeXt-Tiny + SegFormer-B2 + YOLO11-s + DINOv2 ViT-B/14 (crop/seg birds & cat/dog)
+Runtime:      18.8 min
+Hardware:     Kaggle 2x Tesla T4
+Summary:      v1 full pipeline on 3,466 val images: Stage 1 99.97%, combined class+subclass 94.26%, 269.9 ms/img (birds 92.48%, cats 96.52%, dogs 98.29%).
+================================================================================
+
+[    18.0s][stdout] Kaggle=True  Colab=False  smoke_test=False
+[    18.0s][stdout] Dataset root : /kaggle/input/datasets/minagergessamaan/vision-dataset
+[    18.0s][stdout] Outputs      : /kaggle/working
+[    18.0s][stdout] Torch 2.11.0+cu130 | device: cuda | GPU: Tesla T4 x2
+[    40.7s][stdout] split    train   val
+[    40.7s][stdout] species             
+[    40.7s][stdout] bird      9129  2302
+[    40.7s][stdout] cat       1369   345
+[    40.7s][stdout] dog       3300   819
+[    64.9s][stdout] stage1_classifier.pt             <- /kaggle/input/notebooks/minagergessamaan/vision-1/models/stage1_classifier.pt
+[    80.8s][stdout] segmentation_segformer.pt        <- /kaggle/input/notebooks/minagergessamaan/vision-2/models/segmentation_segformer.pt
+[   110.5s][stdout] bird_detector_yolo.pt            <- /kaggle/input/notebooks/minagergessamaan/vision-3/models/bird_detector_yolo.pt
+[   110.5s][stdout] Installing ultralytics ...
+[   114.5s][stdout] Creating new Ultralytics Settings v0.0.8 file ✅ 
+[   114.5s][stdout] View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'
+[   114.5s][stdout] Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+[   129.2s][stdout] bird_fewshot_crop_all.pt         <- /kaggle/input/notebooks/minagergessamaan/vision-4/models/bird_fewshot_crop_all.pt
+[   146.0s][stdout] bird_fewshot_seg_all.pt          <- /kaggle/input/notebooks/minagergessamaan/vision-4/models/bird_fewshot_seg_all.pt
+[   162.8s][stdout] catdog_classifier_seg.pt         <- /kaggle/input/notebooks/minagergessamaan/vision-5/models/catdog_classifier_seg.pt
+[   184.8s][stdout] models loaded in 135s
+[   184.9s][stdout] 0 test images in ''
+[   184.9s][stdout] no results to show
+[   193.9s][stdout] 0/3466 images, 9s
+[   250.8s][stdout] 200/3466 images, 66s
+[   305.1s][stdout] 400/3466 images, 120s
+[   359.5s][stdout] 600/3466 images, 175s
+[   413.2s][stdout] 800/3466 images, 228s
+[   467.2s][stdout] 1000/3466 images, 282s
+[   521.2s][stdout] 1200/3466 images, 336s
+[   575.2s][stdout] 1400/3466 images, 390s
+[   629.9s][stdout] 1600/3466 images, 445s
+[   684.2s][stdout] 1800/3466 images, 499s
+[   738.5s][stdout] 2000/3466 images, 554s
+[   793.2s][stdout] 2200/3466 images, 608s
+[   846.7s][stdout] 2400/3466 images, 662s
+[   898.4s][stdout] 2600/3466 images, 714s
+[   949.9s][stdout] 2800/3466 images, 765s
+[  1001.3s][stdout] 3000/3466 images, 816s
+[  1052.6s][stdout] 3200/3466 images, 868s
+[  1103.8s][stdout] 3400/3466 images, 919s
+[  1120.5s][stdout] saved /kaggle/working/results/pipeline_validation_summary.json
+[  1126.4s][stderr] /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+[  1126.4s][stderr]   cells[i][c] = re.sub('\\\\\|', '|', cell)
+[  1126.5s][stderr] /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+[  1126.5s][stderr]   text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[  1127.2s][stderr] [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[  1127.3s][stderr] [NbConvertApp] Writing 44347 bytes to __notebook__.ipynb
+[  1129.8s][stderr] [NbConvertApp] Converting notebook __notebook__.ipynb to html
+[  1130.4s][stderr] [NbConvertApp] Writing 427095 bytes to __results__.html

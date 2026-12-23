@@ -1,0 +1,38 @@
+Kernel:       minaboktor/05-catdog-seg-ensemble (v1)
+Stage:        Stage 3 - Part E: Cat/Dog Breed Recognition (Segmented Input, Ensemble Blending)
+Architecture: OOF-NLL-tuned log-softmax blend: 0.45 eva02_large_patch14_448 + 0.55 vit_large_patch14_reg4_dinov2
+Runtime:      0.4 min
+Hardware:     Kaggle CPU
+Summary:      Final seg ensemble: OOF 98.09% (NLL 0.07895), held-out val 98.80% unrestricted / 98.88% species-restricted (cat 99.13%, dog 98.78%, NLL 0.05704, 13/1164 errors).
+================================================================================
+
+[    17.4s][stdout] [check] eva02_large OOF acc recomputed=0.982866 vs saved=0.982866
+[    17.4s][stdout] [check] dinov2_large OOF acc recomputed=0.973870 vs saved=0.973870
+[    17.4s][stdout] 
+[    17.4s][stdout] === OOF NLL WEIGHT SWEEP (normalized log_softmax blend) ===
+[    17.5s][stdout]   eva02_large=0.00, dinov2_large=1.00 | OOF NLL=0.09281 | OOF acc=0.9739
+[    17.5s][stdout]   eva02_large=0.05, dinov2_large=0.95 | OOF NLL=0.08956 | OOF acc=0.9747
+[    17.5s][stdout]   eva02_large=0.10, dinov2_large=0.90 | OOF NLL=0.08679 | OOF acc=0.9756
+[    17.5s][stdout]   eva02_large=0.15, dinov2_large=0.85 | OOF NLL=0.08448 | OOF acc=0.9767
+[    17.5s][stdout]   eva02_large=0.20, dinov2_large=0.80 | OOF NLL=0.08260 | OOF acc=0.9779
+[    17.5s][stdout]   eva02_large=0.25, dinov2_large=0.75 | OOF NLL=0.08114 | OOF acc=0.9777
+[    17.5s][stdout]   eva02_large=0.30, dinov2_large=0.70 | OOF NLL=0.08007 | OOF acc=0.9794
+[    17.5s][stdout]   eva02_large=0.35, dinov2_large=0.65 | OOF NLL=0.07937 | OOF acc=0.9801
+[    17.5s][stdout]   eva02_large=0.40, dinov2_large=0.60 | OOF NLL=0.07900 | OOF acc=0.9803
+[    17.5s][stdout]   eva02_large=0.45, dinov2_large=0.55 | OOF NLL=0.07895 | OOF acc=0.9809
+[    17.5s][stdout]   eva02_large=0.50, dinov2_large=0.50 | OOF NLL=0.07917 | OOF acc=0.9820
+[    17.5s][stdout]   eva02_large=0.60, dinov2_large=0.40 | OOF NLL=0.08037 | OOF acc=0.9824
+[    17.5s][stdout]   eva02_large=0.70, dinov2_large=0.30 | OOF NLL=0.08240 | OOF acc=0.9831
+[    17.5s][stdout]   eva02_large=0.80, dinov2_large=0.20 | OOF NLL=0.08515 | OOF acc=0.9831
+[    17.5s][stdout]   eva02_large=0.90, dinov2_large=0.10 | OOF NLL=0.08853 | OOF acc=0.9835
+[    17.5s][stdout]   eva02_large=1.00, dinov2_large=0.00 | OOF NLL=0.09248 | OOF acc=0.9829
+[    17.5s][stdout] 
+[    17.5s][stdout] Selected OOF weights: {'eva02_large': 0.45, 'dinov2_large': 0.55} (OOF NLL=0.07895)
+[    17.5s][stdout] [seg ENSEMBLE FIXED] weights={'eva02_large': 0.45, 'dinov2_large': 0.55} | OOF acc=0.9809 (NLL=0.07895) | held-out val unrestricted=0.9880 | species-restricted=0.9888 (cat=0.9913, dog=0.9878, NLL=0.05704) | errors=13/1164
+[    18.4s][stdout] Saved all updated seg ensemble artifacts cleanly.
+[    22.2s][stderr] /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+[    22.2s][stderr]   cells[i][c] = re.sub('\\\\\|', '|', cell)
+[    22.6s][stderr] /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+[    22.6s][stderr]   text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[    23.7s][stderr] [NbConvertApp] Converting notebook __script__.ipynb to html
+[    25.1s][stderr] [NbConvertApp] Writing 325692 bytes to __results__.html

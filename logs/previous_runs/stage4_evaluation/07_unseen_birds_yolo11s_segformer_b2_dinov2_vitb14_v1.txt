@@ -1,0 +1,73 @@
+Kernel:       minagergessamaan/vision-7 (v1 archive)
+Stage:        Stage 4: Individual Unseen-Bird Anchor Matching (v1 Evaluation)
+Architecture: YOLO11-s + SegFormer-B2 + DINOv2 ViT-B/14 (fine-tuned base models)
+Runtime:      11.1 min
+Hardware:     Kaggle 2x Tesla T4
+Summary:      v1 unseen-bird matcher (48 novel species): 2-fold decision acc 88.58% (95.80% right match when present, 89.33% no-match when absent, thr=0.3125).
+================================================================================
+
+[    19.0s][stdout] Kaggle=True  Colab=False  smoke_test=False
+[    19.0s][stdout] Dataset root : /kaggle/input/datasets/minagergessamaan/vision-dataset
+[    19.0s][stdout] Outputs      : /kaggle/working
+[    19.0s][stdout] Torch 2.11.0+cu130 | device: cuda | GPU: Tesla T4 x2
+[    47.0s][stdout] split    train   val
+[    47.0s][stdout] species             
+[    47.0s][stdout] bird      9129  2302
+[    47.0s][stdout] cat       1369   345
+[    47.0s][stdout] dog       3300   819
+[   130.2s][stdout] Installing ultralytics ...
+[   135.2s][stdout] Creating new Ultralytics Settings v0.0.8 file ✅ 
+[   135.2s][stdout] View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'
+[   135.2s][stdout] Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+[   156.2s][stdout] fine-tuned few-shot: bird_fewshot_crop_base.pt + bird_fewshot_seg_base.pt | detector: /kaggle/input/notebooks/minagergessamaan/vision-3/models/bird_detector_yolo.pt | segmentation input: True
+[   157.3s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[   157.3s][stderr] 
+[   157.3s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[   190.0s][stdout] 0/2809 images, 29s
+[   286.0s][stdout] 640/2809 images, 125s
+[   385.9s][stdout] 1280/2809 images, 225s
+[   490.4s][stdout] 1920/2809 images, 329s
+[   594.9s][stdout] 2560/2809 images, 434s
+[   650.1s][stdout] 
+[   650.1s][stdout] Chosen embedding for unseen birds: fine-tuned | no-match threshold 0.3125
+[   650.1s][stdout] saved /kaggle/working/models/unseen_matcher.json
+[   650.1s][stdout] saved /kaggle/working/results/individual_test_novel_eval.json
+[   650.5s][stdout] No ANCHOR_PATH / GALLERY_DIR given -> demo on bird classes held out from few-shot training (unseen).
+[   650.5s][stdout] 
+[   650.5s][stdout] Demo 1: the anchor's category IS in the gallery (expected: Fox_Sparrow )
+[   655.4s][stdout] anchor: Fox_Sparrow_0116_115311.jpg
+[   655.4s][stdout] result: Fox_Sparrow
+[   655.4s][stdout] best similarity: 0.6531 (category 'Fox_Sparrow') | threshold 0.3125 | embedding: fine-tuned
+[   655.4s][stdout] 
+[   655.4s][stdout] similarity per category:
+[   655.4s][stdout]   Fox_Sparrow: 0.6531
+[   655.4s][stdout]   Song_Sparrow: 0.5202
+[   655.4s][stdout]   Gadwall: -0.0100
+[   655.4s][stdout]   Indigo_Bunting: -0.0430
+[   655.4s][stdout]   Red_faced_Cormorant: -0.0498
+[   655.4s][stdout] (4.90s for 6 images)
+[   656.4s][stdout] 
+[   656.4s][stdout] Demo 2: the anchor's category is NOT in the gallery (expected: no match)
+[   656.9s][stdout] anchor: Fox_Sparrow_0116_115311.jpg
+[   656.9s][stdout] result: Song_Sparrow
+[   656.9s][stdout] best similarity: 0.5202 (category 'Song_Sparrow') | threshold 0.3125 | embedding: fine-tuned
+[   656.9s][stdout] 
+[   656.9s][stdout] similarity per category:
+[   656.9s][stdout]   Song_Sparrow: 0.5202
+[   656.9s][stdout]   Gadwall: -0.0100
+[   656.9s][stdout]   Indigo_Bunting: -0.0430
+[   656.9s][stdout]   Red_faced_Cormorant: -0.0498
+[   656.9s][stdout]   Mangrove_Cuckoo: -0.1011
+[   656.9s][stdout] (0.54s for 6 images)
+[   664.1s][stderr] /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+[   664.1s][stderr]   cells[i][c] = re.sub('\\\\\|', '|', cell)
+[   664.3s][stderr] /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+[   664.3s][stderr]   text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[   665.2s][stderr] [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[   665.3s][stderr] [NbConvertApp] Writing 1856408 bytes to __notebook__.ipynb
+[   668.0s][stderr] [NbConvertApp] Converting notebook __notebook__.ipynb to html
+[   668.7s][stderr] [NbConvertApp] Support files will be in __results___files/
+[   668.7s][stderr] [NbConvertApp] Making directory __results___files
+[   668.7s][stderr] [NbConvertApp] Making directory __results___files
+[   668.7s][stderr] [NbConvertApp] Making directory __results___files
+[   668.7s][stderr] [NbConvertApp] Writing 476906 bytes to __results__.html

@@ -1,0 +1,383 @@
+Kernel:       minaboktor/04-bird-few-shot-recognition (v10)
+Stage:        Stage 3 - Part D: Bird Fine-Grained Recognition (Detected Crop Input)
+Architecture: SE-ResNet-50 from scratch (GeM + iSQRT-COV, Sub-center ArcFace, Proto, MC-Loss, SnapMix, ASAM, Born-Again Gen1->Gen2)
+Runtime:      703.7 min (11.7 h)
+Hardware:     Kaggle 2x Tesla T4 (DDP)
+Summary:      195-way val (6-view TTA): Gen1 82.23% top-1 (95.05% top-5), Gen2 81.71% top-1 (95.53% top-5), Ensemble 83.10% top-1 (95.57% top-5).
+================================================================================
+
+[     6.7s][stderr] /usr/local/lib/python3.13/dist-packages/nbformat/validator.py:434: MissingIDFieldWarning: Cell is missing an id field, this will become a hard error in future nbformat versions. You may want to use `normalize()` on your notebooks before validations (available since nbformat 5.1.4). Previous versions of nbformat are fixing this issue transparently, and will stop doing so in the future.
+[     6.7s][stderr]   _validate(nbdict, ref, version, version_minor, relax_add_props)
+[     7.5s][stderr] 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+[     7.5s][stderr] 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+[     7.5s][stderr] 0.00s - to python to disable frozen modules.
+[     7.5s][stderr] 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+[     8.1s][stderr] 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+[     8.1s][stderr] 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+[     8.1s][stderr] 0.00s - to python to disable frozen modules.
+[     8.1s][stderr] 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+[     9.2s][stdout] Writing /kaggle/working/train_birds.py
+[    15.0s][stdout] Launching: torchrun --standalone --nproc_per_node=2 /kaggle/working/train_birds.py
+[    16.7s][stdout] W1215 13:41:02.601000 51 torch/distributed/run.py:851] 
+[    16.7s][stdout] W1215 13:41:02.601000 51 torch/distributed/run.py:851] *****************************************
+[    16.7s][stdout] W1215 13:41:02.601000 51 torch/distributed/run.py:851] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. 
+[    16.7s][stdout] W1215 13:41:02.601000 51 torch/distributed/run.py:851] *****************************************
+[    30.8s][stdout] Data root: /kaggle/input/datasets/minaboktor/cvdatasetfall26 | world_size: 2 | backbone: seresnet50 | cov_dim: 128
+[    30.8s][stdout] GPU: Tesla T4
+[   329.0s][stdout] Prepared index, 11431 bboxes, cache=True in 298.2s
+[   329.0s][stdout] Classes: 195 | Train: 9129 | Val: 2302
+[   329.0s][stdout] 
+[   329.0s][stdout] Running mode: crop
+[   346.4s][stdout] [crop-gen1-s1] ep 1 step 10/142 | loss 9.672 | 16.3s (est ~231s/ep)
+[   421.5s][stdout] [crop-gen1-s1] ep   1/120 (256px, lr=1.7e-04, m=0.00) | loss 8.865 (arc 5.61, mc 9.56, rot 1.39) | cls 0.012 | 91s (1.5m)
+[   502.2s][stdout] [crop-gen1-s1] ep   2/120 (256px, lr=3.3e-04, m=0.00) | loss 7.698 (arc 5.29, mc 5.87, rot 1.39) | cls 0.028 | 81s (2.9m)
+[   583.2s][stdout] [crop-gen1-s1] ep   3/120 (256px, lr=5.0e-04, m=0.00) | loss 7.699 (arc 5.29, mc 5.66, rot 1.39) | cls 0.027 | 81s (4.2m)
+[   664.2s][stdout] [crop-gen1-s1] ep   4/120 (256px, lr=6.7e-04, m=0.00) | loss 7.493 (arc 5.15, mc 5.55, rot 1.39) | cls 0.039 | 81s (5.6m)
+[   798.2s][stdout] [crop-gen1-s1] ep   5/120 (256px, lr=8.3e-04, m=0.00) | loss 7.357 (arc 5.13, mc 5.50, rot 1.38) | cls 0.048 | val raw 0.1468 csls 0.1546 head 0.0838 comb 0.1164 (top5 0.3566) | 81s (6.9m) *best*
+[   879.8s][stdout] [crop-gen1-s1] ep   6/120 (256px, lr=1.0e-03, m=0.00) | loss 7.245 (arc 5.09, mc 5.38, rot 1.37) | cls 0.052 | 82s (9.2m)
+[   961.1s][stdout] [crop-gen1-s1] ep   7/120 (256px, lr=1.0e-03, m=0.00) | loss 7.065 (arc 5.00, mc 5.24, rot 1.36) | cls 0.061 | 81s (10.5m)
+[  1042.1s][stdout] [crop-gen1-s1] ep   8/120 (256px, lr=1.0e-03, m=0.00) | loss 6.764 (arc 4.77, mc 5.11, rot 1.35) | cls 0.077 | 81s (11.9m)
+[  1123.0s][stdout] [crop-gen1-s1] ep   9/120 (256px, lr=1.0e-03, m=0.00) | loss 6.413 (arc 4.52, mc 4.95, rot 1.35) | cls 0.101 | 81s (13.2m)
+[  1251.5s][stdout] [crop-gen1-s1] ep  10/120 (256px, lr=1.0e-03, m=0.00) | loss 6.240 (arc 4.39, mc 4.84, rot 1.33) | cls 0.125 | val raw 0.2767 csls 0.2758 head 0.2454 comb 0.2828 (top5 0.5864) | 81s (14.6m) *best*
+[  1332.4s][stdout] [crop-gen1-s1] ep  11/120 (256px, lr=1.0e-03, m=0.00) | loss 6.011 (arc 4.20, mc 4.74, rot 1.31) | cls 0.158 | 81s (16.7m)
+[  1413.6s][stdout] [crop-gen1-s1] ep  12/120 (256px, lr=9.9e-04, m=0.00) | loss 5.865 (arc 4.10, mc 4.64, rot 1.31) | cls 0.174 | 81s (18.1m)
+[  1494.7s][stdout] [crop-gen1-s1] ep  13/120 (256px, lr=9.9e-04, m=0.00) | loss 5.661 (arc 3.95, mc 4.58, rot 1.31) | cls 0.195 | 81s (19.4m)
+[  1576.1s][stdout] [crop-gen1-s1] ep  14/120 (256px, lr=9.9e-04, m=0.00) | loss 5.677 (arc 3.97, mc 4.56, rot 1.31) | cls 0.188 | 81s (20.8m)
+[  1657.6s][stdout] [crop-gen1-s1] ep  15/120 (256px, lr=9.8e-04, m=0.00) | loss 5.464 (arc 3.80, mc 4.43, rot 1.29) | cls 0.239 | 81s (22.1m)
+[  1739.8s][stdout] [crop-gen1-s1] ep  16/120 (256px, lr=9.8e-04, m=0.01) | loss 5.610 (arc 3.96, mc 4.40, rot 1.28) | cls 0.240 | 82s (23.5m)
+[  1822.1s][stdout] [crop-gen1-s1] ep  17/120 (256px, lr=9.8e-04, m=0.01) | loss 5.686 (arc 4.06, mc 4.32, rot 1.28) | cls 0.243 | 82s (24.9m)
+[  1905.0s][stdout] [crop-gen1-s1] ep  18/120 (256px, lr=9.7e-04, m=0.02) | loss 5.694 (arc 4.10, mc 4.25, rot 1.28) | cls 0.279 | 83s (26.2m)
+[  1987.5s][stdout] [crop-gen1-s1] ep  19/120 (256px, lr=9.7e-04, m=0.03) | loss 5.740 (arc 4.16, mc 4.18, rot 1.26) | cls 0.295 | 82s (27.6m)
+[  2116.8s][stdout] [crop-gen1-s1] ep  20/120 (256px, lr=9.6e-04, m=0.04) | loss 5.827 (arc 4.28, mc 4.06, rot 1.28) | cls 0.290 | val raw 0.4913 csls 0.4917 head 0.4791 comb 0.5061 (top5 0.7819) | 82s (29.0m) *best*
+[  2199.4s][stdout] [crop-gen1-s1] ep  21/120 (256px, lr=9.6e-04, m=0.04) | loss 5.804 (arc 4.29, mc 4.04, rot 1.23) | cls 0.341 | 83s (31.2m)
+[  2282.0s][stdout] [crop-gen1-s1] ep  22/120 (256px, lr=9.5e-04, m=0.05) | loss 5.777 (arc 4.28, mc 3.96, rot 1.27) | cls 0.368 | 83s (32.5m)
+[  2364.3s][stdout] [crop-gen1-s1] ep  23/120 (256px, lr=9.5e-04, m=0.06) | loss 5.954 (arc 4.47, mc 3.95, rot 1.22) | cls 0.368 | 82s (33.9m)
+[  2446.7s][stdout] [crop-gen1-s1] ep  24/120 (256px, lr=9.4e-04, m=0.06) | loss 6.074 (arc 4.60, mc 3.92, rot 1.21) | cls 0.383 | 82s (35.3m)
+[  2529.0s][stdout] [crop-gen1-s1] ep  25/120 (256px, lr=9.3e-04, m=0.07) | loss 6.113 (arc 4.67, mc 3.86, rot 1.19) | cls 0.399 | 82s (36.6m)
+[  2611.2s][stdout] [crop-gen1-s1] ep  26/120 (256px, lr=9.3e-04, m=0.08) | loss 6.124 (arc 4.69, mc 3.81, rot 1.19) | cls 0.411 | 82s (38.0m)
+[  2693.8s][stdout] [crop-gen1-s1] ep  27/120 (256px, lr=9.2e-04, m=0.09) | loss 6.166 (arc 4.75, mc 3.75, rot 1.20) | cls 0.428 | 83s (39.4m)
+[  2776.3s][stdout] [crop-gen1-s1] ep  28/120 (256px, lr=9.1e-04, m=0.09) | loss 6.460 (arc 5.04, mc 3.80, rot 1.16) | cls 0.426 | 82s (40.8m)
+[  2859.1s][stdout] [crop-gen1-s1] ep  29/120 (256px, lr=9.0e-04, m=0.10) | loss 6.417 (arc 5.03, mc 3.72, rot 1.13) | cls 0.463 | 83s (42.1m)
+[  2989.7s][stdout] [crop-gen1-s1] ep  30/120 (256px, lr=9.0e-04, m=0.11) | loss 6.362 (arc 5.00, mc 3.62, rot 1.12) | cls 0.473 | val raw 0.6208 csls 0.6208 head 0.6299 comb 0.6390 (top5 0.8679) | 83s (43.5m) *best*
+[  3072.7s][stdout] [crop-gen1-s1] ep  31/120 (256px, lr=8.9e-04, m=0.11) | loss 6.393 (arc 5.03, mc 3.58, rot 1.09) | cls 0.477 | 83s (45.7m)
+[  3155.3s][stdout] [crop-gen1-s1] ep  32/120 (256px, lr=8.8e-04, m=0.12) | loss 6.428 (arc 5.07, mc 3.54, rot 1.06) | cls 0.509 | 83s (47.1m)
+[  3238.3s][stdout] [crop-gen1-s1] ep  33/120 (256px, lr=8.7e-04, m=0.13) | loss 6.660 (arc 5.30, mc 3.55, rot 1.10) | cls 0.489 | 83s (48.5m)
+[  3320.9s][stdout] [crop-gen1-s1] ep  34/120 (256px, lr=8.6e-04, m=0.14) | loss 6.525 (arc 5.20, mc 3.44, rot 1.07) | cls 0.503 | 83s (49.8m)
+[  3403.7s][stdout] [crop-gen1-s1] ep  35/120 (256px, lr=8.5e-04, m=0.14) | loss 6.670 (arc 5.37, mc 3.44, rot 1.05) | cls 0.549 | 83s (51.2m)
+[  3486.6s][stdout] [crop-gen1-s1] ep  36/120 (256px, lr=8.4e-04, m=0.15) | loss 6.708 (arc 5.40, mc 3.40, rot 1.01) | cls 0.524 | 83s (52.6m)
+[  3569.2s][stdout] [crop-gen1-s1] ep  37/120 (256px, lr=8.3e-04, m=0.16) | loss 6.845 (arc 5.55, mc 3.41, rot 1.03) | cls 0.545 | 83s (54.0m)
+[  3652.0s][stdout] [crop-gen1-s1] ep  38/120 (256px, lr=8.2e-04, m=0.16) | loss 6.722 (arc 5.46, mc 3.32, rot 1.02) | cls 0.559 | 83s (55.4m)
+[  3734.6s][stdout] [crop-gen1-s1] ep  39/120 (256px, lr=8.1e-04, m=0.17) | loss 6.792 (arc 5.54, mc 3.29, rot 1.02) | cls 0.577 | 83s (56.7m)
+[  3864.6s][stdout] [crop-gen1-s1] ep  40/120 (256px, lr=8.0e-04, m=0.18) | loss 6.994 (arc 5.73, mc 3.31, rot 0.99) | cls 0.565 | val raw 0.6946 csls 0.6977 head 0.6950 comb 0.7120 (top5 0.9005) | 83s (58.1m) *best*
+[  3947.1s][stdout] [crop-gen1-s1] ep  41/120 (256px, lr=7.9e-04, m=0.19) | loss 6.668 (arc 5.47, mc 3.15, rot 0.97) | cls 0.613 | 83s (60.3m)
+[  4030.0s][stdout] [crop-gen1-s1] ep  42/120 (256px, lr=7.8e-04, m=0.19) | loss 6.983 (arc 5.75, mc 3.23, rot 1.02) | cls 0.600 | 83s (61.7m)
+[  4112.7s][stdout] [crop-gen1-s1] ep  43/120 (256px, lr=7.6e-04, m=0.20) | loss 7.071 (arc 5.86, mc 3.18, rot 0.98) | cls 0.591 | 83s (63.0m)
+[  4195.3s][stdout] [crop-gen1-s1] ep  44/120 (256px, lr=7.5e-04, m=0.21) | loss 7.013 (arc 5.82, mc 3.16, rot 0.96) | cls 0.623 | 83s (64.4m)
+[  4278.2s][stdout] [crop-gen1-s1] ep  45/120 (256px, lr=7.4e-04, m=0.21) | loss 6.977 (arc 5.79, mc 3.10, rot 0.98) | cls 0.630 | 83s (65.8m)
+[  4360.8s][stdout] [crop-gen1-s1] ep  46/120 (256px, lr=7.3e-04, m=0.22) | loss 7.090 (arc 5.92, mc 3.08, rot 0.99) | cls 0.605 | 83s (67.2m)
+[  4443.4s][stdout] [crop-gen1-s1] ep  47/120 (256px, lr=7.2e-04, m=0.23) | loss 6.879 (arc 5.75, mc 2.96, rot 0.97) | cls 0.627 | 83s (68.6m)
+[  4526.3s][stdout] [crop-gen1-s1] ep  48/120 (256px, lr=7.0e-04, m=0.24) | loss 7.088 (arc 5.95, mc 2.99, rot 0.96) | cls 0.640 | 83s (69.9m)
+[  4608.9s][stdout] [crop-gen1-s1] ep  49/120 (256px, lr=6.9e-04, m=0.24) | loss 7.104 (arc 5.98, mc 2.95, rot 0.96) | cls 0.659 | 83s (71.3m)
+[  4738.5s][stdout] [crop-gen1-s1] ep  50/120 (256px, lr=6.8e-04, m=0.25) | loss 7.121 (arc 6.00, mc 2.93, rot 0.97) | cls 0.642 | val raw 0.7350 csls 0.7437 head 0.7359 comb 0.7459 (top5 0.9266) | 83s (72.7m) *best*
+[  4821.4s][stdout] [crop-gen1-s1] ep  51/120 (256px, lr=6.7e-04, m=0.25) | loss 6.966 (arc 5.87, mc 2.87, rot 0.94) | cls 0.657 | 83s (74.9m)
+[  4904.3s][stdout] [crop-gen1-s1] ep  52/120 (256px, lr=6.5e-04, m=0.25) | loss 7.082 (arc 5.98, mc 2.90, rot 0.93) | cls 0.656 | 83s (76.2m)
+[  4986.9s][stdout] [crop-gen1-s1] ep  53/120 (256px, lr=6.4e-04, m=0.25) | loss 6.953 (arc 5.85, mc 2.86, rot 0.93) | cls 0.633 | 83s (77.6m)
+[  5069.8s][stdout] [crop-gen1-s1] ep  54/120 (256px, lr=6.3e-04, m=0.25) | loss 6.657 (arc 5.58, mc 2.79, rot 0.97) | cls 0.664 | 83s (79.0m)
+[  5152.6s][stdout] [crop-gen1-s1] ep  55/120 (256px, lr=6.1e-04, m=0.25) | loss 6.562 (arc 5.51, mc 2.75, rot 0.94) | cls 0.683 | 83s (80.4m)
+[  5235.3s][stdout] [crop-gen1-s1] ep  56/120 (256px, lr=6.0e-04, m=0.25) | loss 6.734 (arc 5.65, mc 2.82, rot 0.92) | cls 0.666 | 83s (81.8m)
+[  5318.1s][stdout] [crop-gen1-s1] ep  57/120 (256px, lr=5.9e-04, m=0.25) | loss 6.698 (arc 5.61, mc 2.85, rot 0.91) | cls 0.699 | 83s (83.1m)
+[  5400.6s][stdout] [crop-gen1-s1] ep  58/120 (256px, lr=5.7e-04, m=0.25) | loss 6.613 (arc 5.54, mc 2.81, rot 0.93) | cls 0.671 | 83s (84.5m)
+[  5483.0s][stdout] [crop-gen1-s1] ep  59/120 (256px, lr=5.6e-04, m=0.25) | loss 6.463 (arc 5.41, mc 2.73, rot 0.93) | cls 0.665 | 82s (85.9m)
+[  5612.3s][stdout] [crop-gen1-s1] ep  60/120 (256px, lr=5.5e-04, m=0.25) | loss 6.208 (arc 5.18, mc 2.67, rot 0.87) | cls 0.687 | val raw 0.7650 csls 0.7672 head 0.7515 comb 0.7654 (top5 0.9331) | 83s (87.3m) *best*
+[  5694.7s][stdout] [crop-gen1-s1] ep  61/120 (256px, lr=5.3e-04, m=0.25) | loss 5.783 (arc 4.81, mc 2.48, rot 0.94) | cls 0.686 | 82s (89.4m)
+[  5777.3s][stdout] [crop-gen1-s1] ep  62/120 (256px, lr=5.2e-04, m=0.25) | loss 5.915 (arc 4.93, mc 2.54, rot 0.91) | cls 0.697 | 83s (90.8m)
+[  5859.8s][stdout] [crop-gen1-s1] ep  63/120 (256px, lr=5.1e-04, m=0.25) | loss 5.739 (arc 4.76, mc 2.48, rot 0.92) | cls 0.713 | 83s (92.2m)
+[  5942.7s][stdout] [crop-gen1-s1] ep  64/120 (256px, lr=4.9e-04, m=0.25) | loss 5.832 (arc 4.87, mc 2.48, rot 0.90) | cls 0.705 | 83s (93.5m)
+[  6025.8s][stdout] [crop-gen1-s1] ep  65/120 (256px, lr=4.8e-04, m=0.25) | loss 5.883 (arc 4.91, mc 2.51, rot 0.92) | cls 0.675 | 83s (94.9m)
+[  6108.8s][stdout] [crop-gen1-s1] ep  66/120 (256px, lr=4.6e-04, m=0.25) | loss 5.635 (arc 4.68, mc 2.42, rot 0.89) | cls 0.715 | 83s (96.3m)
+[  6191.6s][stdout] [crop-gen1-s1] ep  67/120 (256px, lr=4.5e-04, m=0.25) | loss 5.784 (arc 4.82, mc 2.50, rot 0.88) | cls 0.727 | 83s (97.7m)
+[  6274.6s][stdout] [crop-gen1-s1] ep  68/120 (256px, lr=4.4e-04, m=0.25) | loss 5.643 (arc 4.70, mc 2.42, rot 0.88) | cls 0.664 | 83s (99.1m)
+[  6357.7s][stdout] [crop-gen1-s1] ep  69/120 (256px, lr=4.2e-04, m=0.25) | loss 5.716 (arc 4.76, mc 2.45, rot 0.90) | cls 0.699 | 83s (100.5m)
+[  6488.9s][stdout] [crop-gen1-s1] ep  70/120 (256px, lr=4.1e-04, m=0.25) | loss 5.546 (arc 4.59, mc 2.44, rot 0.89) | cls 0.746 | val raw 0.7798 csls 0.7811 head 0.7611 comb 0.7802 (top5 0.9305) | 83s (101.8m) *best*
+[  6571.7s][stdout] [crop-gen1-s1] ep  71/120 (256px, lr=4.0e-04, m=0.25) | loss 5.472 (arc 4.54, mc 2.39, rot 0.88) | cls 0.729 | 83s (104.0m)
+[  6654.9s][stdout] [crop-gen1-s1] ep  72/120 (256px, lr=3.8e-04, m=0.25) | loss 5.371 (arc 4.44, mc 2.36, rot 0.88) | cls 0.698 | 83s (105.4m)
+[  6737.9s][stdout] [crop-gen1-s1] ep  73/120 (256px, lr=3.7e-04, m=0.25) | loss 5.466 (arc 4.53, mc 2.39, rot 0.87) | cls 0.747 | 83s (106.8m)
+[  6820.7s][stdout] [crop-gen1-s1] ep  74/120 (256px, lr=3.6e-04, m=0.25) | loss 5.508 (arc 4.56, mc 2.41, rot 0.90) | cls 0.698 | 83s (108.2m)
+[  6903.6s][stdout] [crop-gen1-s1] ep  75/120 (256px, lr=3.4e-04, m=0.25) | loss 5.429 (arc 4.50, mc 2.40, rot 0.87) | cls 0.730 | 83s (109.6m)
+[  6986.1s][stdout] [crop-gen1-s1] ep  76/120 (256px, lr=3.3e-04, m=0.25) | loss 5.203 (arc 4.30, mc 2.29, rot 0.86) | cls 0.752 | 82s (110.9m)
+[  7068.9s][stdout] [crop-gen1-s1] ep  77/120 (256px, lr=3.2e-04, m=0.25) | loss 5.332 (arc 4.42, mc 2.32, rot 0.85) | cls 0.729 | 83s (112.3m)
+[  7151.8s][stdout] [crop-gen1-s1] ep  78/120 (256px, lr=3.1e-04, m=0.25) | loss 5.085 (arc 4.20, mc 2.22, rot 0.85) | cls 0.757 | 83s (113.7m)
+[  7234.9s][stdout] [crop-gen1-s1] ep  79/120 (256px, lr=2.9e-04, m=0.25) | loss 5.188 (arc 4.29, mc 2.25, rot 0.88) | cls 0.734 | 83s (115.1m)
+[  7365.2s][stdout] [crop-gen1-s1] ep  80/120 (256px, lr=2.8e-04, m=0.25) | loss 4.906 (arc 4.03, mc 2.19, rot 0.87) | cls 0.705 | val raw 0.7858 csls 0.7902 head 0.7737 comb 0.7950 (top5 0.9353) | 83s (116.5m) *best*
+[  7448.7s][stdout] [crop-gen1-s1] ep  81/120 (256px, lr=2.7e-04, m=0.25) | loss 5.165 (arc 4.28, mc 2.25, rot 0.85) | cls 0.736 | 83s (118.6m)
+[  7531.9s][stdout] [crop-gen1-s1] ep  82/120 (256px, lr=2.6e-04, m=0.25) | loss 4.948 (arc 4.08, mc 2.18, rot 0.85) | cls 0.744 | 83s (120.0m)
+[  7615.0s][stdout] [crop-gen1-s1] ep  83/120 (256px, lr=2.5e-04, m=0.25) | loss 4.741 (arc 3.89, mc 2.13, rot 0.80) | cls 0.758 | 83s (121.4m)
+[  7698.4s][stdout] [crop-gen1-s1] ep  84/120 (256px, lr=2.3e-04, m=0.25) | loss 4.824 (arc 3.97, mc 2.15, rot 0.82) | cls 0.740 | 83s (122.8m)
+[  7781.4s][stdout] [crop-gen1-s1] ep  85/120 (256px, lr=2.2e-04, m=0.25) | loss 4.892 (arc 4.02, mc 2.18, rot 0.84) | cls 0.741 | 83s (124.2m)
+[  7864.6s][stdout] [crop-gen1-s1] ep  86/120 (256px, lr=2.1e-04, m=0.25) | loss 4.811 (arc 3.95, mc 2.16, rot 0.85) | cls 0.726 | 83s (125.6m)
+[  7947.9s][stdout] [crop-gen1-s1] ep  87/120 (256px, lr=2.0e-04, m=0.25) | loss 5.126 (arc 4.25, mc 2.21, rot 0.85) | cls 0.718 | 83s (127.0m)
+[  8030.4s][stdout] [crop-gen1-s1] ep  88/120 (256px, lr=1.9e-04, m=0.25) | loss 4.647 (arc 3.80, mc 2.12, rot 0.83) | cls 0.765 | 83s (128.3m)
+[  8113.2s][stdout] [crop-gen1-s1] ep  89/120 (256px, lr=1.8e-04, m=0.25) | loss 4.749 (arc 3.90, mc 2.12, rot 0.84) | cls 0.774 | 83s (129.7m)
+[  8243.4s][stdout] [crop-gen1-s1] ep  90/120 (256px, lr=1.7e-04, m=0.25) | loss 4.864 (arc 4.01, mc 2.15, rot 0.83) | cls 0.777 | val raw 0.7911 csls 0.7954 head 0.7828 comb 0.7937 (top5 0.9366) | 83s (131.1m)
+[  8326.4s][stdout] [crop-gen1-s1] ep  91/120 (256px, lr=1.6e-04, m=0.25) | loss 4.569 (arc 3.74, mc 2.07, rot 0.81) | cls 0.749 | 83s (133.3m)
+[  8409.4s][stdout] [crop-gen1-s1] ep  92/120 (256px, lr=1.5e-04, m=0.25) | loss 4.587 (arc 3.76, mc 2.06, rot 0.83) | cls 0.735 | 83s (134.7m)
+[  8492.8s][stdout] [crop-gen1-s1] ep  93/120 (256px, lr=1.4e-04, m=0.25) | loss 4.822 (arc 3.99, mc 2.09, rot 0.82) | cls 0.737 | 83s (136.0m)
+[  8575.6s][stdout] [crop-gen1-s1] ep  94/120 (256px, lr=1.3e-04, m=0.25) | loss 4.624 (arc 3.79, mc 2.07, rot 0.81) | cls 0.769 | 83s (137.4m)
+[  8658.1s][stdout] [crop-gen1-s1] ep  95/120 (256px, lr=1.2e-04, m=0.25) | loss 4.596 (arc 3.77, mc 2.05, rot 0.81) | cls 0.767 | 82s (138.8m)
+[  8740.8s][stdout] [crop-gen1-s1] ep  96/120 (256px, lr=1.1e-04, m=0.25) | loss 4.750 (arc 3.91, mc 2.10, rot 0.82) | cls 0.729 | 83s (140.2m)
+[  8823.2s][stdout] [crop-gen1-s1] ep  97/120 (256px, lr=1.1e-04, m=0.25) | loss 4.759 (arc 3.93, mc 2.10, rot 0.81) | cls 0.757 | 82s (141.6m)
+[  8906.1s][stdout] [crop-gen1-s1] ep  98/120 (256px, lr=9.8e-05, m=0.25) | loss 4.710 (arc 3.88, mc 2.08, rot 0.80) | cls 0.750 | 83s (142.9m)
+[  8989.3s][stdout] [crop-gen1-s1] ep  99/120 (256px, lr=9.1e-05, m=0.25) | loss 4.506 (arc 3.69, mc 2.03, rot 0.79) | cls 0.731 | 83s (144.3m)
+[  9119.4s][stdout] [crop-gen1-s1] ep 100/120 (256px, lr=8.3e-05, m=0.25) | loss 4.536 (arc 3.72, mc 2.03, rot 0.78) | cls 0.777 | val raw 0.7941 csls 0.8010 head 0.7850 comb 0.7954 (top5 0.9405) | 83s (145.7m) *best*
+[  9202.0s][stdout] [crop-gen1-s1] ep 101/120 (256px, lr=7.6e-05, m=0.25) | loss 4.552 (arc 3.73, mc 2.04, rot 0.81) | cls 0.778 | 83s (147.9m)
+[  9284.9s][stdout] [crop-gen1-s1] ep 102/120 (256px, lr=7.0e-05, m=0.25) | loss 4.465 (arc 3.67, mc 1.98, rot 0.79) | cls 0.725 | 83s (149.2m)
+[  9367.9s][stdout] [crop-gen1-s1] ep 103/120 (256px, lr=6.3e-05, m=0.25) | loss 4.693 (arc 3.86, mc 2.08, rot 0.82) | cls 0.741 | 83s (150.6m)
+[  9451.1s][stdout] [crop-gen1-s1] ep 104/120 (256px, lr=5.7e-05, m=0.25) | loss 4.417 (arc 3.61, mc 2.01, rot 0.81) | cls 0.772 | 83s (152.0m)
+[  9533.9s][stdout] [crop-gen1-s1] ep 105/120 (256px, lr=5.2e-05, m=0.25) | loss 4.701 (arc 3.87, mc 2.09, rot 0.79) | cls 0.761 | 83s (153.4m)
+[  9616.9s][stdout] [crop-gen1-s1] ep 106/120 (256px, lr=4.6e-05, m=0.25) | loss 4.736 (arc 3.92, mc 2.07, rot 0.79) | cls 0.779 | 83s (154.8m)
+[  9699.7s][stdout] [crop-gen1-s1] ep 107/120 (256px, lr=4.2e-05, m=0.25) | loss 4.622 (arc 3.81, mc 2.03, rot 0.79) | cls 0.748 | 83s (156.2m)
+[  9783.0s][stdout] [crop-gen1-s1] ep 108/120 (256px, lr=3.7e-05, m=0.25) | loss 4.493 (arc 3.69, mc 2.02, rot 0.79) | cls 0.805 | 83s (157.5m)
+[  9865.7s][stdout] [crop-gen1-s1] ep 109/120 (256px, lr=3.3e-05, m=0.25) | loss 4.503 (arc 3.69, mc 2.02, rot 0.78) | cls 0.759 | 83s (158.9m)
+[  9995.3s][stdout] [crop-gen1-s1] ep 110/120 (256px, lr=2.9e-05, m=0.25) | loss 4.535 (arc 3.73, mc 2.00, rot 0.80) | cls 0.743 | val raw 0.7950 csls 0.8010 head 0.7837 comb 0.7963 (top5 0.9405) | 83s (160.3m) *best*
+[ 10078.3s][stdout] [crop-gen1-s1] ep 111/120 (256px, lr=2.5e-05, m=0.25) | loss 4.629 (arc 3.81, mc 2.04, rot 0.79) | cls 0.761 | 83s (162.5m)
+[ 10161.2s][stdout] [crop-gen1-s1] ep 112/120 (256px, lr=2.2e-05, m=0.25) | loss 4.238 (arc 3.45, mc 1.94, rot 0.79) | cls 0.770 | 83s (163.9m)
+[ 10244.1s][stdout] [crop-gen1-s1] ep 113/120 (256px, lr=1.9e-05, m=0.25) | loss 4.456 (arc 3.65, mc 2.00, rot 0.80) | cls 0.764 | 83s (165.2m)
+[ 10327.1s][stdout] [crop-gen1-s1] ep 114/120 (256px, lr=1.7e-05, m=0.25) | loss 4.448 (arc 3.64, mc 2.01, rot 0.78) | cls 0.776 | 83s (166.6m)
+[ 10410.3s][stdout] [crop-gen1-s1] ep 115/120 (256px, lr=1.5e-05, m=0.25) | loss 4.518 (arc 3.72, mc 2.01, rot 0.77) | cls 0.730 | 83s (168.0m)
+[ 10493.3s][stdout] [crop-gen1-s1] ep 116/120 (256px, lr=1.3e-05, m=0.25) | loss 4.575 (arc 3.76, mc 2.03, rot 0.81) | cls 0.770 | 83s (169.4m)
+[ 10576.6s][stdout] [crop-gen1-s1] ep 117/120 (256px, lr=1.2e-05, m=0.25) | loss 4.384 (arc 3.58, mc 1.99, rot 0.80) | cls 0.773 | 83s (170.8m)
+[ 10659.6s][stdout] [crop-gen1-s1] ep 118/120 (256px, lr=1.1e-05, m=0.25) | loss 4.536 (arc 3.73, mc 2.01, rot 0.79) | cls 0.756 | 83s (172.2m)
+[ 10742.6s][stdout] [crop-gen1-s1] ep 119/120 (256px, lr=1.0e-05, m=0.25) | loss 4.565 (arc 3.75, mc 2.02, rot 0.79) | cls 0.797 | 83s (173.5m)
+[ 10873.1s][stdout] [crop-gen1-s1] ep 120/120 (256px, lr=1.0e-05, m=0.25) | loss 4.576 (arc 3.77, mc 2.02, rot 0.79) | cls 0.784 | val raw 0.7950 csls 0.8006 head 0.7837 comb 0.7976 (top5 0.9392) | 83s (174.9m) *best*
+[ 10885.1s][stdout] [crop-gen1-s2] ep 1 step 10/285 | loss 4.367 | 10.2s (est ~290s/ep)
+[ 11086.0s][stdout] [crop-gen1-s2] ep   1/40 (384px, lr=1.4e-04, m=0.25) | loss 4.586 (arc 3.95, mc 2.10, rot 0.00) | cls 0.764 | 211s (3.5m)
+[ 11294.5s][stdout] [crop-gen1-s2] ep   2/40 (384px, lr=2.0e-04, m=0.25) | loss 4.659 (arc 4.02, mc 2.14, rot 0.00) | cls 0.772 | 209s (7.0m)
+[ 11502.5s][stdout] [crop-gen1-s2] ep   3/40 (384px, lr=2.0e-04, m=0.25) | loss 4.480 (arc 3.86, mc 2.06, rot 0.00) | cls 0.785 | 208s (10.5m)
+[ 11710.6s][stdout] [crop-gen1-s2] ep   4/40 (384px, lr=2.0e-04, m=0.25) | loss 4.578 (arc 3.94, mc 2.11, rot 0.00) | cls 0.778 | 208s (13.9m)
+[ 12026.8s][stdout] [crop-gen1-s2] ep   5/40 (384px, lr=1.9e-04, m=0.25) | loss 4.478 (arc 3.85, mc 2.08, rot 0.00) | cls 0.762 | val raw 0.8076 csls 0.8115 head 0.8006 comb 0.8089 (top5 0.9448) | 208s (17.4m) *best*
+[ 12234.9s][stdout] [crop-gen1-s2] ep   6/40 (384px, lr=1.9e-04, m=0.25) | loss 4.345 (arc 3.73, mc 2.04, rot 0.00) | cls 0.789 | 208s (22.7m)
+[ 12443.2s][stdout] [crop-gen1-s2] ep   7/40 (384px, lr=1.8e-04, m=0.25) | loss 4.316 (arc 3.70, mc 2.03, rot 0.00) | cls 0.784 | 208s (26.1m)
+[ 12651.5s][stdout] [crop-gen1-s2] ep   8/40 (384px, lr=1.8e-04, m=0.25) | loss 4.513 (arc 3.88, mc 2.09, rot 0.00) | cls 0.769 | 208s (29.6m)
+[ 12858.6s][stdout] [crop-gen1-s2] ep   9/40 (384px, lr=1.7e-04, m=0.25) | loss 4.437 (arc 3.82, mc 2.06, rot 0.00) | cls 0.764 | 207s (33.1m)
+[ 13168.9s][stdout] [crop-gen1-s2] ep  10/40 (384px, lr=1.6e-04, m=0.25) | loss 4.377 (arc 3.76, mc 2.04, rot 0.00) | cls 0.745 | val raw 0.8132 csls 0.8141 head 0.8010 comb 0.8132 (top5 0.9422) | 208s (36.5m) *best*
+[ 13376.5s][stdout] [crop-gen1-s2] ep  11/40 (384px, lr=1.6e-04, m=0.25) | loss 4.427 (arc 3.81, mc 2.06, rot 0.00) | cls 0.780 | 208s (41.7m)
+[ 13584.6s][stdout] [crop-gen1-s2] ep  12/40 (384px, lr=1.5e-04, m=0.25) | loss 4.265 (arc 3.65, mc 2.02, rot 0.00) | cls 0.792 | 208s (45.2m)
+[ 13792.3s][stdout] [crop-gen1-s2] ep  13/40 (384px, lr=1.4e-04, m=0.25) | loss 4.304 (arc 3.69, mc 2.03, rot 0.00) | cls 0.755 | 208s (48.6m)
+[ 14000.1s][stdout] [crop-gen1-s2] ep  14/40 (384px, lr=1.3e-04, m=0.25) | loss 4.345 (arc 3.73, mc 2.03, rot 0.00) | cls 0.771 | 208s (52.1m)
+[ 14311.1s][stdout] [crop-gen1-s2] ep  15/40 (384px, lr=1.2e-04, m=0.25) | loss 4.299 (arc 3.69, mc 2.03, rot 0.00) | cls 0.764 | val raw 0.8132 csls 0.8149 head 0.8067 comb 0.8132 (top5 0.9470) | 209s (55.6m)
+[ 14519.8s][stdout] [crop-gen1-s2] ep  16/40 (384px, lr=1.1e-04, m=0.25) | loss 4.164 (arc 3.56, mc 1.97, rot 0.00) | cls 0.775 | 209s (60.7m)
+[ 14728.7s][stdout] [crop-gen1-s2] ep  17/40 (384px, lr=1.0e-04, m=0.25) | loss 4.320 (arc 3.71, mc 2.02, rot 0.00) | cls 0.792 | 209s (64.2m)
+[ 14937.5s][stdout] [crop-gen1-s2] ep  18/40 (384px, lr=9.6e-05, m=0.25) | loss 4.136 (arc 3.54, mc 1.97, rot 0.00) | cls 0.783 | 209s (67.7m)
+[ 15146.3s][stdout] [crop-gen1-s2] ep  19/40 (384px, lr=8.8e-05, m=0.25) | loss 3.890 (arc 3.31, mc 1.92, rot 0.00) | cls 0.779 | 209s (71.2m)
+[ 15456.8s][stdout] [crop-gen1-s2] ep  20/40 (384px, lr=8.1e-05, m=0.25) | loss 4.238 (arc 3.63, mc 2.00, rot 0.00) | cls 0.751 | val raw 0.8184 csls 0.8228 head 0.8089 comb 0.8167 (top5 0.9461) | 208s (74.7m) *best*
+[ 15665.1s][stdout] [crop-gen1-s2] ep  21/40 (384px, lr=7.4e-05, m=0.25) | loss 4.126 (arc 3.54, mc 1.95, rot 0.00) | cls 0.769 | 208s (79.8m)
+[ 15874.1s][stdout] [crop-gen1-s2] ep  22/40 (384px, lr=6.8e-05, m=0.25) | loss 4.153 (arc 3.56, mc 1.96, rot 0.00) | cls 0.786 | 209s (83.3m)
+[ 16083.2s][stdout] [crop-gen1-s2] ep  23/40 (384px, lr=6.2e-05, m=0.25) | loss 4.160 (arc 3.56, mc 1.97, rot 0.00) | cls 0.792 | 209s (86.8m)
+[ 16292.8s][stdout] [crop-gen1-s2] ep  24/40 (384px, lr=5.8e-05, m=0.25) | loss 4.275 (arc 3.67, mc 1.99, rot 0.00) | cls 0.796 | 210s (90.3m)
+[ 16604.6s][stdout] [crop-gen1-s2] ep  25/40 (384px, lr=5.4e-05, m=0.25) | loss 4.081 (arc 3.49, mc 1.95, rot 0.00) | cls 0.774 | val raw 0.8162 csls 0.8184 head 0.8084 comb 0.8206 (top5 0.9483) | 209s (93.8m) *best*
+[ 16814.8s][stdout] [crop-gen1-s2] ep  26/40 (384px, lr=5.2e-05, m=0.25) | loss 4.217 (arc 3.62, mc 1.96, rot 0.00) | cls 0.763 | 210s (99.0m)
+[ 17024.7s][stdout] [crop-gen1-s2] ep  27/40 (384px, lr=5.0e-05, m=0.25) | loss 4.119 (arc 3.52, mc 1.96, rot 0.00) | cls 0.784 | 210s (102.5m)
+[ 17234.9s][stdout] [crop-gen1-s2] ep  28/40 (384px, lr=5.0e-05, m=0.25) | loss 4.313 (arc 3.70, mc 2.02, rot 0.00) | cls 0.791 | 210s (106.0m)
+[ 17440.9s][stdout] [crop-gen1-s2] ep  29/40 (384px, lr=5.0e-05, m=0.25) | loss 2.129 (arc 1.54, mc 1.51, rot 0.00) | cls 0.990 | 206s (109.4m)
+[ 17749.2s][stdout] [crop-gen1-s2] ep  30/40 (384px, lr=5.0e-05, m=0.25) | loss 2.000 (arc 1.44, mc 1.43, rot 0.00) | cls 0.993 | val raw 0.8171 csls 0.8180 head 0.8145 comb 0.8258 (top5 0.9461) | 206s (112.9m) *best*
+[ 17955.5s][stdout] [crop-gen1-s2] ep  31/40 (384px, lr=5.0e-05, m=0.25) | loss 2.003 (arc 1.43, mc 1.44, rot 0.00) | cls 0.994 | 206s (118.0m)
+[ 18160.5s][stdout] [crop-gen1-s2] ep  32/40 (384px, lr=5.0e-05, m=0.25) | loss 2.002 (arc 1.44, mc 1.41, rot 0.00) | cls 0.991 | 205s (121.4m)
+[ 18365.9s][stdout] [crop-gen1-s2] ep  33/40 (384px, lr=5.0e-05, m=0.25) | loss 2.041 (arc 1.47, mc 1.46, rot 0.00) | cls 0.993 | 205s (124.9m)
+[ 18571.1s][stdout] [crop-gen1-s2] ep  34/40 (384px, lr=5.0e-05, m=0.25) | loss 2.021 (arc 1.45, mc 1.43, rot 0.00) | cls 0.994 | 205s (128.3m)
+[ 18878.3s][stdout] [crop-gen1-s2] ep  35/40 (384px, lr=5.0e-05, m=0.25) | loss 2.011 (arc 1.44, mc 1.46, rot 0.00) | cls 0.995 | val raw 0.8202 csls 0.8162 head 0.8149 comb 0.8262 (top5 0.9470) | 205s (131.7m) *best*
+[ 19083.4s][stdout] [crop-gen1-s2] ep  36/40 (384px, lr=5.0e-05, m=0.25) | loss 1.980 (arc 1.42, mc 1.42, rot 0.00) | cls 0.994 | 205s (136.8m)
+[ 19288.8s][stdout] [crop-gen1-s2] ep  37/40 (384px, lr=5.0e-05, m=0.25) | loss 1.948 (arc 1.38, mc 1.43, rot 0.00) | cls 0.994 | 205s (140.2m)
+[ 19493.7s][stdout] [crop-gen1-s2] ep  38/40 (384px, lr=5.0e-05, m=0.25) | loss 1.980 (arc 1.42, mc 1.42, rot 0.00) | cls 0.994 | 205s (143.6m)
+[ 19699.2s][stdout] [crop-gen1-s2] ep  39/40 (384px, lr=5.0e-05, m=0.25) | loss 1.967 (arc 1.40, mc 1.43, rot 0.00) | cls 0.996 | 205s (147.1m)
+[ 20006.2s][stdout] [crop-gen1-s2] ep  40/40 (384px, lr=5.0e-05, m=0.25) | loss 1.961 (arc 1.39, mc 1.43, rot 0.00) | cls 0.995 | val raw 0.8180 csls 0.8158 head 0.8145 comb 0.8232 (top5 0.9466) | 205s (150.5m)
+[ 20698.1s][stdout] [crop-gen1] EMA 6-view TTA: 0.8223 | SWA 6-view TTA: 0.8158
+[ 20698.1s][stdout] [crop-gen1] winner=ema in 339.5 min | {'raw_proto_top1': 0.8227628149435273, 'raw_proto_top5': 0.9474370112945265, 'csls_proto_top1': 0.8210251954821894, 'csls_proto_top5': 0.9513466550825369, 'head_top1': 0.8149435273675065, 'head_top5': 0.9422241529105126, 'combined_top1': 0.8223284100781929, 'combined_top5': 0.950477845351868, 'impostor_stats': {'emb_512_ss': {'N=5': {'p90': 0.22653095573186874, 'p95': 0.27175882160663606, 'p98': 0.3520332586765289}, 'N=10': {'p90': 0.2723401546478271, 'p95': 0.31814643442630763, 'p98': 0.3803035759925842}}, 'pre_head_1280_ss': {'N=5': {'p90': 0.27466702163219453, 'p95': 0.3116191729903221, 'p98': 0.3595221197605133}, 'N=10': {'p90': 0.31141722798347476, 'p95': 0.34757773131132125, 'p98': 0.40460848212242123}}}}
+[ 20698.3s][stdout] Saved: /kaggle/working/models/bird_fewshot_crop_gen1.pt
+[ 20707.1s][stdout] [crop-gen2-s1] ep 1 step 10/142 | loss 5.306 | 7.0s (est ~99s/ep)
+[ 20785.6s][stdout] [crop-gen2-s1] ep   1/120 (256px, lr=1.7e-04, m=0.00) | loss 4.998 (arc 5.62, mc 9.56, rot 1.39) | cls 0.011 | 85s (1.4m)
+[ 20871.3s][stdout] [crop-gen2-s1] ep   2/120 (256px, lr=3.3e-04, m=0.00) | loss 4.440 (arc 5.37, mc 5.86, rot 1.40) | cls 0.031 | 86s (2.9m)
+[ 20956.5s][stdout] [crop-gen2-s1] ep   3/120 (256px, lr=5.0e-04, m=0.00) | loss 4.372 (arc 5.24, mc 5.68, rot 1.39) | cls 0.034 | 85s (4.3m)
+[ 21041.8s][stdout] [crop-gen2-s1] ep   4/120 (256px, lr=6.7e-04, m=0.00) | loss 4.266 (arc 5.11, mc 5.56, rot 1.38) | cls 0.042 | 85s (5.7m)
+[ 21175.1s][stdout] [crop-gen2-s1] ep   5/120 (256px, lr=8.3e-04, m=0.00) | loss 4.208 (arc 5.10, mc 5.53, rot 1.38) | cls 0.048 | val raw 0.1451 csls 0.1407 head 0.0921 comb 0.1242 (top5 0.3540) | 85s (7.1m) *best*
+[ 21261.2s][stdout] [crop-gen2-s1] ep   6/120 (256px, lr=1.0e-03, m=0.00) | loss 4.115 (arc 5.01, mc 5.39, rot 1.37) | cls 0.053 | 86s (9.3m)
+[ 21346.3s][stdout] [crop-gen2-s1] ep   7/120 (256px, lr=1.0e-03, m=0.00) | loss 3.998 (arc 4.88, mc 5.22, rot 1.37) | cls 0.061 | 85s (10.8m)
+[ 21431.5s][stdout] [crop-gen2-s1] ep   8/120 (256px, lr=1.0e-03, m=0.00) | loss 3.853 (arc 4.73, mc 5.10, rot 1.35) | cls 0.077 | 85s (12.2m)
+[ 21516.9s][stdout] [crop-gen2-s1] ep   9/120 (256px, lr=1.0e-03, m=0.00) | loss 3.655 (arc 4.45, mc 4.94, rot 1.35) | cls 0.110 | 85s (13.6m)
+[ 21648.8s][stdout] [crop-gen2-s1] ep  10/120 (256px, lr=1.0e-03, m=0.00) | loss 3.546 (arc 4.29, mc 4.86, rot 1.33) | cls 0.137 | val raw 0.2806 csls 0.2767 head 0.2615 comb 0.2932 (top5 0.5995) | 85s (15.0m) *best*
+[ 21733.8s][stdout] [crop-gen2-s1] ep  11/120 (256px, lr=1.0e-03, m=0.00) | loss 3.481 (arc 4.22, mc 4.79, rot 1.32) | cls 0.136 | 85s (17.2m)
+[ 21819.1s][stdout] [crop-gen2-s1] ep  12/120 (256px, lr=9.9e-04, m=0.00) | loss 3.317 (arc 3.97, mc 4.61, rot 1.30) | cls 0.182 | 85s (18.6m)
+[ 21904.8s][stdout] [crop-gen2-s1] ep  13/120 (256px, lr=9.9e-04, m=0.00) | loss 3.257 (arc 3.90, mc 4.56, rot 1.30) | cls 0.189 | 86s (20.1m)
+[ 21990.0s][stdout] [crop-gen2-s1] ep  14/120 (256px, lr=9.9e-04, m=0.00) | loss 3.191 (arc 3.82, mc 4.52, rot 1.30) | cls 0.209 | 85s (21.5m)
+[ 22075.5s][stdout] [crop-gen2-s1] ep  15/120 (256px, lr=9.8e-04, m=0.00) | loss 3.083 (arc 3.66, mc 4.40, rot 1.28) | cls 0.261 | 85s (22.9m)
+[ 22163.0s][stdout] [crop-gen2-s1] ep  16/120 (256px, lr=9.8e-04, m=0.01) | loss 3.150 (arc 3.84, mc 4.35, rot 1.28) | cls 0.262 | 88s (24.4m)
+[ 22250.5s][stdout] [crop-gen2-s1] ep  17/120 (256px, lr=9.8e-04, m=0.01) | loss 3.159 (arc 3.89, mc 4.26, rot 1.26) | cls 0.281 | 87s (25.8m)
+[ 22338.2s][stdout] [crop-gen2-s1] ep  18/120 (256px, lr=9.7e-04, m=0.02) | loss 3.141 (arc 3.92, mc 4.17, rot 1.27) | cls 0.313 | 88s (27.3m)
+[ 22425.7s][stdout] [crop-gen2-s1] ep  19/120 (256px, lr=9.7e-04, m=0.03) | loss 3.157 (arc 3.98, mc 4.10, rot 1.25) | cls 0.316 | 88s (28.8m)
+[ 22561.1s][stdout] [crop-gen2-s1] ep  20/120 (256px, lr=9.6e-04, m=0.04) | loss 3.224 (arc 4.16, mc 4.05, rot 1.26) | cls 0.346 | val raw 0.5113 csls 0.5078 head 0.5226 comb 0.5295 (top5 0.8132) | 88s (30.2m) *best*
+[ 22648.8s][stdout] [crop-gen2-s1] ep  21/120 (256px, lr=9.6e-04, m=0.04) | loss 3.208 (arc 4.17, mc 4.02, rot 1.21) | cls 0.369 | 88s (32.5m)
+[ 22736.5s][stdout] [crop-gen2-s1] ep  22/120 (256px, lr=9.5e-04, m=0.05) | loss 3.194 (arc 4.17, mc 3.94, rot 1.22) | cls 0.412 | 88s (33.9m)
+[ 22824.0s][stdout] [crop-gen2-s1] ep  23/120 (256px, lr=9.5e-04, m=0.06) | loss 3.239 (arc 4.30, mc 3.90, rot 1.20) | cls 0.383 | 87s (35.4m)
+[ 22911.8s][stdout] [crop-gen2-s1] ep  24/120 (256px, lr=9.4e-04, m=0.06) | loss 3.259 (arc 4.37, mc 3.87, rot 1.17) | cls 0.406 | 88s (36.9m)
+[ 22999.3s][stdout] [crop-gen2-s1] ep  25/120 (256px, lr=9.3e-04, m=0.07) | loss 3.265 (arc 4.43, mc 3.78, rot 1.15) | cls 0.425 | 87s (38.3m)
+[ 23086.8s][stdout] [crop-gen2-s1] ep  26/120 (256px, lr=9.3e-04, m=0.08) | loss 3.244 (arc 4.42, mc 3.70, rot 1.13) | cls 0.442 | 88s (39.8m)
+[ 23174.5s][stdout] [crop-gen2-s1] ep  27/120 (256px, lr=9.2e-04, m=0.09) | loss 3.299 (arc 4.55, mc 3.68, rot 1.14) | cls 0.439 | 88s (41.2m)
+[ 23261.8s][stdout] [crop-gen2-s1] ep  28/120 (256px, lr=9.1e-04, m=0.09) | loss 3.282 (arc 4.53, mc 3.65, rot 1.11) | cls 0.482 | 87s (42.7m)
+[ 23349.2s][stdout] [crop-gen2-s1] ep  29/120 (256px, lr=9.0e-04, m=0.10) | loss 3.331 (arc 4.67, mc 3.62, rot 1.08) | cls 0.480 | 87s (44.2m)
+[ 23484.2s][stdout] [crop-gen2-s1] ep  30/120 (256px, lr=9.0e-04, m=0.11) | loss 3.321 (arc 4.68, mc 3.54, rot 1.09) | cls 0.490 | val raw 0.6538 csls 0.6564 head 0.6577 comb 0.6672 (top5 0.8901) | 88s (45.6m) *best*
+[ 23572.0s][stdout] [crop-gen2-s1] ep  31/120 (256px, lr=8.9e-04, m=0.11) | loss 3.097 (arc 4.36, mc 3.23, rot 1.07) | cls 0.553 | 88s (47.9m)
+[ 23659.7s][stdout] [crop-gen2-s1] ep  32/120 (256px, lr=8.8e-04, m=0.12) | loss 3.121 (arc 4.44, mc 3.16, rot 1.10) | cls 0.588 | 88s (49.3m)
+[ 23747.5s][stdout] [crop-gen2-s1] ep  33/120 (256px, lr=8.7e-04, m=0.13) | loss 3.162 (arc 4.54, mc 3.18, rot 1.02) | cls 0.554 | 88s (50.8m)
+[ 23835.0s][stdout] [crop-gen2-s1] ep  34/120 (256px, lr=8.6e-04, m=0.14) | loss 3.116 (arc 4.47, mc 3.09, rot 1.07) | cls 0.560 | 88s (52.2m)
+[ 23922.6s][stdout] [crop-gen2-s1] ep  35/120 (256px, lr=8.5e-04, m=0.14) | loss 3.164 (arc 4.59, mc 3.09, rot 1.04) | cls 0.573 | 88s (53.7m)
+[ 24010.3s][stdout] [crop-gen2-s1] ep  36/120 (256px, lr=8.4e-04, m=0.15) | loss 3.141 (arc 4.57, mc 3.04, rot 1.06) | cls 0.587 | 88s (55.2m)
+[ 24098.0s][stdout] [crop-gen2-s1] ep  37/120 (256px, lr=8.3e-04, m=0.16) | loss 3.238 (arc 4.77, mc 3.07, rot 1.01) | cls 0.605 | 88s (56.6m)
+[ 24185.7s][stdout] [crop-gen2-s1] ep  38/120 (256px, lr=8.2e-04, m=0.16) | loss 3.192 (arc 4.72, mc 2.98, rot 1.01) | cls 0.622 | 88s (58.1m)
+[ 24273.9s][stdout] [crop-gen2-s1] ep  39/120 (256px, lr=8.1e-04, m=0.17) | loss 3.218 (arc 4.78, mc 2.98, rot 0.96) | cls 0.648 | 88s (59.6m)
+[ 24408.7s][stdout] [crop-gen2-s1] ep  40/120 (256px, lr=8.0e-04, m=0.18) | loss 3.228 (arc 4.81, mc 2.95, rot 0.97) | cls 0.616 | val raw 0.7072 csls 0.7133 head 0.7016 comb 0.7142 (top5 0.9140) | 88s (61.0m) *best*
+[ 24495.9s][stdout] [crop-gen2-s1] ep  41/120 (256px, lr=7.9e-04, m=0.19) | loss 3.341 (arc 5.04, mc 2.97, rot 0.96) | cls 0.609 | 87s (63.3m)
+[ 24583.8s][stdout] [crop-gen2-s1] ep  42/120 (256px, lr=7.8e-04, m=0.19) | loss 3.336 (arc 5.06, mc 2.93, rot 0.96) | cls 0.619 | 88s (64.7m)
+[ 24671.5s][stdout] [crop-gen2-s1] ep  43/120 (256px, lr=7.6e-04, m=0.20) | loss 3.192 (arc 4.83, mc 2.77, rot 0.93) | cls 0.660 | 88s (66.2m)
+[ 24759.1s][stdout] [crop-gen2-s1] ep  44/120 (256px, lr=7.5e-04, m=0.21) | loss 3.407 (arc 5.23, mc 2.89, rot 0.94) | cls 0.631 | 88s (67.6m)
+[ 24846.8s][stdout] [crop-gen2-s1] ep  45/120 (256px, lr=7.4e-04, m=0.21) | loss 3.383 (arc 5.20, mc 2.84, rot 0.93) | cls 0.631 | 88s (69.1m)
+[ 24934.5s][stdout] [crop-gen2-s1] ep  46/120 (256px, lr=7.3e-04, m=0.22) | loss 3.010 (arc 4.60, mc 2.48, rot 0.95) | cls 0.662 | 88s (70.6m)
+[ 25022.0s][stdout] [crop-gen2-s1] ep  47/120 (256px, lr=7.2e-04, m=0.23) | loss 3.082 (arc 4.74, mc 2.51, rot 0.95) | cls 0.668 | 88s (72.0m)
+[ 25110.0s][stdout] [crop-gen2-s1] ep  48/120 (256px, lr=7.0e-04, m=0.24) | loss 3.013 (arc 4.62, mc 2.49, rot 0.94) | cls 0.664 | 88s (73.5m)
+[ 25198.3s][stdout] [crop-gen2-s1] ep  49/120 (256px, lr=6.9e-04, m=0.24) | loss 3.132 (arc 4.85, mc 2.49, rot 0.94) | cls 0.692 | 88s (75.0m)
+[ 25334.3s][stdout] [crop-gen2-s1] ep  50/120 (256px, lr=6.8e-04, m=0.25) | loss 3.158 (arc 4.93, mc 2.47, rot 0.91) | cls 0.658 | val raw 0.7450 csls 0.7459 head 0.7246 comb 0.7385 (top5 0.9235) | 88s (76.4m) *best*
+[ 25422.2s][stdout] [crop-gen2-s1] ep  51/120 (256px, lr=6.7e-04, m=0.25) | loss 3.097 (arc 4.83, mc 2.42, rot 0.91) | cls 0.687 | 88s (78.7m)
+[ 25510.3s][stdout] [crop-gen2-s1] ep  52/120 (256px, lr=6.5e-04, m=0.25) | loss 3.178 (arc 4.98, mc 2.49, rot 0.88) | cls 0.659 | 88s (80.2m)
+[ 25598.1s][stdout] [crop-gen2-s1] ep  53/120 (256px, lr=6.4e-04, m=0.25) | loss 2.986 (arc 4.62, mc 2.40, rot 0.91) | cls 0.678 | 88s (81.6m)
+[ 25686.7s][stdout] [crop-gen2-s1] ep  54/120 (256px, lr=6.3e-04, m=0.25) | loss 3.067 (arc 4.78, mc 2.43, rot 0.88) | cls 0.717 | 89s (83.1m)
+[ 25774.7s][stdout] [crop-gen2-s1] ep  55/120 (256px, lr=6.1e-04, m=0.25) | loss 3.042 (arc 4.74, mc 2.42, rot 0.89) | cls 0.719 | 88s (84.6m)
+[ 25862.5s][stdout] [crop-gen2-s1] ep  56/120 (256px, lr=6.0e-04, m=0.25) | loss 3.024 (arc 4.72, mc 2.41, rot 0.88) | cls 0.677 | 88s (86.0m)
+[ 25950.4s][stdout] [crop-gen2-s1] ep  57/120 (256px, lr=5.9e-04, m=0.25) | loss 3.014 (arc 4.70, mc 2.40, rot 0.88) | cls 0.697 | 88s (87.5m)
+[ 26038.2s][stdout] [crop-gen2-s1] ep  58/120 (256px, lr=5.7e-04, m=0.25) | loss 2.987 (arc 4.65, mc 2.38, rot 0.88) | cls 0.718 | 88s (89.0m)
+[ 26126.1s][stdout] [crop-gen2-s1] ep  59/120 (256px, lr=5.6e-04, m=0.25) | loss 2.920 (arc 4.53, mc 2.36, rot 0.85) | cls 0.670 | 88s (90.4m)
+[ 26261.0s][stdout] [crop-gen2-s1] ep  60/120 (256px, lr=5.5e-04, m=0.25) | loss 2.860 (arc 4.43, mc 2.30, rot 0.88) | cls 0.745 | val raw 0.7650 csls 0.7659 head 0.7507 comb 0.7637 (top5 0.9335) | 88s (91.9m) *best*
+[ 26348.8s][stdout] [crop-gen2-s1] ep  61/120 (256px, lr=5.3e-04, m=0.25) | loss 2.759 (arc 4.26, mc 2.22, rot 0.87) | cls 0.715 | 88s (94.1m)
+[ 26436.6s][stdout] [crop-gen2-s1] ep  62/120 (256px, lr=5.2e-04, m=0.25) | loss 2.696 (arc 4.16, mc 2.18, rot 0.83) | cls 0.686 | 88s (95.6m)
+[ 26524.7s][stdout] [crop-gen2-s1] ep  63/120 (256px, lr=5.1e-04, m=0.25) | loss 2.752 (arc 4.27, mc 2.21, rot 0.82) | cls 0.748 | 88s (97.1m)
+[ 26612.5s][stdout] [crop-gen2-s1] ep  64/120 (256px, lr=4.9e-04, m=0.25) | loss 2.728 (arc 4.23, mc 2.21, rot 0.81) | cls 0.748 | 88s (98.5m)
+[ 26700.2s][stdout] [crop-gen2-s1] ep  65/120 (256px, lr=4.8e-04, m=0.25) | loss 2.638 (arc 4.07, mc 2.15, rot 0.80) | cls 0.750 | 88s (100.0m)
+[ 26788.1s][stdout] [crop-gen2-s1] ep  66/120 (256px, lr=4.6e-04, m=0.25) | loss 2.759 (arc 4.30, mc 2.19, rot 0.80) | cls 0.711 | 88s (101.5m)
+[ 26876.2s][stdout] [crop-gen2-s1] ep  67/120 (256px, lr=4.5e-04, m=0.25) | loss 2.661 (arc 4.10, mc 2.18, rot 0.82) | cls 0.751 | 88s (102.9m)
+[ 26964.8s][stdout] [crop-gen2-s1] ep  68/120 (256px, lr=4.4e-04, m=0.25) | loss 2.664 (arc 4.13, mc 2.17, rot 0.79) | cls 0.742 | 89s (104.4m)
+[ 27053.4s][stdout] [crop-gen2-s1] ep  69/120 (256px, lr=4.2e-04, m=0.25) | loss 2.606 (arc 4.01, mc 2.13, rot 0.80) | cls 0.727 | 89s (105.9m)
+[ 27189.6s][stdout] [crop-gen2-s1] ep  70/120 (256px, lr=4.1e-04, m=0.25) | loss 2.686 (arc 4.17, mc 2.17, rot 0.78) | cls 0.727 | val raw 0.7763 csls 0.7802 head 0.7702 comb 0.7772 (top5 0.9396) | 89s (107.4m) *best*
+[ 27280.6s][stdout] [crop-gen2-s1] ep  71/120 (256px, lr=4.0e-04, m=0.25) | loss 2.672 (arc 4.14, mc 2.15, rot 0.80) | cls 0.749 | 91s (109.7m)
+[ 27370.1s][stdout] [crop-gen2-s1] ep  72/120 (256px, lr=3.8e-04, m=0.25) | loss 2.576 (arc 3.97, mc 2.10, rot 0.80) | cls 0.733 | 89s (111.2m)
+[ 27459.3s][stdout] [crop-gen2-s1] ep  73/120 (256px, lr=3.7e-04, m=0.25) | loss 2.670 (arc 4.16, mc 2.15, rot 0.78) | cls 0.734 | 89s (112.7m)
+[ 27547.2s][stdout] [crop-gen2-s1] ep  74/120 (256px, lr=3.6e-04, m=0.25) | loss 2.553 (arc 3.94, mc 2.08, rot 0.76) | cls 0.746 | 88s (114.1m)
+[ 27636.0s][stdout] [crop-gen2-s1] ep  75/120 (256px, lr=3.4e-04, m=0.25) | loss 2.495 (arc 3.83, mc 2.08, rot 0.76) | cls 0.752 | 89s (115.6m)
+[ 27724.2s][stdout] [crop-gen2-s1] ep  76/120 (256px, lr=3.3e-04, m=0.25) | loss 2.460 (arc 3.77, mc 2.04, rot 0.79) | cls 0.752 | 88s (117.1m)
+[ 27812.1s][stdout] [crop-gen2-s1] ep  77/120 (256px, lr=3.2e-04, m=0.25) | loss 2.563 (arc 3.97, mc 2.10, rot 0.74) | cls 0.748 | 88s (118.5m)
+[ 27900.1s][stdout] [crop-gen2-s1] ep  78/120 (256px, lr=3.1e-04, m=0.25) | loss 2.593 (arc 4.02, mc 2.10, rot 0.79) | cls 0.751 | 88s (120.0m)
+[ 27987.9s][stdout] [crop-gen2-s1] ep  79/120 (256px, lr=2.9e-04, m=0.25) | loss 2.528 (arc 3.90, mc 2.10, rot 0.76) | cls 0.731 | 88s (121.5m)
+[ 28122.3s][stdout] [crop-gen2-s1] ep  80/120 (256px, lr=2.8e-04, m=0.25) | loss 2.477 (arc 3.81, mc 2.05, rot 0.77) | cls 0.713 | val raw 0.7854 csls 0.7884 head 0.7789 comb 0.7867 (top5 0.9405) | 88s (122.9m) *best*
+[ 28210.3s][stdout] [crop-gen2-s1] ep  81/120 (256px, lr=2.7e-04, m=0.25) | loss 2.513 (arc 3.88, mc 2.07, rot 0.76) | cls 0.761 | 88s (125.2m)
+[ 28298.1s][stdout] [crop-gen2-s1] ep  82/120 (256px, lr=2.6e-04, m=0.25) | loss 2.480 (arc 3.82, mc 2.05, rot 0.76) | cls 0.746 | 88s (126.6m)
+[ 28385.8s][stdout] [crop-gen2-s1] ep  83/120 (256px, lr=2.5e-04, m=0.25) | loss 2.524 (arc 3.90, mc 2.08, rot 0.75) | cls 0.755 | 88s (128.1m)
+[ 28473.5s][stdout] [crop-gen2-s1] ep  84/120 (256px, lr=2.3e-04, m=0.25) | loss 2.442 (arc 3.75, mc 2.04, rot 0.75) | cls 0.749 | 88s (129.6m)
+[ 28561.1s][stdout] [crop-gen2-s1] ep  85/120 (256px, lr=2.2e-04, m=0.25) | loss 2.501 (arc 3.87, mc 2.07, rot 0.71) | cls 0.746 | 88s (131.0m)
+[ 28648.6s][stdout] [crop-gen2-s1] ep  86/120 (256px, lr=2.1e-04, m=0.25) | loss 2.361 (arc 3.61, mc 1.98, rot 0.73) | cls 0.761 | 87s (132.5m)
+[ 28736.5s][stdout] [crop-gen2-s1] ep  87/120 (256px, lr=2.0e-04, m=0.25) | loss 2.442 (arc 3.77, mc 2.01, rot 0.73) | cls 0.761 | 88s (133.9m)
+[ 28824.1s][stdout] [crop-gen2-s1] ep  88/120 (256px, lr=1.9e-04, m=0.25) | loss 2.452 (arc 3.78, mc 2.04, rot 0.74) | cls 0.774 | 88s (135.4m)
+[ 28911.6s][stdout] [crop-gen2-s1] ep  89/120 (256px, lr=1.8e-04, m=0.25) | loss 2.467 (arc 3.80, mc 2.05, rot 0.75) | cls 0.750 | 87s (136.9m)
+[ 29046.4s][stdout] [crop-gen2-s1] ep  90/120 (256px, lr=1.7e-04, m=0.25) | loss 2.367 (arc 3.63, mc 1.97, rot 0.74) | cls 0.782 | val raw 0.7937 csls 0.7958 head 0.7845 comb 0.7902 (top5 0.9466) | 88s (138.3m) *best*
+[ 29134.3s][stdout] [crop-gen2-s1] ep  91/120 (256px, lr=1.6e-04, m=0.25) | loss 2.447 (arc 3.79, mc 2.01, rot 0.70) | cls 0.767 | 88s (140.6m)
+[ 29222.2s][stdout] [crop-gen2-s1] ep  92/120 (256px, lr=1.5e-04, m=0.25) | loss 2.284 (arc 3.48, mc 1.94, rot 0.71) | cls 0.762 | 88s (142.0m)
+[ 29310.1s][stdout] [crop-gen2-s1] ep  93/120 (256px, lr=1.4e-04, m=0.25) | loss 2.355 (arc 3.61, mc 1.98, rot 0.70) | cls 0.762 | 88s (143.5m)
+[ 29397.9s][stdout] [crop-gen2-s1] ep  94/120 (256px, lr=1.3e-04, m=0.25) | loss 2.284 (arc 3.49, mc 1.93, rot 0.70) | cls 0.765 | 88s (145.0m)
+[ 29485.5s][stdout] [crop-gen2-s1] ep  95/120 (256px, lr=1.2e-04, m=0.25) | loss 2.465 (arc 3.82, mc 2.05, rot 0.72) | cls 0.770 | 88s (146.4m)
+[ 29573.5s][stdout] [crop-gen2-s1] ep  96/120 (256px, lr=1.1e-04, m=0.25) | loss 2.408 (arc 3.71, mc 2.01, rot 0.69) | cls 0.762 | 88s (147.9m)
+[ 29661.2s][stdout] [crop-gen2-s1] ep  97/120 (256px, lr=1.1e-04, m=0.25) | loss 2.314 (arc 3.55, mc 1.95, rot 0.68) | cls 0.774 | 88s (149.4m)
+[ 29749.1s][stdout] [crop-gen2-s1] ep  98/120 (256px, lr=9.8e-05, m=0.25) | loss 2.316 (arc 3.54, mc 1.96, rot 0.71) | cls 0.760 | 88s (150.8m)
+[ 29837.0s][stdout] [crop-gen2-s1] ep  99/120 (256px, lr=9.1e-05, m=0.25) | loss 2.419 (arc 3.74, mc 2.00, rot 0.71) | cls 0.739 | 88s (152.3m)
+[ 29972.2s][stdout] [crop-gen2-s1] ep 100/120 (256px, lr=8.3e-05, m=0.25) | loss 2.322 (arc 3.55, mc 1.97, rot 0.71) | cls 0.736 | val raw 0.7967 csls 0.7954 head 0.7832 comb 0.7941 (top5 0.9461) | 88s (153.7m) *best*
+[ 30059.8s][stdout] [crop-gen2-s1] ep 101/120 (256px, lr=7.6e-05, m=0.25) | loss 2.415 (arc 3.74, mc 1.99, rot 0.69) | cls 0.755 | 88s (156.0m)
+[ 30148.1s][stdout] [crop-gen2-s1] ep 102/120 (256px, lr=7.0e-05, m=0.25) | loss 2.386 (arc 3.69, mc 1.96, rot 0.71) | cls 0.756 | 88s (157.5m)
+[ 30235.9s][stdout] [crop-gen2-s1] ep 103/120 (256px, lr=6.3e-05, m=0.25) | loss 2.385 (arc 3.68, mc 1.99, rot 0.68) | cls 0.743 | 88s (158.9m)
+[ 30323.9s][stdout] [crop-gen2-s1] ep 104/120 (256px, lr=5.7e-05, m=0.25) | loss 2.547 (arc 3.98, mc 2.06, rot 0.72) | cls 0.753 | 88s (160.4m)
+[ 30412.0s][stdout] [crop-gen2-s1] ep 105/120 (256px, lr=5.2e-05, m=0.25) | loss 2.484 (arc 3.87, mc 2.04, rot 0.67) | cls 0.773 | 88s (161.9m)
+[ 30500.1s][stdout] [crop-gen2-s1] ep 106/120 (256px, lr=4.6e-05, m=0.25) | loss 2.276 (arc 3.48, mc 1.94, rot 0.69) | cls 0.752 | 88s (163.3m)
+[ 30588.2s][stdout] [crop-gen2-s1] ep 107/120 (256px, lr=4.1e-05, m=0.25) | loss 2.326 (arc 3.58, mc 1.94, rot 0.68) | cls 0.756 | 88s (164.8m)
+[ 30676.2s][stdout] [crop-gen2-s1] ep 108/120 (256px, lr=3.7e-05, m=0.25) | loss 2.294 (arc 3.51, mc 1.94, rot 0.70) | cls 0.755 | 88s (166.3m)
+[ 30764.2s][stdout] [crop-gen2-s1] ep 109/120 (256px, lr=3.3e-05, m=0.25) | loss 2.403 (arc 3.72, mc 2.00, rot 0.68) | cls 0.788 | 88s (167.7m)
+[ 30899.0s][stdout] [crop-gen2-s1] ep 110/120 (256px, lr=2.9e-05, m=0.25) | loss 2.300 (arc 3.53, mc 1.95, rot 0.67) | cls 0.747 | val raw 0.8023 csls 0.7989 head 0.7876 comb 0.7984 (top5 0.9448) | 88s (169.2m) *best*
+[ 30987.0s][stdout] [crop-gen2-s1] ep 111/120 (256px, lr=2.5e-05, m=0.25) | loss 2.416 (arc 3.74, mc 2.01, rot 0.69) | cls 0.759 | 88s (171.4m)
+[ 31074.9s][stdout] [crop-gen2-s1] ep 112/120 (256px, lr=2.2e-05, m=0.25) | loss 2.441 (arc 3.79, mc 2.02, rot 0.69) | cls 0.738 | 88s (172.9m)
+[ 31162.8s][stdout] [crop-gen2-s1] ep 113/120 (256px, lr=1.9e-05, m=0.25) | loss 2.382 (arc 3.69, mc 1.97, rot 0.67) | cls 0.749 | 88s (174.4m)
+[ 31250.9s][stdout] [crop-gen2-s1] ep 114/120 (256px, lr=1.7e-05, m=0.25) | loss 2.227 (arc 3.40, mc 1.90, rot 0.64) | cls 0.759 | 88s (175.8m)
+[ 31338.7s][stdout] [crop-gen2-s1] ep 115/120 (256px, lr=1.5e-05, m=0.25) | loss 2.312 (arc 3.55, mc 1.94, rot 0.69) | cls 0.770 | 88s (177.3m)
+[ 31426.5s][stdout] [crop-gen2-s1] ep 116/120 (256px, lr=1.3e-05, m=0.25) | loss 2.372 (arc 3.66, mc 1.96, rot 0.70) | cls 0.794 | 88s (178.8m)
+[ 31514.4s][stdout] [crop-gen2-s1] ep 117/120 (256px, lr=1.2e-05, m=0.25) | loss 2.424 (arc 3.76, mc 1.99, rot 0.70) | cls 0.745 | 88s (180.2m)
+[ 31602.7s][stdout] [crop-gen2-s1] ep 118/120 (256px, lr=1.1e-05, m=0.25) | loss 2.260 (arc 3.46, mc 1.90, rot 0.68) | cls 0.727 | 88s (181.7m)
+[ 31691.4s][stdout] [crop-gen2-s1] ep 119/120 (256px, lr=1.0e-05, m=0.25) | loss 2.363 (arc 3.64, mc 1.96, rot 0.70) | cls 0.778 | 89s (183.2m)
+[ 31826.7s][stdout] [crop-gen2-s1] ep 120/120 (256px, lr=1.0e-05, m=0.25) | loss 2.322 (arc 3.56, mc 1.97, rot 0.69) | cls 0.768 | val raw 0.8015 csls 0.8006 head 0.7919 comb 0.8006 (top5 0.9448) | 88s (184.7m) *best*
+[ 31836.5s][stdout] [crop-gen2-s2] ep 1 step 10/285 | loss 2.550 | 8.4s (est ~239s/ep)
+[ 32051.1s][stdout] [crop-gen2-s2] ep   1/40 (384px, lr=1.4e-04, m=0.25) | loss 2.525 (arc 4.02, mc 2.14, rot 0.00) | cls 0.771 | 223s (3.7m)
+[ 32274.8s][stdout] [crop-gen2-s2] ep   2/40 (384px, lr=2.0e-04, m=0.25) | loss 2.386 (arc 3.78, mc 2.06, rot 0.00) | cls 0.757 | 224s (7.4m)
+[ 32497.2s][stdout] [crop-gen2-s2] ep   3/40 (384px, lr=2.0e-04, m=0.25) | loss 2.392 (arc 3.80, mc 2.05, rot 0.00) | cls 0.754 | 222s (11.2m)
+[ 32721.0s][stdout] [crop-gen2-s2] ep   4/40 (384px, lr=2.0e-04, m=0.25) | loss 2.325 (arc 3.67, mc 2.02, rot 0.00) | cls 0.791 | 224s (14.9m)
+[ 33046.7s][stdout] [crop-gen2-s2] ep   5/40 (384px, lr=1.9e-04, m=0.25) | loss 2.335 (arc 3.70, mc 2.01, rot 0.00) | cls 0.759 | val raw 0.8119 csls 0.8084 head 0.7989 comb 0.8110 (top5 0.9509) | 223s (18.6m) *best*
+[ 33269.2s][stdout] [crop-gen2-s2] ep   6/40 (384px, lr=1.9e-04, m=0.25) | loss 2.350 (arc 3.73, mc 2.02, rot 0.00) | cls 0.783 | 223s (24.0m)
+[ 33491.9s][stdout] [crop-gen2-s2] ep   7/40 (384px, lr=1.8e-04, m=0.25) | loss 2.384 (arc 3.80, mc 2.04, rot 0.00) | cls 0.758 | 223s (27.7m)
+[ 33714.8s][stdout] [crop-gen2-s2] ep   8/40 (384px, lr=1.8e-04, m=0.25) | loss 2.287 (arc 3.62, mc 1.99, rot 0.00) | cls 0.768 | 223s (31.4m)
+[ 33937.3s][stdout] [crop-gen2-s2] ep   9/40 (384px, lr=1.7e-04, m=0.25) | loss 2.381 (arc 3.79, mc 2.04, rot 0.00) | cls 0.751 | 223s (35.2m)
+[ 34262.6s][stdout] [crop-gen2-s2] ep  10/40 (384px, lr=1.6e-04, m=0.25) | loss 2.318 (arc 3.68, mc 2.00, rot 0.00) | cls 0.777 | val raw 0.8141 csls 0.8132 head 0.8050 comb 0.8136 (top5 0.9540) | 223s (38.9m) *best*
+[ 34486.0s][stdout] [crop-gen2-s2] ep  11/40 (384px, lr=1.6e-04, m=0.25) | loss 2.166 (arc 3.40, mc 1.93, rot 0.00) | cls 0.794 | 223s (44.3m)
+[ 34709.2s][stdout] [crop-gen2-s2] ep  12/40 (384px, lr=1.5e-04, m=0.25) | loss 2.256 (arc 3.56, mc 1.98, rot 0.00) | cls 0.804 | 223s (48.0m)
+[ 34933.0s][stdout] [crop-gen2-s2] ep  13/40 (384px, lr=1.4e-04, m=0.25) | loss 2.224 (arc 3.50, mc 1.97, rot 0.00) | cls 0.779 | 224s (51.7m)
+[ 35156.9s][stdout] [crop-gen2-s2] ep  14/40 (384px, lr=1.3e-04, m=0.25) | loss 2.250 (arc 3.55, mc 1.97, rot 0.00) | cls 0.803 | 224s (55.5m)
+[ 35482.8s][stdout] [crop-gen2-s2] ep  15/40 (384px, lr=1.2e-04, m=0.25) | loss 2.279 (arc 3.61, mc 1.98, rot 0.00) | cls 0.785 | val raw 0.8080 csls 0.8136 head 0.8067 comb 0.8136 (top5 0.9505) | 224s (59.2m)
+[ 35704.9s][stdout] [crop-gen2-s2] ep  16/40 (384px, lr=1.1e-04, m=0.25) | loss 2.276 (arc 3.60, mc 1.98, rot 0.00) | cls 0.778 | 222s (64.6m)
+[ 35927.1s][stdout] [crop-gen2-s2] ep  17/40 (384px, lr=1.0e-04, m=0.25) | loss 2.242 (arc 3.54, mc 1.97, rot 0.00) | cls 0.789 | 222s (68.3m)
+[ 36149.8s][stdout] [crop-gen2-s2] ep  18/40 (384px, lr=9.6e-05, m=0.25) | loss 2.141 (arc 3.36, mc 1.91, rot 0.00) | cls 0.787 | 223s (72.0m)
+[ 36372.0s][stdout] [crop-gen2-s2] ep  19/40 (384px, lr=8.8e-05, m=0.25) | loss 2.217 (arc 3.50, mc 1.96, rot 0.00) | cls 0.789 | 222s (75.7m)
+[ 36697.1s][stdout] [crop-gen2-s2] ep  20/40 (384px, lr=8.1e-05, m=0.25) | loss 2.162 (arc 3.40, mc 1.92, rot 0.00) | cls 0.780 | val raw 0.8136 csls 0.8123 head 0.8050 comb 0.8123 (top5 0.9531) | 223s (79.4m)
+[ 36919.7s][stdout] [crop-gen2-s2] ep  21/40 (384px, lr=7.4e-05, m=0.25) | loss 2.164 (arc 3.40, mc 1.92, rot 0.00) | cls 0.811 | 223s (84.9m)
+[ 37142.6s][stdout] [crop-gen2-s2] ep  22/40 (384px, lr=6.8e-05, m=0.25) | loss 2.265 (arc 3.59, mc 1.96, rot 0.00) | cls 0.779 | 223s (88.6m)
+[ 37365.1s][stdout] [crop-gen2-s2] ep  23/40 (384px, lr=6.2e-05, m=0.25) | loss 2.143 (arc 3.37, mc 1.91, rot 0.00) | cls 0.797 | 223s (92.3m)
+[ 37589.8s][stdout] [crop-gen2-s2] ep  24/40 (384px, lr=5.8e-05, m=0.25) | loss 2.250 (arc 3.57, mc 1.96, rot 0.00) | cls 0.788 | 225s (96.0m)
+[ 37915.8s][stdout] [crop-gen2-s2] ep  25/40 (384px, lr=5.4e-05, m=0.25) | loss 2.175 (arc 3.43, mc 1.91, rot 0.00) | cls 0.781 | val raw 0.8106 csls 0.8158 head 0.8097 comb 0.8167 (top5 0.9518) | 224s (99.8m) *best*
+[ 38138.9s][stdout] [crop-gen2-s2] ep  26/40 (384px, lr=5.2e-05, m=0.25) | loss 2.161 (arc 3.40, mc 1.91, rot 0.00) | cls 0.758 | 223s (105.2m)
+[ 38361.8s][stdout] [crop-gen2-s2] ep  27/40 (384px, lr=5.0e-05, m=0.25) | loss 2.195 (arc 3.47, mc 1.92, rot 0.00) | cls 0.780 | 223s (108.9m)
+[ 38585.1s][stdout] [crop-gen2-s2] ep  28/40 (384px, lr=5.0e-05, m=0.25) | loss 2.124 (arc 3.33, mc 1.90, rot 0.00) | cls 0.798 | 223s (112.6m)
+[ 38804.2s][stdout] [crop-gen2-s2] ep  29/40 (384px, lr=5.0e-05, m=0.25) | loss 1.210 (arc 1.53, mc 1.43, rot 0.00) | cls 0.982 | 219s (116.3m)
+[ 39125.7s][stdout] [crop-gen2-s2] ep  30/40 (384px, lr=5.0e-05, m=0.25) | loss 1.196 (arc 1.50, mc 1.43, rot 0.00) | cls 0.986 | val raw 0.8184 csls 0.8167 head 0.8076 comb 0.8149 (top5 0.9535) | 219s (119.9m)
+[ 39344.6s][stdout] [crop-gen2-s2] ep  31/40 (384px, lr=5.0e-05, m=0.25) | loss 1.193 (arc 1.49, mc 1.43, rot 0.00) | cls 0.986 | 219s (125.3m)
+[ 39563.7s][stdout] [crop-gen2-s2] ep  32/40 (384px, lr=5.0e-05, m=0.25) | loss 1.190 (arc 1.49, mc 1.42, rot 0.00) | cls 0.987 | 219s (128.9m)
+[ 39782.6s][stdout] [crop-gen2-s2] ep  33/40 (384px, lr=5.0e-05, m=0.25) | loss 1.174 (arc 1.46, mc 1.43, rot 0.00) | cls 0.988 | 219s (132.6m)
+[ 40001.6s][stdout] [crop-gen2-s2] ep  34/40 (384px, lr=5.0e-05, m=0.25) | loss 1.185 (arc 1.48, mc 1.43, rot 0.00) | cls 0.987 | 219s (136.2m)
+[ 40322.8s][stdout] [crop-gen2-s2] ep  35/40 (384px, lr=5.0e-05, m=0.25) | loss 1.186 (arc 1.48, mc 1.43, rot 0.00) | cls 0.987 | val raw 0.8167 csls 0.8149 head 0.8080 comb 0.8119 (top5 0.9522) | 219s (139.9m)
+[ 40541.0s][stdout] [crop-gen2-s2] ep  36/40 (384px, lr=5.0e-05, m=0.25) | loss 1.191 (arc 1.49, mc 1.43, rot 0.00) | cls 0.985 | 218s (145.2m)
+[ 40759.7s][stdout] [crop-gen2-s2] ep  37/40 (384px, lr=5.0e-05, m=0.25) | loss 1.171 (arc 1.45, mc 1.42, rot 0.00) | cls 0.988 | 219s (148.9m)
+[ 40978.2s][stdout] [crop-gen2-s2] ep  38/40 (384px, lr=5.0e-05, m=0.25) | loss 1.157 (arc 1.43, mc 1.40, rot 0.00) | cls 0.989 | 218s (152.5m)
+[ 41196.2s][stdout] [crop-gen2-s2] ep  39/40 (384px, lr=5.0e-05, m=0.25) | loss 1.173 (arc 1.46, mc 1.42, rot 0.00) | cls 0.987 | 218s (156.1m)
+[ 41516.5s][stdout] [crop-gen2-s2] ep  40/40 (384px, lr=5.0e-05, m=0.25) | loss 1.162 (arc 1.43, mc 1.43, rot 0.00) | cls 0.991 | val raw 0.8145 csls 0.8141 head 0.8115 comb 0.8175 (top5 0.9526) | 218s (159.8m) *best*
+[ 42204.5s][stdout] [crop-gen2] EMA 6-view TTA: 0.8171 | SWA 6-view TTA: 0.8071
+[ 42204.5s][stdout] [crop-gen2] winner=ema in 358.4 min | {'raw_proto_top1': 0.81624674196351, 'raw_proto_top5': 0.9509122502172024, 'csls_proto_top1': 0.8184187662901824, 'csls_proto_top5': 0.9517810599478714, 'head_top1': 0.8110338835794961, 'head_top5': 0.9491746307558645, 'combined_top1': 0.8171155516941789, 'combined_top5': 0.9552562988705473, 'impostor_stats': {'emb_512_ss': {'N=5': {'p90': 0.2633890986442567, 'p95': 0.3149707570672035, 'p98': 0.37679820656776425}, 'N=10': {'p90': 0.3088481187820435, 'p95': 0.35587794482707974, 'p98': 0.4214108121395111}}, 'pre_head_1280_ss': {'N=5': {'p90': 0.30080796778202057, 'p95': 0.3438916251063347, 'p98': 0.39432702243328094}, 'N=10': {'p90': 0.3456443309783936, 'p95': 0.3880342572927475, 'p98': 0.43115112125873567}}}}
+[ 42204.6s][stdout] Saved: /kaggle/working/models/bird_fewshot_crop.pt
+[ 42206.2s][stdout] Top confused pairs (crop):
+[ 42206.2s][stdout]   Common_Raven -> American_Crow: 6
+[ 42206.2s][stdout]   Common_Tern -> Artic_Tern: 4
+[ 42206.2s][stdout]   Elegant_Tern -> Caspian_Tern: 4
+[ 42206.2s][stdout]   Fish_Crow -> Groove_billed_Ani: 4
+[ 42206.2s][stdout]   Green_Kingfisher -> Ringed_Kingfisher: 4
+[ 42206.2s][stdout]   Red_eyed_Vireo -> Warbling_Vireo: 4
+[ 42206.2s][stdout]   Ruby_throated_Hummingbird -> Anna_Hummingbird: 4
+[ 42206.2s][stdout]   American_Crow -> Common_Raven: 3
+[ 42206.2s][stdout]   American_Crow -> Shiny_Cowbird: 3
+[ 42206.2s][stdout]   Anna_Hummingbird -> Ruby_throated_Hummingbird: 3
+[ 42206.4s][stdout] Saved: /kaggle/working/results/bird_fewshot.json
+[ 42216.1s][stderr] /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+[ 42216.1s][stderr]   cells[i][c] = re.sub('\\\\\|', '|', cell)
+[ 42216.3s][stderr] /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+[ 42216.3s][stderr]   text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[ 42217.0s][stderr] [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[ 42217.1s][stderr] [NbConvertApp] Writing 778193 bytes to __notebook__.ipynb
+[ 42219.6s][stderr] [NbConvertApp] Converting notebook __notebook__.ipynb to html
+[ 42220.3s][stderr] [NbConvertApp] Support files will be in __results___files/
+[ 42220.3s][stderr] [NbConvertApp] Making directory __results___files
+[ 42220.3s][stderr] [NbConvertApp] Making directory __results___files
+[ 42220.3s][stderr] [NbConvertApp] Writing 720492 bytes to __results__.html

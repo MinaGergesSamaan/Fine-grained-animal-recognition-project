@@ -1,0 +1,99 @@
+Kernel:       minaboktor/05-catdog-seg-gpu-part-2 (v1)
+Stage:        Stage 3 - Part E: Cat/Dog Breed Recognition (Segmented Input, Part 2)
+Architecture: Cached eva02_large + vit_large_patch14_reg4_dinov2 (3-fold, 392px, FFVT + gated attn + ArcFace + ASAM)
+Runtime:      408.8 min (6.8 h)
+Hardware:     Kaggle 2x Tesla T4
+Summary:      DINOv2-L 3-fold CV complete: 97.39% OOF / 98.63% species-restricted val (cat 98.84%, dog 98.53%); single-model EVA-02-L fallback saved (18/1164 errors).
+================================================================================
+
+[    30.0s][stdout] Data root: /kaggle/input/datasets/minaboktor/cvdatasetfall26
+[    30.0s][stdout] Device: cuda | GPUs: 2 | Tesla T4
+[    30.0s][stdout] PREV_OUT_DIRS: ['/kaggle/input/notebooks/minaboktor/05-catdog-seg-gpu'] | MAX_SESSION_MIN: 675.0
+[    35.7s][stdout] 30 breeds (9 cat, 21 dog) | train 4669 (3-fold) | held-out val 1164
+[    35.9s][stdout] 
+[    35.9s][stdout] === Mode: seg ===
+[    39.0s][stdout] [seg:eva02_large:f0] loaded cached fold from /kaggle/input/notebooks/minaboktor/05-catdog-seg-gpu/models (OOF acc 0.9852)
+[    42.0s][stdout] [seg:eva02_large:f1] loaded cached fold from /kaggle/input/notebooks/minaboktor/05-catdog-seg-gpu/models (OOF acc 0.9833)
+[    44.8s][stdout] [seg:eva02_large:f2] loaded cached fold from /kaggle/input/notebooks/minaboktor/05-catdog-seg-gpu/models (OOF acc 0.9801)
+[    45.0s][stdout] [seg:eva02_large] 3-fold CV | T=0.858 | OOF 0.9829 | held-out val restricted 0.9845 (cat 0.9797, dog 0.9866)
+[    49.3s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[    49.3s][stderr] 
+[    49.3s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[   386.5s][stdout] [seg:dinov2_large:f0] LP 1/2 | tr loss 1.4388 | oof acc 0.9602 | 322s
+[   687.6s][stdout] [seg:dinov2_large:f0] LP 2/2 | tr loss 0.6317 | oof acc 0.9666 | 301s
+[  1332.7s][stdout] [seg:dinov2_large:f0] FT 01/10 | tr loss 2.0737 | oof loss 0.1044 acc 0.9653 | 644s
+[  1978.2s][stdout] [seg:dinov2_large:f0] FT 02/10 | tr loss 1.1325 | oof loss 0.1087 acc 0.9698 | 645s
+[  2619.1s][stdout] [seg:dinov2_large:f0] FT 03/10 | tr loss 0.9924 | oof loss 0.1035 acc 0.9698 | 641s
+[  3264.9s][stdout] [seg:dinov2_large:f0] FT 04/10 | tr loss 0.9925 | oof loss 0.0968 acc 0.9724 | 646s
+[  3907.2s][stdout] [seg:dinov2_large:f0] FT 05/10 | tr loss 1.0144 | oof loss 0.1049 acc 0.9685 | 642s
+[  4548.2s][stdout] [seg:dinov2_large:f0] FT 06/10 | tr loss 0.8837 | oof loss 0.1029 acc 0.9717 | 641s
+[  5194.8s][stdout] [seg:dinov2_large:f0] FT 07/10 | tr loss 0.8146 | oof loss 0.1054 acc 0.9711 | 647s
+[  5834.9s][stdout] [seg:dinov2_large:f0] FT 08/10 | tr loss 0.7211 | oof loss 0.1070 acc 0.9705 | 640s
+[  6480.2s][stdout] [seg:dinov2_large:f0] FT 09/10 | tr loss 0.7775 | oof loss 0.1065 acc 0.9711 | 645s
+[  7123.4s][stdout] [seg:dinov2_large:f0] FT 10/10 | tr loss 0.6960 | oof loss 0.1060 acc 0.9724 | 643s
+[  7807.3s][stdout] [seg:dinov2_large:f0] soup=1 | 6-view OOF 0.9724 | held-out val 0.9811
+[  8116.1s][stdout] [seg:dinov2_large:f1] LP 1/2 | tr loss 1.4491 | oof acc 0.9492 | 304s
+[  8419.8s][stdout] [seg:dinov2_large:f1] LP 2/2 | tr loss 0.6222 | oof acc 0.9730 | 303s
+[  9065.7s][stdout] [seg:dinov2_large:f1] FT 01/10 | tr loss 2.0661 | oof loss 0.1164 acc 0.9666 | 646s
+[  9714.0s][stdout] [seg:dinov2_large:f1] FT 02/10 | tr loss 1.1002 | oof loss 0.1014 acc 0.9724 | 648s
+[ 10357.2s][stdout] [seg:dinov2_large:f1] FT 03/10 | tr loss 1.0703 | oof loss 0.1025 acc 0.9704 | 643s
+[ 11004.4s][stdout] [seg:dinov2_large:f1] FT 04/10 | tr loss 0.9866 | oof loss 0.0985 acc 0.9724 | 647s
+[ 11649.1s][stdout] [seg:dinov2_large:f1] FT 05/10 | tr loss 0.9415 | oof loss 0.0968 acc 0.9749 | 645s
+[ 12291.0s][stdout] [seg:dinov2_large:f1] FT 06/10 | tr loss 0.9401 | oof loss 0.0987 acc 0.9749 | 642s
+[ 12939.0s][stdout] [seg:dinov2_large:f1] FT 07/10 | tr loss 0.8432 | oof loss 0.0974 acc 0.9762 | 648s
+[ 13581.7s][stdout] [seg:dinov2_large:f1] FT 08/10 | tr loss 0.7650 | oof loss 0.0991 acc 0.9775 | 643s
+[ 14228.5s][stdout] [seg:dinov2_large:f1] FT 09/10 | tr loss 0.7143 | oof loss 0.1013 acc 0.9775 | 647s
+[ 14873.4s][stdout] [seg:dinov2_large:f1] FT 10/10 | tr loss 0.7438 | oof loss 0.1013 acc 0.9775 | 645s
+[ 15542.3s][stdout] [seg:dinov2_large:f1] soup=2 | 6-view OOF 0.9769 | held-out val 0.9802
+[ 15851.6s][stdout] [seg:dinov2_large:f2] LP 1/2 | tr loss 1.4372 | oof acc 0.9415 | 305s
+[ 16156.0s][stdout] [seg:dinov2_large:f2] LP 2/2 | tr loss 0.6388 | oof acc 0.9608 | 304s
+[ 16805.2s][stdout] [seg:dinov2_large:f2] FT 01/10 | tr loss 2.0426 | oof loss 0.1093 acc 0.9627 | 649s
+[ 17454.4s][stdout] [seg:dinov2_large:f2] FT 02/10 | tr loss 1.1145 | oof loss 0.1091 acc 0.9634 | 649s
+[ 18099.3s][stdout] [seg:dinov2_large:f2] FT 03/10 | tr loss 0.9895 | oof loss 0.0952 acc 0.9698 | 645s
+[ 18748.2s][stdout] [seg:dinov2_large:f2] FT 04/10 | tr loss 1.0229 | oof loss 0.1014 acc 0.9647 | 649s
+[ 19395.0s][stdout] [seg:dinov2_large:f2] FT 05/10 | tr loss 0.9121 | oof loss 0.0988 acc 0.9692 | 647s
+[ 20039.0s][stdout] [seg:dinov2_large:f2] FT 06/10 | tr loss 0.8961 | oof loss 0.0989 acc 0.9737 | 644s
+[ 20687.8s][stdout] [seg:dinov2_large:f2] FT 07/10 | tr loss 0.7833 | oof loss 0.0999 acc 0.9724 | 649s
+[ 21332.1s][stdout] [seg:dinov2_large:f2] FT 08/10 | tr loss 0.7993 | oof loss 0.1015 acc 0.9737 | 644s
+[ 21980.8s][stdout] [seg:dinov2_large:f2] FT 09/10 | tr loss 0.7075 | oof loss 0.1031 acc 0.9749 | 649s
+[ 22626.2s][stdout] [seg:dinov2_large:f2] FT 10/10 | tr loss 0.7461 | oof loss 0.1039 acc 0.9730 | 645s
+[ 23297.1s][stdout] [seg:dinov2_large:f2] soup=1 | 6-view OOF 0.9724 | held-out val 0.9863
+[ 23297.6s][stdout] [seg:dinov2_large] 3-fold CV | T=0.808 | OOF 0.9739 | held-out val restricted 0.9863 (cat 0.9884, dog 0.9853)
+[ 24513.9s][stdout] Saved: /kaggle/working/results/catdog_recognition_seg.json
+[ 24513.9s][stdout] Saved: /kaggle/working/results/catdog_seg_ensemble_preds.pt and /kaggle/working/results/catdog_seg_val_errors.csv
+[ 24513.9s][stdout] Saved: /kaggle/working/results/catdog_seg_session_status.json
+[ 24513.9s][stdout] [seg ENSEMBLE] weights={'eva02_large': 1.0, 'dinov2_large': 0.0} | unrestricted 0.9845 | species-restricted 0.9845 (cat 0.9797, dog 0.9866) | frozen 5-shot 0.9562, all-shot 0.9596, ft-proto 0.9863
+[ 24515.7s][stdout] 
+[ 24515.7s][stdout] [seg] Total validation errors: 18 / 1164
+[ 24515.7s][stdout]   Maine_Coon_238.jpg: true=Maine_Coon -> pred=Ragdoll (conf=0.702)
+[ 24515.7s][stdout]   Ragdoll_136.jpg: true=Ragdoll -> pred=Birman (conf=0.801)
+[ 24515.7s][stdout]   Ragdoll_137.jpg: true=Ragdoll -> pred=Birman (conf=0.740)
+[ 24515.7s][stdout]   Ragdoll_228.jpg: true=Ragdoll -> pred=Birman (conf=0.985)
+[ 24515.7s][stdout]   Ragdoll_245.jpg: true=Ragdoll -> pred=Birman (conf=0.989)
+[ 24515.7s][stdout]   Ragdoll_29.jpg: true=Ragdoll -> pred=Birman (conf=0.987)
+[ 24515.7s][stdout]   Ragdoll_80.jpg: true=Ragdoll -> pred=Maine_Coon (conf=0.490)
+[ 24515.7s][stdout]   american_pit_bull_terrier_2.jpg: true=american_pit_bull_terrier -> pred=staffordshire_bull_terrier (conf=0.994)
+[ 24515.7s][stdout]   american_pit_bull_terrier_94.jpg: true=american_pit_bull_terrier -> pred=staffordshire_bull_terrier (conf=0.682)
+[ 24515.7s][stdout]   basset_hound_182.jpg: true=basset_hound -> pred=shiba_inu (conf=0.526)
+[ 24515.7s][stdout]   chihuahua_146.jpg: true=chihuahua -> pred=miniature_pinscher (conf=0.970)
+[ 24515.7s][stdout]   keeshond_166.jpg: true=keeshond -> pred=shiba_inu (conf=0.633)
+[ 24515.7s][stdout]   leonberger_18.jpg: true=leonberger -> pred=saint_bernard (conf=0.863)
+[ 24515.7s][stdout]   miniature_pinscher_22.jpg: true=miniature_pinscher -> pred=chihuahua (conf=0.989)
+[ 24515.7s][stdout]   samoyed_131.jpg: true=samoyed -> pred=great_pyrenees (conf=0.977)
+[ 24515.7s][stdout]   staffordshire_bull_terrier_34.jpg: true=staffordshire_bull_terrier -> pred=american_pit_bull_terrier (conf=0.697)
+[ 24515.7s][stdout]   staffordshire_bull_terrier_45.jpg: true=staffordshire_bull_terrier -> pred=american_pit_bull_terrier (conf=0.990)
+[ 24515.7s][stdout]   staffordshire_bull_terrier_55.jpg: true=staffordshire_bull_terrier -> pred=american_pit_bull_terrier (conf=0.988)
+[ 24517.4s][stdout] Saved: /kaggle/working/results/catdog_recognition.json
+[ 24517.4s][stdout] Merged modes in final JSON: ['seg']
+[ 24525.1s][stderr] /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+[ 24525.1s][stderr]   cells[i][c] = re.sub('\\\\\|', '|', cell)
+[ 24525.4s][stderr] /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+[ 24525.4s][stderr]   text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[ 24526.4s][stderr] [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[ 24526.5s][stderr] [NbConvertApp] Writing 1676911 bytes to __notebook__.ipynb
+[ 24529.1s][stderr] [NbConvertApp] Converting notebook __notebook__.ipynb to html
+[ 24530.2s][stderr] [NbConvertApp] Support files will be in __results___files/
+[ 24530.2s][stderr] [NbConvertApp] Making directory __results___files
+[ 24530.2s][stderr] [NbConvertApp] Making directory __results___files
+[ 24530.2s][stderr] [NbConvertApp] Making directory __results___files
+[ 24530.2s][stderr] [NbConvertApp] Writing 671036 bytes to __results__.html

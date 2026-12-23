@@ -1,0 +1,71 @@
+Kernel:       minaboktor/05-catdog-seg-gpu (v1)
+Stage:        Stage 3 - Part E: Cat/Dog Breed Recognition (Segmented Input, Part 1)
+Architecture: eva02_large_patch14_448 (3-fold, FFVT + gated spatial attention + Sub-center ArcFace + ASAM + soup)
+Runtime:      593.1 min (9.9 h)
+Hardware:     Kaggle 2x Tesla T4
+Summary:      EVA-02-L 3-fold CV complete: 98.29% OOF / 98.45% species-restricted val (cat 97.97%, dog 98.66%); clean time-guard stop before DINOv2-L.
+================================================================================
+
+[    30.2s][stdout] Data root: /kaggle/input/datasets/minaboktor/cvdatasetfall26
+[    30.2s][stdout] Device: cuda | GPUs: 2 | Tesla T4
+[    30.2s][stdout] PREV_OUT_DIRS: [] | MAX_SESSION_MIN: 675.0
+[    34.4s][stdout] 30 breeds (9 cat, 21 dog) | train 4669 (3-fold) | held-out val 1164
+[    34.6s][stdout] 
+[    34.6s][stdout] === Mode: seg ===
+[    39.1s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[    39.1s][stderr] 
+[    39.1s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[   497.1s][stdout] [seg:eva02_large:f0] LP 1/2 | tr loss 1.3766 | oof acc 0.9705 | 445s
+[   928.6s][stdout] [seg:eva02_large:f0] LP 2/2 | tr loss 0.5970 | oof acc 0.9769 | 431s
+[  1904.9s][stdout] [seg:eva02_large:f0] FT 01/10 | tr loss 0.6142 | oof loss 0.0807 acc 0.9782 | 975s
+[  2889.4s][stdout] [seg:eva02_large:f0] FT 02/10 | tr loss 0.6723 | oof loss 0.0798 acc 0.9794 | 984s
+[  3865.8s][stdout] [seg:eva02_large:f0] FT 03/10 | tr loss 0.6429 | oof loss 0.0824 acc 0.9782 | 976s
+[  4850.2s][stdout] [seg:eva02_large:f0] FT 04/10 | tr loss 0.6376 | oof loss 0.0764 acc 0.9846 | 984s
+[  5828.9s][stdout] [seg:eva02_large:f0] FT 05/10 | tr loss 0.6608 | oof loss 0.0885 acc 0.9814 | 979s
+[  6806.8s][stdout] [seg:eva02_large:f0] FT 06/10 | tr loss 0.6116 | oof loss 0.0890 acc 0.9801 | 978s
+[  7789.4s][stdout] [seg:eva02_large:f0] FT 07/10 | tr loss 0.5959 | oof loss 0.0908 acc 0.9827 | 983s
+[  8766.5s][stdout] [seg:eva02_large:f0] FT 08/10 | tr loss 0.5464 | oof loss 0.0941 acc 0.9852 | 977s
+[  9750.2s][stdout] [seg:eva02_large:f0] FT 09/10 | tr loss 0.5894 | oof loss 0.0939 acc 0.9859 | 984s
+[ 10729.3s][stdout] [seg:eva02_large:f0] FT 10/10 | tr loss 0.5288 | oof loss 0.0933 acc 0.9859 | 979s
+[ 11884.9s][stdout] [seg:eva02_large:f0] soup=2 | 6-view OOF 0.9852 | held-out val 0.9871
+[ 12324.0s][stdout] [seg:eva02_large:f1] LP 1/2 | tr loss 1.3724 | oof acc 0.9537 | 435s
+[ 12759.3s][stdout] [seg:eva02_large:f1] LP 2/2 | tr loss 0.5896 | oof acc 0.9711 | 435s
+[ 13738.0s][stdout] [seg:eva02_large:f1] FT 01/10 | tr loss 0.6696 | oof loss 0.1032 acc 0.9737 | 978s
+[ 14722.9s][stdout] [seg:eva02_large:f1] FT 02/10 | tr loss 0.6538 | oof loss 0.0979 acc 0.9737 | 985s
+[ 15703.7s][stdout] [seg:eva02_large:f1] FT 03/10 | tr loss 0.7028 | oof loss 0.0907 acc 0.9756 | 981s
+[ 16686.2s][stdout] [seg:eva02_large:f1] FT 04/10 | tr loss 0.6158 | oof loss 0.0926 acc 0.9788 | 982s
+[ 17669.0s][stdout] [seg:eva02_large:f1] FT 05/10 | tr loss 0.6122 | oof loss 0.0958 acc 0.9781 | 983s
+[ 18646.0s][stdout] [seg:eva02_large:f1] FT 06/10 | tr loss 0.6669 | oof loss 0.0969 acc 0.9794 | 977s
+[ 19627.7s][stdout] [seg:eva02_large:f1] FT 07/10 | tr loss 0.6348 | oof loss 0.1037 acc 0.9807 | 982s
+[ 20605.9s][stdout] [seg:eva02_large:f1] FT 08/10 | tr loss 0.5674 | oof loss 0.1026 acc 0.9814 | 978s
+[ 21590.2s][stdout] [seg:eva02_large:f1] FT 09/10 | tr loss 0.5274 | oof loss 0.1026 acc 0.9820 | 984s
+[ 22571.2s][stdout] [seg:eva02_large:f1] FT 10/10 | tr loss 0.5516 | oof loss 0.1025 acc 0.9826 | 981s
+[ 23724.6s][stdout] [seg:eva02_large:f1] soup=1 | 6-view OOF 0.9833 | held-out val 0.9863
+[ 24168.5s][stdout] [seg:eva02_large:f2] LP 1/2 | tr loss 1.4146 | oof acc 0.9634 | 439s
+[ 24610.2s][stdout] [seg:eva02_large:f2] LP 2/2 | tr loss 0.6174 | oof acc 0.9743 | 441s
+[ 25595.9s][stdout] [seg:eva02_large:f2] FT 01/10 | tr loss 0.6436 | oof loss 0.0994 acc 0.9730 | 985s
+[ 26581.4s][stdout] [seg:eva02_large:f2] FT 02/10 | tr loss 0.6602 | oof loss 0.0997 acc 0.9743 | 986s
+[ 27557.7s][stdout] [seg:eva02_large:f2] FT 03/10 | tr loss 0.6272 | oof loss 0.1052 acc 0.9762 | 976s
+[ 28541.7s][stdout] [seg:eva02_large:f2] FT 04/10 | tr loss 0.6342 | oof loss 0.1087 acc 0.9781 | 984s
+[ 29518.8s][stdout] [seg:eva02_large:f2] FT 05/10 | tr loss 0.6187 | oof loss 0.1085 acc 0.9762 | 977s
+[ 30495.0s][stdout] [seg:eva02_large:f2] FT 06/10 | tr loss 0.5793 | oof loss 0.1176 acc 0.9775 | 976s
+[ 31481.9s][stdout] [seg:eva02_large:f2] FT 07/10 | tr loss 0.5977 | oof loss 0.1236 acc 0.9762 | 987s
+[ 32457.9s][stdout] [seg:eva02_large:f2] FT 08/10 | tr loss 0.6059 | oof loss 0.1233 acc 0.9756 | 976s
+[ 33438.7s][stdout] [seg:eva02_large:f2] FT 09/10 | tr loss 0.5138 | oof loss 0.1262 acc 0.9769 | 981s
+[ 34417.4s][stdout] [seg:eva02_large:f2] FT 10/10 | tr loss 0.5637 | oof loss 0.1265 acc 0.9769 | 979s
+[ 35573.2s][stdout] [seg:eva02_large:f2] soup=2 | 6-view OOF 0.9801 | held-out val 0.9854
+[ 35573.4s][stdout] [seg:eva02_large] 3-fold CV | T=0.858 | OOF 0.9829 | held-out val restricted 0.9845 (cat 0.9797, dog 0.9866)
+[ 35573.4s][stdout] [TIME GUARD] Stopping cleanly before seg:dinov2_large:f0 | elapsed=592.4m / max=675.0m (remaining=82.6m < est_fold=150.0m)
+[ 35573.4s][stdout] Saved: /kaggle/working/results/catdog_seg_session_status.json
+[ 35573.4s][stdout] [seg] Partial session complete. Completed: ['eva02_large:f0', 'eva02_large:f1', 'eva02_large:f2'] | Pending: ['dinov2_large:f0', 'dinov2_large:f1', 'dinov2_large:f2']. Attach this kernel's output to the next Kaggle session and re-run — completed folds will load from cache automatically.
+[ 35573.4s][stdout] Partial session — skipping summary table and training curves until all folds finish.
+[ 35573.5s][stdout] Partial session — skipping confusion matrices and prediction plots until all folds finish.
+[ 35573.5s][stdout] Partial session finished cleanly at 592.4m. Skipping final catdog_recognition.json until all folds finish.
+[ 35580.8s][stderr] /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+[ 35580.8s][stderr]   cells[i][c] = re.sub('\\\\\|', '|', cell)
+[ 35581.0s][stderr] /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+[ 35581.0s][stderr]   text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[ 35581.8s][stderr] [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[ 35581.9s][stderr] [NbConvertApp] Writing 109801 bytes to __notebook__.ipynb
+[ 35584.4s][stderr] [NbConvertApp] Converting notebook __notebook__.ipynb to html
+[ 35585.2s][stderr] [NbConvertApp] Writing 648552 bytes to __results__.html

@@ -1,0 +1,4 @@
+bird
+Yellow_bellied_Flycatcher
+detection_based: Yellow_bellied_Flycatcher
+segmentation_based: Yellow_bellied_Flycatcher

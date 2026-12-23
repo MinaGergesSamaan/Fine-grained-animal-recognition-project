@@ -1,0 +1,117 @@
+Kernel:       minagergessamaan/vision-5 (v1 archive)
+Stage:        Stage 3 - Part E: Cat/Dog Breed Recognition (v1 Pretrained Baseline)
+Architecture: vit_base_patch14_dinov2.lvd142m (pretrained, 10 epochs, 224px)
+Runtime:      31.3 min
+Hardware:     Kaggle 2x Tesla T4
+Summary:      v1 baseline: 30 breeds orig 98.3% / seg 98.0% (97.9% with predicted masks).
+================================================================================
+
+[    17.7s][stdout] Kaggle=True  Colab=False  smoke_test=False
+[    17.7s][stdout] Dataset root : /kaggle/input/datasets/minagergessamaan/vision-dataset
+[    17.7s][stdout] Outputs      : /kaggle/working
+[    17.7s][stdout] Torch 2.11.0+cu130 | device: cuda | GPU: Tesla T4 x2
+[    44.8s][stdout] split    train   val
+[    44.8s][stdout] species             
+[    44.8s][stdout] bird      9129  2302
+[    44.8s][stdout] cat       1369   345
+[    44.8s][stdout] dog       3300   819
+[    56.0s][stdout] 30 breeds (9 cat, 21 dog) | train 4669 | val 1164
+[    56.2s][stdout] ========================================================================================== 
+[    56.2s][stdout] Input: orig
+[    56.2s][stdout] ==========================================================================================
+[    57.7s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[    57.7s][stderr] 
+[    57.7s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[    71.9s][stdout]   [orig] epoch 1 step 0/97 loss 3.9005
+[   122.1s][stdout]   [orig] epoch 1 step 50/97 loss 0.9567
+[   197.3s][stdout] [orig] epoch 1/10 | train loss 1.5022 acc 0.7365 | val loss 0.2634 acc 0.9433 | 136s
+[   197.5s][stdout]   saved best model (val acc 0.9433)
+[   199.3s][stdout]   [orig] epoch 2 step 0/97 loss 0.8607
+[   222.9s][stdout]   [orig] epoch 2 step 50/97 loss 0.7666
+[   254.2s][stdout] [orig] epoch 2/10 | train loss 0.7960 acc 0.9626 | val loss 0.2287 acc 0.9725 | 57s
+[   254.6s][stdout]   saved best model (val acc 0.9725)
+[   256.3s][stdout]   [orig] epoch 3 step 0/97 loss 0.7270
+[   280.4s][stdout]   [orig] epoch 3 step 50/97 loss 0.7070
+[   311.5s][stdout] [orig] epoch 3/10 | train loss 0.7297 acc 0.9835 | val loss 0.2302 acc 0.9665 | 57s
+[   313.1s][stdout]   [orig] epoch 4 step 0/97 loss 0.8253
+[   336.5s][stdout]   [orig] epoch 4 step 50/97 loss 0.6829
+[   367.7s][stdout] [orig] epoch 4/10 | train loss 0.6977 acc 0.9948 | val loss 0.2079 acc 0.9742 | 56s
+[   368.0s][stdout]   saved best model (val acc 0.9742)
+[   369.7s][stdout]   [orig] epoch 5 step 0/97 loss 0.6828
+[   393.3s][stdout]   [orig] epoch 5 step 50/97 loss 0.6726
+[   424.4s][stdout] [orig] epoch 5/10 | train loss 0.6748 acc 0.9987 | val loss 0.2175 acc 0.9751 | 56s
+[   424.7s][stdout]   saved best model (val acc 0.9751)
+[   426.5s][stdout]   [orig] epoch 6 step 0/97 loss 0.6727
+[   449.8s][stdout]   [orig] epoch 6 step 50/97 loss 0.6650
+[   480.4s][stdout] [orig] epoch 6/10 | train loss 0.6652 acc 0.9996 | val loss 0.2058 acc 0.9777 | 56s
+[   480.8s][stdout]   saved best model (val acc 0.9777)
+[   482.6s][stdout]   [orig] epoch 7 step 0/97 loss 0.6591
+[   506.3s][stdout]   [orig] epoch 7 step 50/97 loss 0.6573
+[   537.2s][stdout] [orig] epoch 7/10 | train loss 0.6616 acc 0.9998 | val loss 0.1994 acc 0.9828 | 56s
+[   537.6s][stdout]   saved best model (val acc 0.9828)
+[   539.3s][stdout]   [orig] epoch 8 step 0/97 loss 0.6696
+[   563.0s][stdout]   [orig] epoch 8 step 50/97 loss 0.6562
+[   593.5s][stdout] [orig] epoch 8/10 | train loss 0.6582 acc 1.0000 | val loss 0.2040 acc 0.9828 | 56s
+[   595.2s][stdout]   [orig] epoch 9 step 0/97 loss 0.6553
+[   618.3s][stdout]   [orig] epoch 9 step 50/97 loss 0.6546
+[   649.0s][stdout] [orig] epoch 9/10 | train loss 0.6579 acc 0.9998 | val loss 0.2066 acc 0.9811 | 55s
+[   650.7s][stdout]   [orig] epoch 10 step 0/97 loss 0.6535
+[   674.1s][stdout]   [orig] epoch 10 step 50/97 loss 0.6574
+[   705.0s][stdout] [orig] epoch 10/10 | train loss 0.6568 acc 1.0000 | val loss 0.2076 acc 0.9811 | 56s
+[   850.6s][stdout] [orig] val acc 0.9828 | species-restricted 0.9828 (cats 0.9768, dogs 0.9853) | few-shot frozen 5-shot 0.9046, all-shot 0.9553, fine-tuned prototypes 0.9734
+[   850.6s][stdout] ========================================================================================== 
+[   850.6s][stdout] Input: seg
+[   850.6s][stdout] ==========================================================================================
+[   857.9s][stdout]   [seg] epoch 1 step 0/97 loss 3.8488
+[   915.9s][stdout]   [seg] epoch 1 step 50/97 loss 1.0064
+[   998.5s][stdout] [seg] epoch 1/10 | train loss 1.5256 acc 0.7285 | val loss 0.2961 acc 0.9433 | 146s
+[   998.8s][stdout]   saved best model (val acc 0.9433)
+[  1000.8s][stdout]   [seg] epoch 2 step 0/97 loss 0.9170
+[  1030.0s][stdout]   [seg] epoch 2 step 50/97 loss 0.8013
+[  1066.5s][stdout] [seg] epoch 2/10 | train loss 0.8178 acc 0.9536 | val loss 0.2399 acc 0.9519 | 68s
+[  1066.9s][stdout]   saved best model (val acc 0.9519)
+[  1069.1s][stdout]   [seg] epoch 3 step 0/97 loss 0.7475
+[  1098.6s][stdout]   [seg] epoch 3 step 50/97 loss 0.7182
+[  1135.6s][stdout] [seg] epoch 3/10 | train loss 0.7478 acc 0.9796 | val loss 0.2427 acc 0.9674 | 69s
+[  1136.0s][stdout]   saved best model (val acc 0.9674)
+[  1138.0s][stdout]   [seg] epoch 4 step 0/97 loss 0.7827
+[  1167.1s][stdout]   [seg] epoch 4 step 50/97 loss 0.6935
+[  1204.0s][stdout] [seg] epoch 4/10 | train loss 0.7150 acc 0.9890 | val loss 0.2258 acc 0.9699 | 68s
+[  1204.4s][stdout]   saved best model (val acc 0.9699)
+[  1206.5s][stdout]   [seg] epoch 5 step 0/97 loss 0.6832
+[  1236.1s][stdout]   [seg] epoch 5 step 50/97 loss 0.7339
+[  1273.1s][stdout] [seg] epoch 5/10 | train loss 0.6834 acc 0.9968 | val loss 0.2117 acc 0.9777 | 69s
+[  1273.5s][stdout]   saved best model (val acc 0.9777)
+[  1275.8s][stdout]   [seg] epoch 6 step 0/97 loss 0.6683
+[  1305.2s][stdout]   [seg] epoch 6 step 50/97 loss 0.6640
+[  1341.8s][stdout] [seg] epoch 6/10 | train loss 0.6720 acc 0.9974 | val loss 0.2181 acc 0.9725 | 68s
+[  1344.0s][stdout]   [seg] epoch 7 step 0/97 loss 0.6626
+[  1373.1s][stdout]   [seg] epoch 7 step 50/97 loss 0.6578
+[  1410.4s][stdout] [seg] epoch 7/10 | train loss 0.6659 acc 0.9983 | val loss 0.2083 acc 0.9777 | 69s
+[  1412.5s][stdout]   [seg] epoch 8 step 0/97 loss 0.6589
+[  1441.4s][stdout]   [seg] epoch 8 step 50/97 loss 0.6579
+[  1477.8s][stdout] [seg] epoch 8/10 | train loss 0.6634 acc 0.9981 | val loss 0.2138 acc 0.9794 | 67s
+[  1478.2s][stdout]   saved best model (val acc 0.9794)
+[  1480.4s][stdout]   [seg] epoch 9 step 0/97 loss 0.6577
+[  1509.4s][stdout]   [seg] epoch 9 step 50/97 loss 0.6567
+[  1545.9s][stdout] [seg] epoch 9/10 | train loss 0.6618 acc 0.9985 | val loss 0.2159 acc 0.9785 | 68s
+[  1548.1s][stdout]   [seg] epoch 10 step 0/97 loss 0.6553
+[  1576.9s][stdout]   [seg] epoch 10 step 50/97 loss 0.6557
+[  1612.9s][stdout] [seg] epoch 10/10 | train loss 0.6608 acc 0.9983 | val loss 0.2163 acc 0.9785 | 67s
+[  1765.5s][stdout] [seg] val acc 0.9794 | species-restricted 0.9802 (cats 0.9710, dogs 0.9841) | few-shot frozen 5-shot 0.8797, all-shot 0.9399, fine-tuned prototypes 0.9691
+[  1869.2s][stdout] seg model + predicted masks: validation accuracy 0.9794
+[  1869.3s][stdout] saved /kaggle/working/results/catdog_recognition.json
+[  1875.2s][stderr] /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+[  1875.2s][stderr]   cells[i][c] = re.sub('\\\\\|', '|', cell)
+[  1875.4s][stderr] /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+[  1875.4s][stderr]   text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[  1876.1s][stderr] [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[  1876.3s][stderr] [NbConvertApp] Writing 3376289 bytes to __notebook__.ipynb
+[  1878.9s][stderr] [NbConvertApp] Converting notebook __notebook__.ipynb to html
+[  1879.6s][stderr] [NbConvertApp] Support files will be in __results___files/
+[  1879.6s][stderr] [NbConvertApp] Making directory __results___files
+[  1879.6s][stderr] [NbConvertApp] Making directory __results___files
+[  1879.6s][stderr] [NbConvertApp] Making directory __results___files
+[  1879.6s][stderr] [NbConvertApp] Making directory __results___files
+[  1879.6s][stderr] [NbConvertApp] Making directory __results___files
+[  1879.6s][stderr] [NbConvertApp] Writing 493280 bytes to __results__.html

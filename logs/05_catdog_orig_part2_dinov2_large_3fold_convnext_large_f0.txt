@@ -1,0 +1,134 @@
+Kernel:       minaboktor/05-catdog-recognition-part-2 (v2)
+Stage:        Stage 3 - Part E: Cat/Dog Breed Recognition (Original Input, Part 2)
+Architecture: Cached eva02_large + vit_large_patch14_reg4_dinov2 (3-fold) + convnext_large_mlp (f0)
+Runtime:      658.5 min (11.0 h)
+Hardware:     Kaggle 2x Tesla T4
+Summary:      DINOv2-L 3-fold CV complete: 97.60% OOF / 98.54% species-restricted val (cat 98.55%, dog 98.53%); ConvNeXt-L f0 reached 97.30% OOF before kernel died.
+================================================================================
+
+[    26.4s][stdout] Data root: /kaggle/input/datasets/minaboktor/cvdatasetfall26
+[    26.4s][stdout] Device: cuda | GPUs: 2 | Tesla T4
+[    30.1s][stdout] 30 breeds (9 cat, 21 dog) | train 4669 (3-fold) | held-out val 1164
+[    30.3s][stdout] 
+[    30.3s][stdout] === Mode: orig ===
+[    31.7s][stdout] [orig:eva02_large:f0] loaded cached fold from /kaggle/input/catdog-orig-eva02-cache/models (OOF acc 0.9839)
+[    32.2s][stdout] [orig:eva02_large:f1] loaded cached fold from /kaggle/input/catdog-orig-eva02-cache/models (OOF acc 0.9846)
+[    32.7s][stdout] [orig:eva02_large:f2] loaded cached fold from /kaggle/input/catdog-orig-eva02-cache/models (OOF acc 0.9814)
+[    33.0s][stdout] [orig:eva02_large] 3-fold CV | T=0.836 | OOF 0.9833 | held-out val restricted 0.9863 (cat 0.9826, dog 0.9878)
+[    37.7s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[    37.7s][stderr] 
+[    37.7s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[   365.2s][stdout] [orig:dinov2_large:f0] LP 1/2 | tr loss 1.4628 | oof acc 0.9647 | 315s
+[   673.7s][stdout] [orig:dinov2_large:f0] LP 2/2 | tr loss 0.6326 | oof acc 0.9692 | 308s
+[  1359.2s][stdout] [orig:dinov2_large:f0] FT 01/10 | tr loss 2.0035 | oof loss 0.1042 acc 0.9653 | 684s
+[  2047.1s][stdout] [orig:dinov2_large:f0] FT 02/10 | tr loss 1.1165 | oof loss 0.1085 acc 0.9640 | 688s
+[  2729.8s][stdout] [orig:dinov2_large:f0] FT 03/10 | tr loss 1.0293 | oof loss 0.0970 acc 0.9692 | 683s
+[  3416.8s][stdout] [orig:dinov2_large:f0] FT 04/10 | tr loss 0.9873 | oof loss 0.0993 acc 0.9672 | 687s
+[  4100.1s][stdout] [orig:dinov2_large:f0] FT 05/10 | tr loss 1.0204 | oof loss 0.1030 acc 0.9692 | 683s
+[  4781.0s][stdout] [orig:dinov2_large:f0] FT 06/10 | tr loss 0.8747 | oof loss 0.1025 acc 0.9705 | 681s
+[  5466.2s][stdout] [orig:dinov2_large:f0] FT 07/10 | tr loss 0.7988 | oof loss 0.1023 acc 0.9730 | 685s
+[  6147.0s][stdout] [orig:dinov2_large:f0] FT 08/10 | tr loss 0.7103 | oof loss 0.1045 acc 0.9750 | 681s
+[  6831.6s][stdout] [orig:dinov2_large:f0] FT 09/10 | tr loss 0.7570 | oof loss 0.1042 acc 0.9724 | 685s
+[  7512.7s][stdout] [orig:dinov2_large:f0] FT 10/10 | tr loss 0.7030 | oof loss 0.1050 acc 0.9711 | 681s
+[  8218.1s][stdout] [orig:dinov2_large:f0] soup=1 | 6-view OOF 0.9730 | held-out val 0.9794
+[  8535.2s][stdout] [orig:dinov2_large:f1] LP 1/2 | tr loss 1.4714 | oof acc 0.9589 | 312s
+[  8846.0s][stdout] [orig:dinov2_large:f1] LP 2/2 | tr loss 0.6020 | oof acc 0.9730 | 311s
+[  9534.4s][stdout] [orig:dinov2_large:f1] FT 01/10 | tr loss 2.0718 | oof loss 0.1013 acc 0.9730 | 687s
+[ 10224.0s][stdout] [orig:dinov2_large:f1] FT 02/10 | tr loss 1.1307 | oof loss 0.1077 acc 0.9653 | 690s
+[ 10908.4s][stdout] [orig:dinov2_large:f1] FT 03/10 | tr loss 1.0308 | oof loss 0.0970 acc 0.9711 | 684s
+[ 11597.2s][stdout] [orig:dinov2_large:f1] FT 04/10 | tr loss 0.9252 | oof loss 0.0919 acc 0.9756 | 689s
+[ 12281.2s][stdout] [orig:dinov2_large:f1] FT 05/10 | tr loss 0.9516 | oof loss 0.0910 acc 0.9737 | 684s
+[ 12963.7s][stdout] [orig:dinov2_large:f1] FT 06/10 | tr loss 0.9427 | oof loss 0.0876 acc 0.9788 | 683s
+[ 13651.0s][stdout] [orig:dinov2_large:f1] FT 07/10 | tr loss 0.8206 | oof loss 0.0910 acc 0.9756 | 687s
+[ 14333.5s][stdout] [orig:dinov2_large:f1] FT 08/10 | tr loss 0.7590 | oof loss 0.0925 acc 0.9743 | 682s
+[ 15020.0s][stdout] [orig:dinov2_large:f1] FT 09/10 | tr loss 0.7172 | oof loss 0.0916 acc 0.9762 | 686s
+[ 15704.0s][stdout] [orig:dinov2_large:f1] FT 10/10 | tr loss 0.7369 | oof loss 0.0923 acc 0.9762 | 684s
+[ 16411.4s][stdout] [orig:dinov2_large:f1] soup=3 | 6-view OOF 0.9801 | held-out val 0.9837
+[ 16730.6s][stdout] [orig:dinov2_large:f2] LP 1/2 | tr loss 1.4994 | oof acc 0.9287 | 313s
+[ 17042.7s][stdout] [orig:dinov2_large:f2] LP 2/2 | tr loss 0.6641 | oof acc 0.9653 | 312s
+[ 17731.9s][stdout] [orig:dinov2_large:f2] FT 01/10 | tr loss 2.0371 | oof loss 0.1076 acc 0.9647 | 688s
+[ 18421.8s][stdout] [orig:dinov2_large:f2] FT 02/10 | tr loss 1.1285 | oof loss 0.1147 acc 0.9634 | 690s
+[ 19107.3s][stdout] [orig:dinov2_large:f2] FT 03/10 | tr loss 0.9861 | oof loss 0.1099 acc 0.9653 | 685s
+[ 19797.1s][stdout] [orig:dinov2_large:f2] FT 04/10 | tr loss 0.9962 | oof loss 0.1012 acc 0.9717 | 690s
+[ 20481.7s][stdout] [orig:dinov2_large:f2] FT 05/10 | tr loss 0.8804 | oof loss 0.0993 acc 0.9711 | 685s
+[ 21164.3s][stdout] [orig:dinov2_large:f2] FT 06/10 | tr loss 0.8667 | oof loss 0.0992 acc 0.9756 | 683s
+[ 21852.4s][stdout] [orig:dinov2_large:f2] FT 07/10 | tr loss 0.7768 | oof loss 0.1010 acc 0.9737 | 688s
+[ 22533.5s][stdout] [orig:dinov2_large:f2] FT 08/10 | tr loss 0.7431 | oof loss 0.1010 acc 0.9743 | 681s
+[ 23220.3s][stdout] [orig:dinov2_large:f2] FT 09/10 | tr loss 0.6975 | oof loss 0.1025 acc 0.9743 | 687s
+[ 23903.9s][stdout] [orig:dinov2_large:f2] FT 10/10 | tr loss 0.7310 | oof loss 0.1038 acc 0.9737 | 684s
+[ 24615.3s][stdout] [orig:dinov2_large:f2] soup=1 | 6-view OOF 0.9749 | held-out val 0.9863
+[ 24616.4s][stdout] [orig:dinov2_large] 3-fold CV | T=0.821 | OOF 0.9760 | held-out val restricted 0.9854 (cat 0.9855, dog 0.9853)
+[ 25504.8s][stdout] [orig:convnext_large:f0] LP 1/2 | tr loss 1.5146 | oof acc 0.9653 | 873s
+[ 26374.7s][stdout] [orig:convnext_large:f0] LP 2/2 | tr loss 0.6722 | oof acc 0.9717 | 870s
+[ 27509.4s][stdout] [orig:convnext_large:f0] FT 01/10 | tr loss 0.8986 | oof loss 0.1287 acc 0.9698 | 1133s
+[ 28628.5s][stdout] [orig:convnext_large:f0] FT 02/10 | tr loss 0.9160 | oof loss 0.1258 acc 0.9615 | 1119s
+[ 29748.3s][stdout] [orig:convnext_large:f0] FT 03/10 | tr loss 0.9067 | oof loss 0.1197 acc 0.9679 | 1120s
+[ 30865.0s][stdout] [orig:convnext_large:f0] FT 04/10 | tr loss 0.8710 | oof loss 0.1251 acc 0.9627 | 1117s
+[ 31988.2s][stdout] [orig:convnext_large:f0] FT 05/10 | tr loss 0.9147 | oof loss 0.1264 acc 0.9672 | 1123s
+[ 33102.5s][stdout] [orig:convnext_large:f0] FT 06/10 | tr loss 0.6787 | oof loss 0.1291 acc 0.9692 | 1114s
+[ 34219.1s][stdout] [orig:convnext_large:f0] FT 07/10 | tr loss 0.6187 | oof loss 0.1310 acc 0.9724 | 1117s
+[ 35339.0s][stdout] [orig:convnext_large:f0] FT 08/10 | tr loss 0.6353 | oof loss 0.1319 acc 0.9705 | 1120s
+[ 36450.7s][stdout] [orig:convnext_large:f0] FT 09/10 | tr loss 0.5714 | oof loss 0.1344 acc 0.9724 | 1112s
+[ 37574.6s][stdout] [orig:convnext_large:f0] FT 10/10 | tr loss 0.6244 | oof loss 0.1370 acc 0.9730 | 1124s
+[ 39502.4s][stderr] Kernel died while waiting for execute reply.
+[ 39502.5s][stderr] Traceback (most recent call last):
+[ 39502.5s][stderr]   File "/usr/local/lib/python3.13/dist-packages/nbclient/client.py", line 949, in async_execute_cell
+[ 39502.5s][stderr]     exec_reply = await self.task_poll_for_reply
+[ 39502.5s][stderr]                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ 39502.5s][stderr]   File "/usr/local/lib/python3.13/dist-packages/nbclient/client.py", line 730, in _async_poll_for_reply
+[ 39502.5s][stderr]     msg = await ensure_async(self.kc.shell_channel.get_msg(timeout=new_timeout))
+[ 39502.5s][stderr]           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ 39502.5s][stderr]   File "/usr/local/lib/python3.13/dist-packages/nbclient/util.py", line 96, in ensure_async
+[ 39502.5s][stderr]     result = await obj
+[ 39502.5s][stderr]              ^^^^^^^^^
+[ 39502.5s][stderr]   File "/usr/local/lib/python3.13/dist-packages/jupyter_client/channels.py", line 224, in get_msg
+[ 39502.5s][stderr]     ready = await self.socket.poll(timeout)
+[ 39502.5s][stderr]             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ 39502.5s][stderr] asyncio.exceptions.CancelledError
+[ 39502.5s][stderr] 
+[ 39502.5s][stderr] During handling of the above exception, another exception occurred:
+[ 39502.5s][stderr] 
+[ 39502.5s][stderr] Traceback (most recent call last):
+[ 39502.5s][stderr]   File "<string>", line 1, in <module>
+[ 39502.5s][stderr]     import sys;import papermill as pm;pm.execute_notebook("__notebook__.ipynb","__notebook__.ipynb",progress_bar=False,log_output=True,stdout_file=sys.stdout,stderr_file=sys.stderr,allow_errors=False,timeout=43200)
+[ 39502.5s][stderr]                                       ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ 39502.5s][stderr]   File "/usr/local/lib/python3.13/dist-packages/papermill/execute.py", line 116, in execute_notebook
+[ 39502.5s][stderr]     nb = papermill_engines.execute_notebook_with_engine(
+[ 39502.5s][stderr]         engine_name,
+[ 39502.5s][stderr]     ...<9 lines>...
+[ 39502.5s][stderr]         **engine_kwargs,
+[ 39502.5s][stderr]     )
+[ 39502.5s][stderr]   File "/usr/local/lib/python3.13/dist-packages/papermill/engines.py", line 49, in execute_notebook_with_engine
+[ 39502.5s][stderr]     return self.get_engine(engine_name).execute_notebook(nb, kernel_name, **kwargs)
+[ 39502.5s][stderr]            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ 39502.5s][stderr]   File "/usr/local/lib/python3.13/dist-packages/papermill/engines.py", line 371, in execute_notebook
+[ 39502.5s][stderr]     cls.execute_managed_notebook(nb_man, kernel_name, log_output=log_output, **kwargs)
+[ 39502.5s][stderr]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[ 39502.5s][stderr]   File "/usr/local/lib/python3.13/dist-packages/papermill/engines.py", line 443, in execute_managed_notebook
+[ 39502.5s][stderr]     return PapermillNotebookClient(nb_man, **final_kwargs).execute()
+[ 39502.5s][stderr]            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+[ 39502.5s][stderr]   File "/usr/local/lib/python3.13/dist-packages/papermill/clientwrap.py", line 45, in execute
+[ 39502.5s][stderr]     self.papermill_execute_cells()
+[ 39502.5s][stderr]     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+[ 39502.5s][stderr]   File "/usr/local/lib/python3.13/dist-packages/papermill/clientwrap.py", line 72, in papermill_execute_cells
+[ 39502.5s][stderr]     self.execute_cell(cell, index)
+[ 39502.5s][stderr]     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+[ 39502.5s][stderr]   File "/usr/local/lib/python3.13/dist-packages/nbclient/util.py", line 84, in wrapped
+[ 39502.5s][stderr]     return just_run(coro(*args, **kwargs))
+[ 39502.5s][stderr]   File "/usr/local/lib/python3.13/dist-packages/nbclient/util.py", line 62, in just_run
+[ 39502.5s][stderr]     return loop.run_until_complete(coro)
+[ 39502.5s][stderr]            ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+[ 39502.5s][stderr]   File "/usr/lib/python3.13/asyncio/base_events.py", line 726, in run_until_complete
+[ 39502.5s][stderr]     return future.result()
+[ 39502.5s][stderr]            ~~~~~~~~~~~~~^^
+[ 39502.5s][stderr]   File "/usr/local/lib/python3.13/dist-packages/nbclient/client.py", line 953, in async_execute_cell
+[ 39502.5s][stderr]     raise DeadKernelError("Kernel died")
+[ 39502.5s][stderr] nbclient.exceptions.DeadKernelError: Kernel died
+[ 39506.5s][stderr] /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+[ 39506.5s][stderr]   cells[i][c] = re.sub('\\\\\|', '|', cell)
+[ 39506.7s][stderr] /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+[ 39506.7s][stderr]   text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[ 39508.1s][stderr] [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[ 39508.2s][stderr] [NbConvertApp] Writing 79815 bytes to __notebook__.ipynb
+[ 39510.7s][stderr] [NbConvertApp] Converting notebook __notebook__.ipynb to html
+[ 39511.1s][stderr] [NbConvertApp] Writing 602175 bytes to __results__.html

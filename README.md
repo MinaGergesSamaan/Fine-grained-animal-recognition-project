@@ -1,110 +1,156 @@
-# Fine-grained Animal Recognition Project
+# Fine-grained Animal Recognition
 
-Computer Vision course project (Fall 2026). The system takes an image, recognises whether it shows a **cat, dog or bird**,
-then recognises the **fine-grained subclass**: one of 195 bird species, 9 cat breeds or 21 dog breeds.
-It also matches **new, unseen bird species** to a reference image with few-shot learning.
-
-> **Status: v1 (first complete trial).** Every part of the project description is implemented and trained, and the
-> results below are measured on held-out validation images. A v2 with accuracy upgrades is in progress.
+Computer Vision Fall 2026 project. Given an image, the system predicts the parent class (**bird**, **cat**, or **dog**) and then narrows it down to the exact subclass: **195 bird species**, **9 cat breeds**, or **21 dog breeds**. It also includes an open-set matching script that compares an anchor bird image against unseen species not seen during training.
 
 ---
 
-## How the system works
+## Pipeline Overview
 
 ```mermaid
 flowchart LR
     A[Input image] --> B[Stage 1<br/>bird / cat / dog<br/>ConvNeXt-Tiny]
-    A --> S[Segmentation<br/>background / bird / cat / dog<br/>SegFormer-B2]
-    B -->|bird| D[Bird detection<br/>YOLO11-s]
-    D --> C1[Crop of the detected bird]
+    A --> S[Stage 2 Segmentation<br/>bg / bird / cat / dog<br/>SegFormer-B2]
+    B -->|bird| D[Stage 2 Detection<br/>YOLO11-s]
+    D --> C1[Cropped bird]
     S --> C2[Segmented bird<br/>black background]
-    C1 --> F1[Few-shot model<br/>DINOv2 ViT-B + prototypes]
-    C2 --> F2[Few-shot model<br/>DINOv2 ViT-B + prototypes]
-    F1 --> R[Bird species<br/>fused prediction]
+    C1 --> F1[Stage 3 Bird Model<br/>SE-ResNet-50 from scratch<br/>Gen 1 + Gen 2]
+    C2 --> F2[Stage 3 Bird Model<br/>SE-ResNet-50 from scratch<br/>Gen 1 + Gen 2]
+    F1 --> R[Bird species]
     F2 --> R
     B -->|cat / dog| C3[Segmented animal<br/>black background]
     S --> C3
-    C3 --> G[Breed classifier<br/>DINOv2 ViT-B]
+    C3 --> G[Stage 3 Breed Ensemble<br/>3-fold EVA-02-L + DINOv2-L]
     G --> Q[Cat / dog breed]
 ```
 
-For every test image the pipeline writes `<image>.txt` (line 1: `cat` / `dog` / `bird`, line 2: subclass),
-the segmentation mask `<image>_segmentation.png`, and for birds the detection `<image>_detection.jpg`.
-See [`examples/pipeline/`](examples/pipeline).
+Every run of the integrated test script writes a `<image>.txt` file (line 1: `bird` / `cat` / `dog`, line 2: subclass), the 4-class segmentation mask `<image>_segmentation.png`, and for birds the bounding-box overlay `<image>_detection.jpg`. Sample outputs from every stage are in [`examples/`](examples).
 
 ---
 
-## Results (v1, validation split: 20 % of every subclass, never used for training)
+## Dataset & Pre-Training Audit
 
-| Part | Model | Result |
-|---|---|---|
-| A. Stage 1: bird / cat / dog | ConvNeXt-Tiny (ImageNet-22k) | **99.97 %** accuracy (1 error in 3,466 images) |
-| B. 4-class segmentation | SegFormer-B2 (ADE20K) | **94.1 % mIoU**, 98.3 % pixel accuracy, 97.0 % mean Dice |
-| C. Bird detection | YOLO11-s (COCO) | **99.4 % mAP@0.5**, 92.2 % mAP@0.5:0.95, mean IoU 94.1 % |
-| D. Bird species, detected-bird input | DINOv2 ViT-B/14 + prototypical / ArcFace training | **92.4 %** (195-way), top-5 97.9 % |
-| D. Bird species, segmented-bird input | same | **90.7 %** (195-way), top-5 97.7 % |
-| D. Few-shot on 48 *unseen* bird species | same, trained without these species | 5-way 1-shot **95.8 %**, 5-way 5-shot **98.7 %** |
-| E. Cat / dog breeds, original input | DINOv2 ViT-B/14 fine-tuned | **98.3 %** (30 breeds) |
-| E. Cat / dog breeds, segmented input | same | **98.0 %** (97.9 % with predicted masks) |
+All models share the same stratified **80 / 20 train / validation split** (fixed seed) across **17,264 images** and **225 subclasses**:
 
-**Full pipeline** (06), using *predicted* boxes and masks on all 3,466 validation images:
+| Group | Subclasses | Train | Val | Total |
+|---|---:|---:|---:|---:|
+| Bird | 195 | 9,129 | 2,302 | 11,431 |
+| Cat | 9 | 1,369 | 345 | 1,714 |
+| Dog | 21 | 3,300 | 819 | 4,119 |
+| **Total** | **225** | **13,798** | **3,466** | **17,264** |
 
-| | Accuracy |
-|---|---|
-| Stage 1 (bird / cat / dog) | 99.97 % |
-| Class **and** subclass both correct | **94.3 %** |
-| Birds: detection / segmentation / fused | 92.5 % / 90.0 % / 92.5 % |
-| Cats / dogs (segmented input) | 96.5 % / 98.3 % |
-| Time per image (Kaggle T4) | 0.27 s |
+We ran a dataset audit on Kaggle ([`analysis/analysis.ipynb`](analysis/analysis.ipynb), log in [`logs/00b_dataset_audit_multi_backbone_logme_cka.txt`](logs/00b_dataset_audit_multi_backbone_logme_cka.txt), 34.7 min on a T4). A few things that mattered:
 
-**Unseen-bird matching** (07): anchor vs. 5 images of unseen species, answering the matching species or "no match".
-The decision is correct in **88.6 %** of trials: 95.8 % right species when it is present, 89.3 % correct "no match" when absent.
-The threshold was calibrated on different unseen species than it was tested on. The hardest case is very similar species,
-for example Fox Sparrow vs Song Sparrow ([`examples/unseen_birds/`](examples/unseen_birds)).
-
-All numbers come from [`results/`](results), and the plots are in [`figures/`](figures).
+- **Integrity:** 0 corrupt images, 8 grayscale (`L`) images, and 939 files with non-1 EXIF orientation tags. Bird bounding boxes and masks agree closely (mean IoU **0.9904**, zero boxes below 0.75).
+- **Duplicates / leakage:** 1 exact SHA-256 duplicate group across train/val (0 label conflicts) and 512 near-duplicate pairs (dHash ≤ 6, 153 crossing train/val).
+- **Backbone check (LogME / NCM / CKA):** Out of 6 pretrained candidates (`EVA-02-B`, `DINOv2-B`, `ConvNeXt-T`, `ConvNeXt-S`, `Swin-B`, `SigLIP-B`), **EVA-02** ranked highest on both birds (LogME 1.500) and cat/dog breeds (NCM 94.6%), while **DINOv2** was both strong (LogME 1.436, NCM 92.9%) and meaningfully different in feature space (CKA 0.684 vs EVA-02). That directly guided the `EVA-02-Large + DINOv2-Large` pair used for cat/dog recognition.
+- **Open-set scoring:** SimpleShot centering + CSLS hubness reduction cut unseen-bird FPR@95TPR from **14.4%** (raw cosine, AUROC 0.9701) down to **8.0%** (AUROC 0.9820).
 
 ---
 
-## Repository layout
+## Results
 
-| Path | What is inside |
+All numbers below come directly from the saved Kaggle run logs in [`logs/`](logs).
+
+### Stages 1 & 2
+
+| Task | Model | Setup | Validation Result |
+|---|---|---|---|
+| **Part A:** Stage 1 (bird / cat / dog) | ConvNeXt-Tiny (ImageNet-22k) | 224 px, 5 ep | **99.97%** accuracy (1 error / 3,466) |
+| **Part B:** 4-class segmentation | SegFormer-B2 (ADE20K) | 384 px, 15 ep | **94.15% mIoU**, 98.28% pixel acc, 96.97% mean Dice |
+| **Part C:** Bird detection | YOLO11-s (COCO) | 512 px, 40 ep (62.4 min) | **99.43% mAP@0.5**, 92.19% mAP@0.5:0.95, mean IoU 94.10% (99.61% ≥ 0.5, 17.2 ms/img) |
+
+Per-class segmentation IoU (with flip TTA): background **97.80%**, bird **92.14%**, cat **93.47%**, dog **93.18%**.
+
+### Stage 3 — Bird Recognition (Part D, trained from scratch)
+
+Both bird models in [`notebooks/04_bird_fewshot_recognition.ipynb`](notebooks/04_bird_fewshot_recognition.ipynb) are trained **strictly from scratch** (`pretrained=False`) on 2× T4 DDP. The architecture is **SE-ResNet-50** with Stage-3/4 GeM + Newton-Schulz iSQRT-COV covariance pooling (`cov_dim=128`), trained using Sub-center ArcFace, episodic prototypical loss, Mutual-Channel Loss (MC-Loss), SnapMix, 4-way rotation supervision, periodic ASAM, progressive resolution (256 → 384 px), Born-Again self-distillation (Gen 1 → Gen 2), and SimpleShot/CSLS evaluation.
+
+| Input | Run (2× T4 DDP) | Gen 1 top-1 (top-5) | Gen 2 top-1 (top-5) | Gen 1 + Gen 2 Ensemble | Log |
+|---|---|---:|---:|---:|---|
+| Detected crop (`crop`, 6-view TTA) | 120 ep @ 256 px + 40 ep @ 384 px (11.7 h) | 82.23% (95.05%) | 81.71% (95.53%) | **83.10%** (**95.57%**) | [`crop log`](logs/04_bird_crop_seresnet50_scratch_gen1_gen2.txt) |
+| Segmented (`seg`, 2-view TTA) | 115 ep @ 256 px + 34 ep @ 384 px (11.9 h) | 85.40% (95.79%) | 85.14% (96.13%) | **85.62%** (**96.35%**) | [`seg log`](logs/04_bird_seg_seresnet50_scratch_gen1_gen2.txt) |
+
+Removing the background helped a lot when training without pretrained weights: the segmented model beats the cropped model by **+2.52 points top-1** (85.62% vs 83.10%). Most remaining errors are very close sibling pairs (e.g. Common Tern vs Arctic Tern, Western Gull vs California Gull, Common Raven vs American Crow).
+
+### Stage 3 — Cat & Dog Breed Recognition (Part E)
+
+For the 30 breeds (9 cat, 21 dog; 4,669 train across 3 stratified folds, 1,164 held-out val), [`notebooks/05_catdog_recognition.ipynb`](notebooks/05_catdog_recognition.ipynb) trains two complementary ViT-Large backbones with multi-layer token fusion (FFVT), gated spatial attention pooling, Sub-center ArcFace, 2 LP + 10 FT epochs with layer-wise LR decay, Mixup/CutMix, periodic ASAM, model soup, temperature scaling, 6-view TTA, and species-restricted decoding.
+
+**Segmented input (final ensemble):**
+
+| Model / Blend | Resolution | 3-Fold OOF | Held-out Val (unrest.) | Held-out Val (restricted) | Cat / Dog | Time |
+|---|---:|---:|---:|---:|---:|---:|
+| `eva02_large_patch14_448` | 448 px | 98.29% | 98.45% | 98.45% | 97.97% / 98.66% | 9.9 h |
+| `vit_large_patch14_reg4_dinov2` | 392 px | 97.39% | 98.54% | 98.63% | 98.84% / 98.53% | 6.5 h |
+| **Blend: 0.45 EVA-02-L + 0.55 DINOv2-L** | — | 98.09% (NLL 0.07895) | **98.80%** | **98.88%** (NLL 0.05704) | **99.13% / 98.78%** | — |
+
+The final segmented ensemble gets **1,151 / 1,164** validation images right (**13 errors total**). For reference, few-shot evaluation on the same segmented features reached 95.62% (frozen 5-shot), 95.96% (frozen all-shot), and 98.63% (fine-tuned prototypes).
+
+**Original input (for comparison):**
+
+| Model | 3-Fold OOF | Held-out Val (restricted) | Cat / Dog | Notes |
+|---|---:|---:|---:|---|
+| `eva02_large_patch14_448` | 98.33% | **98.63%** | 98.26% / 98.78% | 3/3 folds complete |
+| `vit_large_patch14_reg4_dinov2` | 97.60% | **98.54%** | 98.55% / 98.53% | 3/3 folds complete |
+| `convnext_large_mlp` (384 px) | 97.30% (fold 0) | — | — | Stopped after fold 0 FT ep 10 (kernel died) |
+
+### End-to-End Pipeline & Unseen Bird Matching
+
+End-to-end evaluation of the full pipeline (`06`) and unseen-bird anchor matcher (`07`) using predicted boxes and masks (never ground truth):
+
+- **Integrated pipeline (`06`, 3,466 val images):** Stage 1 **99.97%**, class **and** subclass both right **94.26%** (birds 92.48% det / 90.01% seg / 92.48% fused; cats 96.52%; dogs 98.29%), **269.9 ms/image** on a Kaggle T4.
+- **Unseen-bird anchor matching (`07`, 48 held-out species, 2-fold CV threshold `0.3125`):** **88.58%** decision accuracy overall — **95.80%** right species when present, **89.33%** correct "no match" when absent.
+
+---
+
+## Repository Layout
+
+| Path | Contents |
 |---|---|
-| [`notebooks/`](notebooks) | the 9 notebooks (run in order, see below) |
-| [`discussion_test.py`](discussion_test.py) | same as notebook 08: runs the test pipeline on a laptop for the project discussion |
-| [`results/`](results) | metrics of every model (JSON) and the full pipeline's per-image predictions (CSV) |
-| [`figures/`](figures) | training curves, confusion matrices, validation visualisations |
-| [`logs/`](logs) | Kaggle training logs of notebooks 04-07 |
-| [`examples/`](examples) | example pipeline outputs and unseen-bird matching results |
-| [`docs/HOW_TO_RUN.md`](docs/HOW_TO_RUN.md) | step-by-step: Kaggle, Colab, local PC, discussion day |
+| [`notebooks/`](notebooks) | All training and evaluation notebooks (listed below) |
+| [`analysis/`](analysis) | Pre-training dataset audit notebook (`analysis.ipynb`) and `00b_*.png` plots |
+| [`logs/`](logs) | Final Kaggle run logs as readable `.txt` files; earlier runs in [`logs/previous_runs/`](logs/previous_runs) |
+| [`examples/`](examples) | Sample outputs and plots from every stage (`stage1_classification/`, `stage2_segmentation/`, `stage2_bird_detection/`, `stage3_bird_recognition/`, `stage3_catdog_recognition/`, `pipeline/`, `unseen_birds/`) |
+| [`discussion_test.py`](discussion_test.py) | Standalone script matching notebook `08` for running the demo locally |
+| [`requirements.txt`](requirements.txt) | Python dependencies |
+| [`references.docx`](references.docx) | Academic references for the techniques used in Stage 3 |
 
 ### Notebooks
 
-| # | Notebook | Project part | Main output |
+| # | File | Part | Main output |
 |---|---|---|---|
-| 00 | `00_data_preparation_and_eda` | data checks, statistics, train/val split | `splits.csv`, figures |
-| 01 | `01_stage1_classification` | A: bird / cat / dog | `stage1_classifier.pt` |
-| 02 | `02_multiclass_segmentation` | B: 4-class segmentation | `segmentation_segformer.pt` |
-| 03 | `03_bird_detection` | C: bird detection | `bird_detector_yolo.pt` |
-| 04 | `04_bird_fewshot_recognition` | D: few-shot bird species (detected + segmented input) | `bird_fewshot_*.pt` |
-| 05 | `05_catdog_recognition` | E: breeds (original + segmented input) | `catdog_classifier_*.pt` |
-| 06 | `06_integrated_test_pipeline` | integrated test script + end-to-end evaluation | txt / detection / mask per image |
-| 07 | `07_individual_test_unseen_birds` | individual test: anchor vs N unseen birds | match or "no match" |
-| 08 | `08_discussion_test` | 06 + 07 for the discussion day, on a laptop | same |
-
-All notebooks share the **same 80 / 20 train / validation split** (fixed seed), so no model is evaluated on images
-another model trained on. 48 bird species are held out of few-shot training to measure generalisation to unseen species.
+| 00 | [`00_data_preparation_and_eda.ipynb`](notebooks/00_data_preparation_and_eda.ipynb) | Data checks & 80/20 split | `splits.csv` |
+| 01 | [`01_stage1_classification.ipynb`](notebooks/01_stage1_classification.ipynb) | Part A: bird / cat / dog | `stage1_classifier.pt` |
+| 02 | [`02_multiclass_segmentation.ipynb`](notebooks/02_multiclass_segmentation.ipynb) | Part B: 4-class segmentation | `segmentation_segformer.pt` |
+| 03 | [`03_bird_detection.ipynb`](notebooks/03_bird_detection.ipynb) | Part C: bird detection | `bird_detector_yolo.pt` |
+| 04 | [`04_bird_fewshot_recognition.ipynb`](notebooks/04_bird_fewshot_recognition.ipynb) | Part D: bird recognition from scratch (crop + seg) | `bird_fewshot_crop.pt`, `bird_fewshot_seg.pt` |
+| 05 | [`05_catdog_recognition.ipynb`](notebooks/05_catdog_recognition.ipynb) | Part E: 3-fold EVA-02-L + DINOv2-L breeds (GPU) | `catdog_*_f{0,1,2}.pt` |
+| 05b | [`05_catdog_seg_tpu.ipynb`](notebooks/05_catdog_seg_tpu.ipynb) | Part E: experimental TPU v5e-8 (`torch_xla`) variant | — |
+| 06 | [`06_integrated_test_pipeline.ipynb`](notebooks/06_integrated_test_pipeline.ipynb) | Integrated test pipeline | `.txt`, `_segmentation.png`, `_detection.jpg` |
+| 07 | [`07_individual_test_unseen_birds.ipynb`](notebooks/07_individual_test_unseen_birds.ipynb) | Unseen-bird anchor matching | match / "no match" |
+| 08 | [`08_discussion_test.ipynb`](notebooks/08_discussion_test.ipynb) | Discussion-day demo (06 + 07 locally) | same as 06 + 07 |
 
 ---
 
-## Data and models (not in this repository)
+## Setup & Running Locally
 
-* **Dataset** (1.7 GB): `Dataset/` with `Birds/`, `Cats/`, `Dogs/`, each containing `images/` and `masks/`, plus `bboxes/`
-  for birds. 195 bird species, 9 cat breeds, 21 dog breeds, 17,264 images.
-* **Trained models** (about 2.4 GB, too large for GitHub): on Kaggle, in the outputs of the notebooks `vision-1` … `vision-7`.
-  Ask Mina for access, or re-train with the notebooks. They go in a `models/` folder next to this README.
+```bash
+pip install -r requirements.txt
+```
 
-## Tech
+If you have an NVIDIA GPU, install a CUDA-enabled PyTorch build first from [pytorch.org](https://pytorch.org/get-started/locally/). The experimental TPU notebook (`05_catdog_seg_tpu.ipynb`) additionally requires `torch_xla` on a Kaggle TPU VM and is not included in `requirements.txt`.
 
-PyTorch, timm (ConvNeXt, DINOv2), Hugging Face Transformers (SegFormer), Ultralytics (YOLO11). Trained on a Kaggle T4 GPU
-with fp16 mixed precision.
+Data and trained checkpoints are not committed to Git:
+
+- **Dataset** (~1.7 GB): `Dataset/` with `Birds/` (`images/`, `masks/`, `bboxes/`), `Cats/` (`images/`, `masks/`), and `Dogs/` (`images/`, `masks/`). On Kaggle it lives at `minaboktor/cvdatasetfall26`.
+- **Checkpoints:** stored in the outputs of the Kaggle notebooks (`minaboktor/04-bird-few-shot-recognition`, `minaboktor/05-catdog-seg-gpu`, `minaboktor/05-catdog-seg-gpu-part-2`, `minaboktor/05-catdog-seg-ensemble`, and the Stage 1–2 notebooks). Place downloaded files in `models/` next to this README.
+
+To run the local discussion demo:
+
+```bash
+python discussion_test.py          # runs both pipeline (Part 1) and unseen-bird test (Part 2)
+python discussion_test.py --part 1 # integrated pipeline only
+python discussion_test.py --part 2 # unseen-bird matching only
+```
+
+Input folders (`discussion/test_images/`, `discussion/anchor/`, `discussion/gallery/`) and output folders (`discussion/outputs/`) are created automatically on the first run.
