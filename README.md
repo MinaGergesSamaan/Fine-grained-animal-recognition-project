@@ -27,7 +27,7 @@ Every run of the integrated test script writes a `<image>.txt` file (line 1: `bi
 
 ---
 
-## Dataset & Pre-Training Audit
+## Dataset
 
 All models share the same stratified **80 / 20 train / validation split** (fixed seed) across **17,264 images** and **225 subclasses**:
 
@@ -37,13 +37,6 @@ All models share the same stratified **80 / 20 train / validation split** (fixed
 | Cat | 9 | 1,369 | 345 | 1,714 |
 | Dog | 21 | 3,300 | 819 | 4,119 |
 | **Total** | **225** | **13,798** | **3,466** | **17,264** |
-
-We ran a dataset audit on Kaggle ([`analysis/analysis.ipynb`](analysis/analysis.ipynb), log in [`logs/00b_dataset_audit_multi_backbone_logme_cka.txt`](logs/00b_dataset_audit_multi_backbone_logme_cka.txt), 34.7 min on a T4). A few things that mattered:
-
-- **Integrity:** 0 corrupt images, 8 grayscale (`L`) images, and 939 files with non-1 EXIF orientation tags. Bird bounding boxes and masks agree closely (mean IoU **0.9904**, zero boxes below 0.75).
-- **Duplicates / leakage:** 1 exact SHA-256 duplicate group across train/val (0 label conflicts) and 512 near-duplicate pairs (dHash ≤ 6, 153 crossing train/val).
-- **Backbone check (LogME / NCM / CKA):** Out of 6 pretrained candidates (`EVA-02-B`, `DINOv2-B`, `ConvNeXt-T`, `ConvNeXt-S`, `Swin-B`, `SigLIP-B`), **EVA-02** ranked highest on both birds (LogME 1.500) and cat/dog breeds (NCM 94.6%), while **DINOv2** was both strong (LogME 1.436, NCM 92.9%) and meaningfully different in feature space (CKA 0.684 vs EVA-02). That directly guided the `EVA-02-Large + DINOv2-Large` pair used for cat/dog recognition.
-- **Open-set scoring:** SimpleShot centering + CSLS hubness reduction cut unseen-bird FPR@95TPR from **14.4%** (raw cosine, AUROC 0.9701) down to **8.0%** (AUROC 0.9820).
 
 ---
 
@@ -108,7 +101,6 @@ End-to-end evaluation of the full pipeline (`06`) and unseen-bird anchor matcher
 | Path | Contents |
 |---|---|
 | [`notebooks/`](notebooks) | All training and evaluation notebooks (listed below) |
-| [`analysis/`](analysis) | Pre-training dataset audit notebook (`analysis.ipynb`) and `00b_*.png` plots |
 | [`logs/`](logs) | Final Kaggle run logs as readable `.txt` files; earlier runs in [`logs/previous_runs/`](logs/previous_runs) |
 | [`examples/`](examples) | Sample outputs and plots from every stage (`stage1_classification/`, `stage2_segmentation/`, `stage2_bird_detection/`, `stage3_bird_recognition/`, `stage3_catdog_recognition/`, `pipeline/`, `unseen_birds/`) |
 | [`discussion_test.py`](discussion_test.py) | Standalone script matching notebook `08` for running the demo locally |
