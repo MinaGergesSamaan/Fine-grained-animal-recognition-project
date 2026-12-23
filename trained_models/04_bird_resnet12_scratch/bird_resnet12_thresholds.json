@@ -1,0 +1,14 @@
+{
+  "crop": {
+    "threshold": 0.365,
+    "sim_accuracy": 0.768,
+    "argmax_acc_when_match_present": 0.866,
+    "gallery_size": 5
+  },
+  "seg": {
+    "threshold": 0.38,
+    "sim_accuracy": 0.7906666666666666,
+    "argmax_acc_when_match_present": 0.8793333333333333,
+    "gallery_size": 5
+  }
+}

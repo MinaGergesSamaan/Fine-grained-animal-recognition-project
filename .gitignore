@@ -13,3 +13,6 @@ __pycache__/
 *.zip
 .env
 requirements
+
+# trained models that we do share
+!trained_models/**/*.pt
