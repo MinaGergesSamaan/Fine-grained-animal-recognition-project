@@ -1,0 +1,293 @@
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+0.00s - Debugger warning: It seems that frozen modules are being used, which may
+0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+0.00s - to python to disable frozen modules.
+0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+Device: cuda | Train: 13798 | Val: 3466
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Unexpected keys (bn2.num_batches_tracked, bn2.bias, bn2.running_mean, bn2.running_var, bn2.weight, classifier.bias, classifier.weight, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+
+Unexpected keys (bn2.num_batches_tracked, bn2.bias, bn2.running_mean, bn2.running_var, bn2.weight, classifier.bias, classifier.weight, conv_head.weight) found while loading pretrained weights. This may be expected if model is being adapted.
+  epoch 1 step 0/3449 loss 2.6090
+  epoch 1 step 200/3449 loss 2.2852
+  epoch 1 step 400/3449 loss 1.4815
+  epoch 1 step 600/3449 loss 1.5453
+  epoch 1 step 800/3449 loss 0.8446
+  epoch 1 step 1000/3449 loss 0.9458
+  epoch 1 step 1200/3449 loss 0.7935
+  epoch 1 step 1400/3449 loss 0.5137
+  epoch 1 step 1600/3449 loss 0.4910
+  epoch 1 step 1800/3449 loss 0.6635
+  epoch 1 step 2000/3449 loss 0.5810
+  epoch 1 step 2200/3449 loss 0.6199
+  epoch 1 step 2400/3449 loss 0.3492
+  epoch 1 step 2600/3449 loss 0.8887
+  epoch 1 step 2800/3449 loss 1.0498
+  epoch 1 step 3000/3449 loss 0.3403
+  epoch 1 step 3200/3449 loss 0.3586
+  epoch 1 step 3400/3449 loss 1.2784
+Epoch 1/14 | loss 0.8374 | val pixAcc 0.9742 mIoU 0.9049 (bird=0.8839) | 1673s
+  epoch 2 step 0/3449 loss 0.4434
+  epoch 2 step 200/3449 loss 0.4029
+  epoch 2 step 400/3449 loss 0.3407
+  epoch 2 step 600/3449 loss 0.4764
+  epoch 2 step 800/3449 loss 0.4433
+  epoch 2 step 1000/3449 loss 0.2749
+  epoch 2 step 1200/3449 loss 0.2261
+  epoch 2 step 1400/3449 loss 0.2630
+  epoch 2 step 1600/3449 loss 0.1107
+  epoch 2 step 1800/3449 loss 0.3134
+  epoch 2 step 2000/3449 loss 0.5543
+  epoch 2 step 2200/3449 loss 0.6697
+  epoch 2 step 2400/3449 loss 0.2642
+  epoch 2 step 2600/3449 loss 0.1468
+  epoch 2 step 2800/3449 loss 0.2440
+  epoch 2 step 3000/3449 loss 0.1659
+  epoch 2 step 3200/3449 loss 0.2507
+  epoch 2 step 3400/3449 loss 0.1801
+Epoch 2/14 | loss 0.3560 | val pixAcc 0.9778 mIoU 0.9141 (bird=0.8968) | 1640s
+  epoch 3 step 0/3449 loss 0.2712
+  epoch 3 step 200/3449 loss 0.2068
+  epoch 3 step 400/3449 loss 0.2447
+  epoch 3 step 600/3449 loss 0.3339
+  epoch 3 step 800/3449 loss 0.4771
+  epoch 3 step 1000/3449 loss 0.5505
+  epoch 3 step 1200/3449 loss 0.2457
+  epoch 3 step 1400/3449 loss 0.2912
+  epoch 3 step 1600/3449 loss 0.2932
+  epoch 3 step 1800/3449 loss 0.3438
+  epoch 3 step 2000/3449 loss 0.3749
+  epoch 3 step 2200/3449 loss 0.2272
+  epoch 3 step 2400/3449 loss 0.2594
+  epoch 3 step 2600/3449 loss 0.4344
+  epoch 3 step 2800/3449 loss 0.3189
+  epoch 3 step 3000/3449 loss 0.2390
+  epoch 3 step 3200/3449 loss 0.4954
+  epoch 3 step 3400/3449 loss 0.3649
+Epoch 3/14 | loss 0.3324 | val pixAcc 0.9786 mIoU 0.9225 (bird=0.9100) | 1641s
+  epoch 4 step 0/3449 loss 0.1489
+  epoch 4 step 200/3449 loss 0.1460
+  epoch 4 step 400/3449 loss 0.2327
+  epoch 4 step 600/3449 loss 0.2804
+  epoch 4 step 800/3449 loss 0.6142
+  epoch 4 step 1000/3449 loss 0.4677
+  epoch 4 step 1200/3449 loss 0.3657
+  epoch 4 step 1400/3449 loss 0.3983
+  epoch 4 step 1600/3449 loss 0.1445
+  epoch 4 step 1800/3449 loss 0.1188
+  epoch 4 step 2000/3449 loss 0.2326
+  epoch 4 step 2200/3449 loss 0.3364
+  epoch 4 step 2400/3449 loss 0.2323
+  epoch 4 step 2600/3449 loss 0.1346
+  epoch 4 step 2800/3449 loss 0.2157
+  epoch 4 step 3000/3449 loss 0.2774
+  epoch 4 step 3200/3449 loss 0.1727
+  epoch 4 step 3400/3449 loss 0.3692
+Epoch 4/14 | loss 0.2791 | val pixAcc 0.9808 mIoU 0.9308 (bird=0.9108) | 1642s
+  epoch 5 step 0/3449 loss 0.1277
+  epoch 5 step 200/3449 loss 0.1781
+  epoch 5 step 400/3449 loss 0.3034
+  epoch 5 step 600/3449 loss 0.4291
+  epoch 5 step 800/3449 loss 0.1373
+  epoch 5 step 1000/3449 loss 0.2190
+  epoch 5 step 1200/3449 loss 0.1226
+  epoch 5 step 1400/3449 loss 0.2523
+  epoch 5 step 1600/3449 loss 0.3834
+  epoch 5 step 1800/3449 loss 0.3291
+  epoch 5 step 2000/3449 loss 0.1501
+  epoch 5 step 2200/3449 loss 0.2815
+  epoch 5 step 2400/3449 loss 0.2198
+  epoch 5 step 2600/3449 loss 0.1401
+  epoch 5 step 2800/3449 loss 0.5930
+  epoch 5 step 3000/3449 loss 0.2673
+  epoch 5 step 3200/3449 loss 0.2068
+  epoch 5 step 3400/3449 loss 0.1576
+Epoch 5/14 | loss 0.2709 | val pixAcc 0.9813 mIoU 0.9339 (bird=0.9168) | 1639s
+  epoch 6 step 0/3449 loss 0.1506
+  epoch 6 step 200/3449 loss 0.2406
+  epoch 6 step 400/3449 loss 0.2571
+  epoch 6 step 600/3449 loss 0.2350
+  epoch 6 step 800/3449 loss 0.2709
+  epoch 6 step 1000/3449 loss 0.2072
+  epoch 6 step 1200/3449 loss 0.2685
+  epoch 6 step 1400/3449 loss 0.2389
+  epoch 6 step 1600/3449 loss 0.2930
+  epoch 6 step 1800/3449 loss 0.2737
+  epoch 6 step 2000/3449 loss 0.1572
+  epoch 6 step 2200/3449 loss 0.1296
+  epoch 6 step 2400/3449 loss 1.0918
+  epoch 6 step 2600/3449 loss 0.1208
+  epoch 6 step 2800/3449 loss 0.3950
+  epoch 6 step 3000/3449 loss 0.2567
+  epoch 6 step 3200/3449 loss 0.2410
+  epoch 6 step 3400/3449 loss 0.2175
+Epoch 6/14 | loss 0.2572 | val pixAcc 0.9813 mIoU 0.9331 (bird=0.9182) | 1640s
+  epoch 7 step 0/3449 loss 0.2649
+  epoch 7 step 200/3449 loss 0.2838
+  epoch 7 step 400/3449 loss 0.2919
+  epoch 7 step 600/3449 loss 0.5453
+  epoch 7 step 800/3449 loss 0.2581
+  epoch 7 step 1000/3449 loss 0.2460
+  epoch 7 step 1200/3449 loss 0.2419
+  epoch 7 step 1400/3449 loss 0.1501
+  epoch 7 step 1600/3449 loss 0.2405
+  epoch 7 step 1800/3449 loss 0.2765
+  epoch 7 step 2000/3449 loss 0.2758
+  epoch 7 step 2200/3449 loss 0.2243
+  epoch 7 step 2400/3449 loss 0.2387
+  epoch 7 step 2600/3449 loss 0.4486
+  epoch 7 step 2800/3449 loss 0.2499
+  epoch 7 step 3000/3449 loss 0.2462
+  epoch 7 step 3200/3449 loss 0.1310
+  epoch 7 step 3400/3449 loss 0.2413
+Epoch 7/14 | loss 0.2526 | val pixAcc 0.9822 mIoU 0.9365 (bird=0.9185) | 1638s
+  epoch 8 step 0/3449 loss 0.1300
+  epoch 8 step 200/3449 loss 0.2624
+  epoch 8 step 400/3449 loss 0.1294
+  epoch 8 step 600/3449 loss 0.2437
+  epoch 8 step 800/3449 loss 0.3259
+  epoch 8 step 1000/3449 loss 0.1525
+  epoch 8 step 1200/3449 loss 0.2192
+  epoch 8 step 1400/3449 loss 0.2415
+  epoch 8 step 1600/3449 loss 0.2226
+  epoch 8 step 1800/3449 loss 0.1318
+  epoch 8 step 2000/3449 loss 0.3216
+  epoch 8 step 2200/3449 loss 0.2442
+  epoch 8 step 2400/3449 loss 0.3341
+  epoch 8 step 2600/3449 loss 0.2598
+  epoch 8 step 2800/3449 loss 0.2828
+  epoch 8 step 3000/3449 loss 0.1365
+  epoch 8 step 3200/3449 loss 0.1553
+  epoch 8 step 3400/3449 loss 0.1057
+Epoch 8/14 | loss 0.2400 | val pixAcc 0.9823 mIoU 0.9380 (bird=0.9218) | 1636s
+  epoch 9 step 0/3449 loss 0.1186
+  epoch 9 step 200/3449 loss 0.2323
+  epoch 9 step 400/3449 loss 0.2707
+  epoch 9 step 600/3449 loss 0.3023
+  epoch 9 step 800/3449 loss 0.2731
+  epoch 9 step 1000/3449 loss 0.1566
+  epoch 9 step 1200/3449 loss 0.2048
+  epoch 9 step 1400/3449 loss 0.2614
+  epoch 9 step 1600/3449 loss 0.2414
+  epoch 9 step 1800/3449 loss 0.2945
+  epoch 9 step 2000/3449 loss 0.2715
+  epoch 9 step 2200/3449 loss 0.2338
+  epoch 9 step 2400/3449 loss 0.0968
+  epoch 9 step 2600/3449 loss 0.2332
+  epoch 9 step 2800/3449 loss 0.2257
+  epoch 9 step 3000/3449 loss 0.1994
+  epoch 9 step 3200/3449 loss 0.1494
+  epoch 9 step 3400/3449 loss 0.2234
+Epoch 9/14 | loss 0.2305 | val pixAcc 0.9826 mIoU 0.9396 (bird=0.9242) | 1638s
+  epoch 10 step 0/3449 loss 0.1737
+  epoch 10 step 200/3449 loss 0.1832
+  epoch 10 step 400/3449 loss 0.1187
+  epoch 10 step 600/3449 loss 0.2464
+  epoch 10 step 800/3449 loss 0.1225
+  epoch 10 step 1000/3449 loss 0.3544
+  epoch 10 step 1200/3449 loss 0.1574
+  epoch 10 step 1400/3449 loss 0.0820
+  epoch 10 step 1600/3449 loss 0.2254
+  epoch 10 step 1800/3449 loss 0.2369
+  epoch 10 step 2000/3449 loss 0.1277
+  epoch 10 step 2200/3449 loss 0.2900
+  epoch 10 step 2400/3449 loss 0.1329
+  epoch 10 step 2600/3449 loss 0.1445
+  epoch 10 step 2800/3449 loss 0.1232
+  epoch 10 step 3000/3449 loss 0.1124
+  epoch 10 step 3200/3449 loss 0.2522
+  epoch 10 step 3400/3449 loss 0.2949
+Epoch 10/14 | loss 0.1971 | val pixAcc 0.9835 mIoU 0.9435 (bird=0.9286) | 1637s
+  epoch 11 step 0/3449 loss 0.2134
+  epoch 11 step 200/3449 loss 0.1681
+  epoch 11 step 400/3449 loss 0.1890
+  epoch 11 step 600/3449 loss 0.1521
+  epoch 11 step 800/3449 loss 0.4030
+  epoch 11 step 1000/3449 loss 0.1167
+  epoch 11 step 1200/3449 loss 0.3088
+  epoch 11 step 1400/3449 loss 0.1371
+  epoch 11 step 1600/3449 loss 0.0967
+  epoch 11 step 1800/3449 loss 0.0931
+  epoch 11 step 2000/3449 loss 0.1287
+  epoch 11 step 2200/3449 loss 0.1108
+  epoch 11 step 2400/3449 loss 0.1035
+  epoch 11 step 2600/3449 loss 0.1124
+  epoch 11 step 2800/3449 loss 0.1023
+  epoch 11 step 3000/3449 loss 0.1478
+  epoch 11 step 3200/3449 loss 0.1235
+  epoch 11 step 3400/3449 loss 0.1990
+Epoch 11/14 | loss 0.1628 | val pixAcc 0.9832 mIoU 0.9412 (bird=0.9280) | 1635s
+  epoch 12 step 0/3449 loss 0.1911
+  epoch 12 step 200/3449 loss 0.0823
+  epoch 12 step 400/3449 loss 0.1095
+  epoch 12 step 600/3449 loss 0.0978
+  epoch 12 step 800/3449 loss 0.0983
+  epoch 12 step 1000/3449 loss 0.1241
+  epoch 12 step 1200/3449 loss 0.1150
+  epoch 12 step 1400/3449 loss 0.1539
+  epoch 12 step 1600/3449 loss 0.3481
+  epoch 12 step 1800/3449 loss 0.2169
+  epoch 12 step 2000/3449 loss 0.1646
+  epoch 12 step 2200/3449 loss 0.1120
+  epoch 12 step 2400/3449 loss 0.1555
+  epoch 12 step 2600/3449 loss 0.1460
+  epoch 12 step 2800/3449 loss 0.1067
+  epoch 12 step 3000/3449 loss 0.1130
+  epoch 12 step 3200/3449 loss 0.1047
+  epoch 12 step 3400/3449 loss 0.1193
+Epoch 12/14 | loss 0.1487 | val pixAcc 0.9838 mIoU 0.9439 (bird=0.9299) | 1634s
+  epoch 13 step 0/3449 loss 0.1019
+  epoch 13 step 200/3449 loss 0.1230
+  epoch 13 step 400/3449 loss 0.1644
+  epoch 13 step 600/3449 loss 0.1551
+  epoch 13 step 800/3449 loss 0.0892
+  epoch 13 step 1000/3449 loss 0.1070
+  epoch 13 step 1200/3449 loss 0.0698
+  epoch 13 step 1400/3449 loss 0.1051
+  epoch 13 step 1600/3449 loss 0.1494
+  epoch 13 step 1800/3449 loss 0.1464
+  epoch 13 step 2000/3449 loss 0.1006
+  epoch 13 step 2200/3449 loss 0.1357
+  epoch 13 step 2400/3449 loss 0.2984
+  epoch 13 step 2600/3449 loss 0.1747
+  epoch 13 step 2800/3449 loss 0.0868
+  epoch 13 step 3000/3449 loss 0.1161
+  epoch 13 step 3200/3449 loss 0.1145
+  epoch 13 step 3400/3449 loss 0.2458
+Epoch 13/14 | loss 0.1419 | val pixAcc 0.9837 mIoU 0.9437 (bird=0.9293) | 1634s
+  epoch 14 step 0/3449 loss 0.1374
+  epoch 14 step 200/3449 loss 0.0979
+  epoch 14 step 400/3449 loss 0.1215
+  epoch 14 step 600/3449 loss 0.2746
+  epoch 14 step 800/3449 loss 0.1308
+  epoch 14 step 1000/3449 loss 0.0956
+  epoch 14 step 1200/3449 loss 0.0841
+  epoch 14 step 1400/3449 loss 0.0934
+  epoch 14 step 1600/3449 loss 0.1335
+  epoch 14 step 1800/3449 loss 0.1556
+  epoch 14 step 2000/3449 loss 0.0815
+  epoch 14 step 2200/3449 loss 0.1587
+  epoch 14 step 2400/3449 loss 0.0991
+  epoch 14 step 2600/3449 loss 0.1327
+  epoch 14 step 2800/3449 loss 0.1553
+  epoch 14 step 3000/3449 loss 0.1463
+  epoch 14 step 3200/3449 loss 0.1651
+  epoch 14 step 3400/3449 loss 0.1426
+Epoch 14/14 | loss 0.1404 | val pixAcc 0.9835 mIoU 0.9431 (bird=0.9294) | 1635s
+UNet++ done in 382.8 min | Best val mIoU: 0.9439
+UNet++ (MS-TTA)   | pixAcc 0.9836 | mIoU 0.9427 | IoU {'background': 0.9790381083490477, 'bird': 0.9301993518749813, 'cat': 0.9301158430587548, 'dog': 0.9314467565102812}
+ENSEMBLE (MS-TTA) | pixAcc 0.9848 | mIoU 0.9482 | mDice 0.9733 | 236.6 ms/img
+Ensemble per-class IoU: {'background': 0.9804, 'bird': 0.9321, 'cat': 0.9424, 'dog': 0.9379}
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[NbConvertApp] Writing 56283 bytes to __notebook__.ipynb
+[NbConvertApp] Converting notebook __notebook__.ipynb to html
+[NbConvertApp] Writing 391339 bytes to __results__.html
