@@ -12,9 +12,8 @@ Engineered for BOTH small batches and thousands of images on local GPUs
 Usage:
   python run_tests.py                         # runs Part 1 (pipeline) and Part 2 (unseen birds)
   python run_tests.py --part 1                # integrated pipeline only
-  python run_tests.py --part 2                # unseen-bird anchor matching only
-  python run_tests.py --part 1 --fast         # single-scale 512px seg + 2-view cat/dog TTA
-  python run_tests.py --part 1 --seg-batch 4 --yolo-batch 4 --catdog-batch 4 --workers 4
+  python run_tests.py --part 2                # unseen-bird anchor matching + automatic numbers
+  python run_tests.py --fast                  # faster single-scale 512px seg + 2-view cat/dog TTA
   python run_tests.py --part 2 --threshold 0.38
 """
 
@@ -56,7 +55,7 @@ os.environ.setdefault("PYTORCH_CUDA_ALLOC_CONF", "expandable_segments:True")
 # ==========================================================================
 SEED = 42
 IMG_EXTS = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
-SKIP_SUBDIRS = {"masks", "mask", "bboxes", "bbox"}
+SKIP_SUBDIRS = {"masks", "mask", "bboxes", "bbox", "labels", "annotations"}
 GROUP_TO_SPECIES = {
     "birds": "bird", "bird": "bird",
     "cats": "cat", "cat": "cat",
@@ -211,60 +210,178 @@ def list_images(folder):
     return out
 
 
-def discover_test_items(test_dir):
-    """Discover input images (ignoring masks/bboxes subdirs) and optional ground truth.
+def _dir_map(parent):
+    parent = Path(parent)
+    return {p.name.lower(): p for p in parent.iterdir() if p.is_dir()} if parent.exists() else {}
 
-    Supports:
-      - Structured: <test_dir>/{Birds,Cats,Dogs}/images/<ClassName>/<file>
-        (auto-pairs sibling masks/ and bboxes/ if present)
-      - Group images: <test_dir>/{Birds,Cats,Dogs}/images/<file>
-        (auto-pairs sibling masks/ and bboxes/ if present)
-      - Class folders: <test_dir>/{Birds,Cats,Dogs}/<ClassName>/<file>
-      - Flat/arbitrary folders: <test_dir>/**/<file> (no ground truth)
+
+def _file_map(folder):
+    return {p.stem.lower(): p for p in Path(folder).iterdir() if p.is_file()} if folder else {}
+
+
+def load_mask(path, size):
+    """Binary foreground mask (H, W) bool resized to size=(W, H) if needed."""
+    with Image.open(path) as m:
+        m = m.convert("L")
+        if m.size != tuple(size):
+            m = m.resize(tuple(size), Image.NEAREST)
+        return np.array(m) > 127
+
+
+def read_bbox(path):
+    with open(path, encoding="utf-8") as f:
+        vals = f.read().strip().split()
+    return [float(v) for v in vals[:4]] if len(vals) >= 4 else None
+
+
+def metrics_from_cm(cm):
+    cm_f = cm.astype(np.float64)
+    present = cm_f.sum(1) > 0
+    tp = np.diag(cm_f)
+    fp = cm_f.sum(0) - tp
+    fn = cm_f.sum(1) - tp
+    iou = tp / np.maximum(tp + fp + fn, 1.0)
+    dice = 2.0 * tp / np.maximum(2.0 * tp + fp + fn, 1.0)
+    return {
+        "pixel_acc": float(tp.sum() / np.maximum(cm_f.sum(), 1.0)),
+        "mIoU": float(iou[present].mean()) if present.any() else 0.0,
+        "mDice": float(dice[present].mean()) if present.any() else 0.0,
+        "IoU": {SEG_CLASSES[i]: float(iou[i]) for i in range(len(SEG_CLASSES)) if present[i]},
+        "Dice": {SEG_CLASSES[i]: float(dice[i]) for i in range(len(SEG_CLASSES)) if present[i]},
+    }
+
+
+def _find_structured_root(root):
+    """Return root (or single wrapper subdir) if it has Birds/Cats/Dogs with an images/ folder."""
+    candidates = [root]
+    child_dirs = [p for p in root.iterdir() if p.is_dir() and not p.name.startswith(".")]
+    child_imgs = [p for p in root.iterdir() if p.is_file() and p.suffix.lower() in IMG_EXTS]
+    if len(child_dirs) == 1 and not child_imgs:
+        candidates.append(child_dirs[0])
+    for cand in candidates:
+        sp_dirs = [d for d in cand.iterdir() if d.is_dir() and d.name.lower() in GROUP_TO_SPECIES]
+        if any("images" in _dir_map(d) for d in sp_dirs):
+            return cand
+    return None
+
+
+def discover_test_inputs(test_dir, known_birds=None, known_pets=None):
+    """Discover real test images (NEVER masks/bboxes) and optional ground truth.
+
+    Returns (df, layout_mode) where layout_mode is one of:
+      - "structured_dataset": {Birds,Cats,Dogs}/images/[<subclass>/]* with optional masks/ & bboxes/
+      - "class_subfolders": species/subclass folders without images/ wrapper
+      - "flat_unlabeled": plain folder of images with no GT labels
     """
+    cols = [
+        "path", "rel_path", "species", "subclass", "mask_path", "bbox_path",
+        "has_species_gt", "has_subclass_gt", "has_mask_gt", "has_bbox_gt",
+    ]
     root = Path(test_dir)
-    items = []
+    if not root.is_dir():
+        return pd.DataFrame(columns=cols), "flat_unlabeled"
+
+    # Case A: Structured dataset layout (at root or 1 level inside a single wrapper dir)
+    struct_root = _find_structured_root(root)
+    if struct_root is not None:
+        rows = []
+        for sp_dir in sorted(struct_root.iterdir(), key=lambda p: p.name.lower()):
+            if not sp_dir.is_dir() or sp_dir.name.lower() not in GROUP_TO_SPECIES:
+                continue
+            sp = GROUP_TO_SPECIES[sp_dir.name.lower()]
+            sp_sub = _dir_map(sp_dir)
+            images_dir = sp_sub.get("images")
+            if images_dir is None:
+                continue
+            masks_root = sp_sub.get("masks")
+            bboxes_root = sp_sub.get("bboxes")
+            mask_dirs = _dir_map(masks_root) if masks_root is not None else {}
+            bbox_dirs = _dir_map(bboxes_root) if bboxes_root is not None else {}
+
+            # Images inside subclass subdirectories
+            for cdir in sorted(_dir_map(images_dir).values(), key=lambda p: p.name.lower()):
+                masks = _file_map(mask_dirs.get(cdir.name.lower()))
+                boxes = _file_map(bbox_dirs.get(cdir.name.lower()))
+                for f in sorted(cdir.iterdir(), key=lambda p: p.name.lower()):
+                    if not f.is_file() or f.suffix.lower() not in IMG_EXTS:
+                        continue
+                    k = f.stem.lower()
+                    mp = str(masks[k]) if k in masks else ""
+                    bp = str(boxes[k]) if k in boxes else ""
+                    rows.append({
+                        "path": str(f),
+                        "rel_path": str(f.relative_to(root)),
+                        "species": sp,
+                        "subclass": cdir.name,
+                        "mask_path": mp,
+                        "bbox_path": bp,
+                        "has_species_gt": True,
+                        "has_subclass_gt": True,
+                        "has_mask_gt": bool(mp),
+                        "has_bbox_gt": bool(bp),
+                    })
+
+            # Images directly inside images/
+            root_masks = _file_map(masks_root)
+            root_boxes = _file_map(bboxes_root)
+            for f in sorted(images_dir.iterdir(), key=lambda p: p.name.lower()):
+                if not f.is_file() or f.suffix.lower() not in IMG_EXTS:
+                    continue
+                k = f.stem.lower()
+                mp = str(root_masks[k]) if k in root_masks else ""
+                bp = str(root_boxes[k]) if k in root_boxes else ""
+                rows.append({
+                    "path": str(f),
+                    "rel_path": str(f.relative_to(root)),
+                    "species": sp,
+                    "subclass": "",
+                    "mask_path": mp,
+                    "bbox_path": bp,
+                    "has_species_gt": True,
+                    "has_subclass_gt": False,
+                    "has_mask_gt": bool(mp),
+                    "has_bbox_gt": bool(bp),
+                })
+
+        return pd.DataFrame(rows, columns=cols), "structured_dataset"
+
+    # Case B: Simple class subfolders or flat unlabeled folder
+    known_map = {}
+    if known_birds:
+        for c in known_birds:
+            known_map[c.lower()] = ("bird", c)
+    if known_pets:
+        for c, sp in known_pets:
+            known_map[c.lower()] = (sp, c)
+
+    rows = []
     for f in list_images(root):
         rel = f.relative_to(root)
         parts = rel.parts
-        true_species = None
-        true_subclass = None
-        gt_mask = None
-        gt_bbox = None
-
-        if len(parts) >= 4 and parts[0].lower() in GROUP_TO_SPECIES and parts[1].lower() == "images":
-            group_dir = root / parts[0]
-            true_species = GROUP_TO_SPECIES[parts[0].lower()]
-            true_subclass = parts[2]
-            rel_after_images = Path(*parts[2:])
-            cand_mask = group_dir / "masks" / rel_after_images.with_suffix(".png")
-            cand_bbox = group_dir / "bboxes" / rel_after_images.with_suffix(".txt")
-            gt_mask = cand_mask if cand_mask.is_file() else None
-            gt_bbox = cand_bbox if cand_bbox.is_file() else None
-        elif len(parts) == 3 and parts[0].lower() in GROUP_TO_SPECIES and parts[1].lower() == "images":
-            group_dir = root / parts[0]
-            true_species = GROUP_TO_SPECIES[parts[0].lower()]
-            cand_mask = group_dir / "masks" / f"{f.stem}.png"
-            cand_bbox = group_dir / "bboxes" / f"{f.stem}.txt"
-            gt_mask = cand_mask if cand_mask.is_file() else None
-            gt_bbox = cand_bbox if cand_bbox.is_file() else None
-        elif (
-            len(parts) == 3
-            and parts[0].lower() in GROUP_TO_SPECIES
-            and parts[1].lower() not in {"images", "image"}
-        ):
-            true_species = GROUP_TO_SPECIES[parts[0].lower()]
-            true_subclass = parts[1]
-
-        items.append({
-            "path": f,
+        sp, sub = "", ""
+        if len(parts) >= 3 and parts[0].lower() in GROUP_TO_SPECIES and parts[1].lower() not in {"images", "image"}:
+            sp = GROUP_TO_SPECIES[parts[0].lower()]
+            sub = parts[1]
+        elif len(parts) == 2 and parts[0].lower() in GROUP_TO_SPECIES:
+            sp = GROUP_TO_SPECIES[parts[0].lower()]
+        elif len(parts) >= 2 and parts[-2].lower() in known_map:
+            sp, sub = known_map[parts[-2].lower()]
+        rows.append({
+            "path": str(f),
             "rel_path": str(rel),
-            "true_species": true_species,
-            "true_subclass": true_subclass,
-            "gt_mask": gt_mask,
-            "gt_bbox": gt_bbox,
+            "species": sp,
+            "subclass": sub,
+            "mask_path": "",
+            "bbox_path": "",
+            "has_species_gt": bool(sp),
+            "has_subclass_gt": bool(sub),
+            "has_mask_gt": False,
+            "has_bbox_gt": False,
         })
-    return items
+
+    df = pd.DataFrame(rows, columns=cols)
+    layout = "class_subfolders" if (not df.empty and df["has_species_gt"].any()) else "flat_unlabeled"
+    return df, layout
 
 
 def colorize_mask(class_map):
@@ -555,9 +672,14 @@ def _seg_predict_probs_ms_tta(net, imgs, norm_fn, scales, is_sf=False, batch_siz
 
 def run_segmentation_chunked(
     unetpp_path, segformer_path, image_paths, save_dir=None,
+    gt_mask_paths=None, gt_species=None,
     scales=(512, 640), batch_size=4, chunk_size=32, workers=4,
 ):
-    """Low-RAM streaming UNet++ + SegFormer-B2 multi-scale TTA ensemble returning PNG-encoded masks."""
+    """Low-RAM streaming UNet++ + SegFormer-B2 multi-scale TTA ensemble returning PNG-encoded masks.
+
+    When gt_mask_paths and gt_species are supplied, accumulates 4x4 segmentation confusion matrix
+    and per-image foreground IoU/Dice on the fly (never leaking GT into model inputs).
+    """
     use_ens = segformer_path is not None
     unet_model = load_unetpp(unetpp_path)
     sf_model = load_segformer(segformer_path) if use_ens else None
@@ -568,6 +690,10 @@ def run_segmentation_chunked(
     total = len(image_paths)
     n_chunks = math.ceil(total / chunk_size)
     encoded_maps = []
+    cm_seg = np.zeros((4, 4), dtype=np.int64)
+    has_gt = gt_mask_paths is not None and gt_species is not None
+    per_img_seg = {}
+    gt_evaluated = 0
     t0 = time.time()
 
     for c_idx, start in enumerate(range(0, total, chunk_size), start=1):
@@ -590,22 +716,46 @@ def run_segmentation_chunked(
             p_blend = p_u.float()
             del p_u
 
-        for p_img, im, pb in zip(chunk_paths, chunk_imgs, p_blend):
+        for offset, (p_img, im, pb) in enumerate(zip(chunk_paths, chunk_imgs, p_blend)):
+            g_idx = start + offset
             pb_full = F.interpolate(pb[None], size=(im.height, im.width), mode="bilinear", align_corners=False)
             pred_cm = pb_full[0].argmax(0).byte().cpu().numpy()
             if save_dir is not None:
                 Image.fromarray(colorize_mask(pred_cm)).save(Path(save_dir) / f"{Path(p_img).stem}_segmentation.png")
+            if has_gt and gt_mask_paths[g_idx] and gt_species[g_idx] in SPECIES_TO_SEG_ID:
+                fg = load_mask(gt_mask_paths[g_idx], (im.width, im.height))
+                cls_id = SPECIES_TO_SEG_ID[gt_species[g_idx]]
+                gt_cm = fg.astype(np.int64) * cls_id
+                cm_seg += np.bincount(gt_cm.ravel() * 4 + pred_cm.astype(np.int64).ravel(), minlength=16).reshape(4, 4)
+                pred_fg = pred_cm == cls_id
+                inter = int(np.logical_and(fg, pred_fg).sum())
+                union = int(np.logical_or(fg, pred_fg).sum())
+                denom = int(fg.sum()) + int(pred_fg.sum())
+                per_img_seg[g_idx] = (
+                    (inter / union) if union > 0 else 1.0,
+                    (2.0 * inter / denom) if denom > 0 else 1.0,
+                )
+                gt_evaluated += 1
             encoded_maps.append(encode_mask_png(pred_cm))
 
         del chunk_imgs, p_blend
         gc.collect()
         if n_chunks > 1:
             el = time.time() - t0
-            print(f"  [Stage 2a] chunk {c_idx}/{n_chunks} ({end}/{total} imgs) | {el:.1f}s | ETA {fmt_eta(el, end, total)} | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
+            extra = ""
+            if gt_evaluated > 0:
+                m_now = metrics_from_cm(cm_seg)
+                extra = f" | mIoU {m_now['mIoU']:.4f} pixAcc {m_now['pixel_acc']:.4f}"
+            print(f"  [Stage 2a] chunk {c_idx}/{n_chunks} ({end}/{total} imgs){extra} | {el:.1f}s | ETA {fmt_eta(el, end, total)} | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
 
     del unet_model, sf_model
     free_gpu()
-    return encoded_maps
+    seg_metrics = metrics_from_cm(cm_seg) if gt_evaluated > 0 else None
+    if seg_metrics is not None:
+        seg_metrics["n_evaluated"] = gt_evaluated
+        seg_metrics["mean_fg_iou"] = float(np.mean([v[0] for v in per_img_seg.values()]))
+        seg_metrics["mean_fg_dice"] = float(np.mean([v[1] for v in per_img_seg.values()]))
+    return encoded_maps, seg_metrics, per_img_seg
 
 
 # ==========================================================================
@@ -980,48 +1130,76 @@ def box_iou(a, b):
     return inter / union if union > 0.0 else 0.0
 
 
-def _load_ckpt_classes(ckpt_path, key):
+def _load_catdog_classes(ckpt_path):
     if ckpt_path is None:
-        return None
+        return None, None
     ck = torch.load(ckpt_path, map_location="cpu", weights_only=False)
-    val = ck.get(key)
+    classes = list(ck.get("classes", [])) or None
+    cls_species = list(ck.get("class_species", [])) or None
     del ck
-    return list(val) if val is not None else None
+    return classes, cls_species
 
 
 def evaluate_part1_outputs(
-    items, records, encoded_maps, dets_by_idx,
-    bird_classes, catdog_classes, det_min_conf, out_dir,
+    df_in, layout_mode, records, seg_metrics, per_img_seg,
+    dets_by_idx, bird_top5_by_idx, bird_classes, catdog_classes,
+    det_min_conf, out_dir, bird_method,
 ):
-    """Automatically evaluate Part 1 predictions against any discovered ground truth."""
-    n_sp = sum(1 for it in items if it["true_species"] is not None)
-    n_sub = sum(1 for it in items if it["true_subclass"] is not None)
-    n_mask = sum(1 for it in items if it["gt_mask"] is not None and it["true_species"] is not None)
-    n_bbox = sum(1 for it in items if it["gt_bbox"] is not None and it["true_species"] == "bird")
+    """Automatically evaluate Part 1 predictions against any discovered ground truth.
+
+    Never leaks GT into model inputs. Reports strictly separate bird det vs seg methods
+    (NO ensembling), plus known-classes-only breakdown whenever unseen subclasses appear.
+    """
+    n_sp = int(df_in["has_species_gt"].sum())
+    n_sub = int(df_in["has_subclass_gt"].sum())
+    n_mask = int(df_in["has_mask_gt"].sum())
+    n_bbox = int(df_in["has_bbox_gt"].sum())
     if n_sp == 0 and n_sub == 0 and n_mask == 0 and n_bbox == 0:
-        return None
+        return None, "", ""
 
-    bird_known = set(bird_classes) if bird_classes is not None else None
-    catdog_known = set(catdog_classes) if catdog_classes is not None else None
+    bird_known_map = {c.lower(): c for c in bird_classes} if bird_classes is not None else None
+    catdog_known_map = {c.lower(): c for c in catdog_classes} if catdog_classes is not None else None
 
-    for it, r in zip(items, records):
-        t_sp = it["true_species"]
-        t_sub = it["true_subclass"]
+    for i, r in enumerate(records):
+        row = df_in.iloc[i]
+        t_sp = row["species"] if row["has_species_gt"] else None
+        t_sub = row["subclass"] if row["has_subclass_gt"] else None
         if t_sp is not None:
             r["true_species"] = t_sp
             r["species_correct"] = (r["species"] == t_sp)
+        if i in per_img_seg:
+            r["seg_iou"] = round(per_img_seg[i][0], 4)
+            r["seg_dice"] = round(per_img_seg[i][1], 4)
         if t_sub is not None:
             r["true_subclass"] = t_sub
-            if t_sp == "bird" and bird_known is not None:
-                is_known = t_sub in bird_known
-            elif t_sp in ("cat", "dog") and catdog_known is not None:
-                is_known = t_sub in catdog_known
+            if t_sp == "bird" and bird_known_map is not None:
+                is_known = t_sub.lower() in bird_known_map
+            elif t_sp in ("cat", "dog") and catdog_known_map is not None:
+                is_known = t_sub.lower() in catdog_known_map
             else:
                 is_known = None
             r["subclass_known"] = is_known
-            r["subclass_correct"] = (r["species"] == t_sp and r["subclass"] == t_sub) if is_known else None
+            if t_sp == "bird":
+                d_ok = (r["species"] == "bird" and r.get("subclass_detection", "").lower() == t_sub.lower())
+                s_ok = (r["species"] == "bird" and r.get("subclass_segmentation", "").lower() == t_sub.lower())
+                r["e2e_det_correct"] = bool(d_ok)
+                r["e2e_seg_correct"] = bool(s_ok)
+                r["subclass_correct"] = bool(s_ok if bird_method == "seg" else d_ok)
+                if i in bird_top5_by_idx:
+                    r["det_top5_ok"] = bool(bird_top5_by_idx[i][0])
+                    r["seg_top5_ok"] = bool(bird_top5_by_idx[i][1])
+            else:
+                ok = (r["species"] == t_sp and r.get("subclass", "").lower() == t_sub.lower())
+                r["e2e_det_correct"] = bool(ok)
+                r["e2e_seg_correct"] = bool(ok)
+                r["subclass_correct"] = bool(ok)
 
-    summary = {"n_images": len(items), "gt_counts": {"species": n_sp, "subclass": n_sub, "masks": n_mask, "bboxes": n_bbox}}
+    summary = {
+        "layout_mode": layout_mode,
+        "primary_bird_method": bird_method,
+        "n_images": len(df_in),
+        "gt_counts": {"species": n_sp, "subclass": n_sub, "masks": n_mask, "bboxes": n_bbox},
+    }
 
     # Stage 1: Species classification
     if n_sp > 0:
@@ -1030,14 +1208,14 @@ def evaluate_part1_outputs(
         correct = 0
         per_species = {}
         for sp in SPECIES:
-            sub = [(it["true_species"], r["species"]) for it, r in zip(items, records) if it["true_species"] == sp]
+            sub = [r for i, r in enumerate(records) if df_in.iloc[i]["has_species_gt"] and df_in.iloc[i]["species"] == sp]
             if sub:
-                c = sum(1 for t, p in sub if t == p)
+                c = sum(1 for r in sub if r["species"] == sp)
                 per_species[sp] = {"correct": c, "total": len(sub), "acc": round(c / len(sub), 6)}
-        for it, r in zip(items, records):
-            t_sp = it["true_species"]
-            if t_sp is None:
+        for i, r in enumerate(records):
+            if not df_in.iloc[i]["has_species_gt"]:
                 continue
+            t_sp = df_in.iloc[i]["species"]
             cm[sp_to_i[t_sp]][sp_to_i[r["species"]]] += 1
             if r["species"] == t_sp:
                 correct += 1
@@ -1050,76 +1228,31 @@ def evaluate_part1_outputs(
             "confusion_matrix": cm,
         }
 
-    # Stage 2a: 4-class segmentation vs ground-truth binary masks
-    if n_mask > 0:
-        cm4 = np.zeros((4, 4), dtype=np.int64)
-        fg_ious = []
-        fg_dices = []
-        n_eval = 0
-        for i, (it, r) in enumerate(zip(items, records)):
-            if it["gt_mask"] is None or it["true_species"] is None:
-                continue
-            pred_cm = decode_mask_png(encoded_maps[i])
-            gt_raw = cv2.imread(str(it["gt_mask"]), cv2.IMREAD_GRAYSCALE)
-            if gt_raw is None:
-                continue
-            if gt_raw.shape != pred_cm.shape:
-                gt_raw = cv2.resize(gt_raw, (pred_cm.shape[1], pred_cm.shape[0]), interpolation=cv2.INTER_NEAREST)
-            seg_id = SPECIES_TO_SEG_ID[it["true_species"]]
-            gt_fg = gt_raw >= 128
-            pred_fg = pred_cm == seg_id
-            gt_cm = np.zeros_like(pred_cm, dtype=np.uint8)
-            gt_cm[gt_fg] = seg_id
-
-            cm4 += np.bincount(gt_cm.ravel().astype(np.int32) * 4 + pred_cm.ravel().astype(np.int32), minlength=16).reshape(4, 4)
-            inter = int(np.logical_and(gt_fg, pred_fg).sum())
-            union = int(np.logical_or(gt_fg, pred_fg).sum())
-            denom = int(gt_fg.sum()) + int(pred_fg.sum())
-            iou_i = (inter / union) if union > 0 else 1.0
-            dice_i = (2.0 * inter / denom) if denom > 0 else 1.0
-            fg_ious.append(iou_i)
-            fg_dices.append(dice_i)
-            r["seg_iou"] = round(iou_i, 4)
-            r["seg_dice"] = round(dice_i, 4)
-            n_eval += 1
-
-        if n_eval > 0:
-            total_px = int(cm4.sum())
-            pixel_acc = float(np.trace(cm4) / total_px) if total_px > 0 else 0.0
-            per_cls_iou = {}
-            per_cls_dice = {}
-            for cid, cname in enumerate(SEG_CLASSES):
-                gt_sup = int(cm4[cid, :].sum())
-                if gt_sup == 0:
-                    continue
-                tp = int(cm4[cid, cid])
-                fp = int(cm4[:, cid].sum()) - tp
-                fn = gt_sup - tp
-                per_cls_iou[cname] = round(tp / (tp + fp + fn), 6) if (tp + fp + fn) > 0 else 0.0
-                per_cls_dice[cname] = round((2.0 * tp) / (2 * tp + fp + fn), 6) if (2 * tp + fp + fn) > 0 else 0.0
-            summary["stage2a_segmentation"] = {
-                "n_evaluated": n_eval,
-                "pixel_acc": round(pixel_acc, 6),
-                "mIoU": round(float(np.mean(list(per_cls_iou.values()))), 6) if per_cls_iou else 0.0,
-                "mDice": round(float(np.mean(list(per_cls_dice.values()))), 6) if per_cls_dice else 0.0,
-                "mean_fg_iou": round(float(np.mean(fg_ious)), 6),
-                "mean_fg_dice": round(float(np.mean(fg_dices)), 6),
-                "IoU": per_cls_iou,
-                "Dice": per_cls_dice,
-            }
+    # Stage 2a: 4-class segmentation (already accumulated chunk-by-chunk during Stage 2a)
+    if seg_metrics is not None:
+        summary["stage2a_segmentation"] = {
+            "n_evaluated": int(seg_metrics["n_evaluated"]),
+            "pixel_acc": round(seg_metrics["pixel_acc"], 6),
+            "mIoU": round(seg_metrics["mIoU"], 6),
+            "mDice": round(seg_metrics["mDice"], 6),
+            "mean_fg_iou": round(seg_metrics["mean_fg_iou"], 6),
+            "mean_fg_dice": round(seg_metrics["mean_fg_dice"], 6),
+            "IoU": {k: round(v, 6) for k, v in seg_metrics["IoU"].items()},
+            "Dice": {k: round(v, 6) for k, v in seg_metrics["Dice"].items()},
+        }
 
     # Stage 2b: Bird detection IoU vs ground-truth bboxes
     if n_bbox > 0:
-        routed_ious = []
+        routed_ious, all_ious = [], []
         no_det = 0
         total_bb = 0
-        for i, (it, r) in enumerate(zip(items, records)):
-            if it["gt_bbox"] is None or it["true_species"] != "bird":
+        for i, r in enumerate(records):
+            row = df_in.iloc[i]
+            if not row["has_bbox_gt"] or row["species"] != "bird":
                 continue
-            vals = it["gt_bbox"].read_text(encoding="utf-8").strip().split()
-            if len(vals) < 4:
+            gt_box = read_bbox(row["bbox_path"])
+            if gt_box is None:
                 continue
-            gt_box = [float(vals[0]), float(vals[1]), float(vals[2]), float(vals[3])]
             total_bb += 1
             if r["species"] == "bird":
                 det = dets_by_idx.get(i)
@@ -1129,7 +1262,10 @@ def evaluate_part1_outputs(
                     iou = 0.0
                     no_det += 1
                 routed_ious.append(iou)
+                all_ious.append(iou)
                 r["det_iou"] = round(iou, 4)
+            else:
+                all_ious.append(0.0)
         if total_bb > 0:
             summary["stage2b_bird_detection"] = {
                 "routed_true_birds": len(routed_ious),
@@ -1137,114 +1273,196 @@ def evaluate_part1_outputs(
                 "mean_IoU_routed": round(float(np.mean(routed_ious)), 6) if routed_ious else 0.0,
                 "acc_IoU>=0.50_routed": round(float(np.mean([v >= 0.50 for v in routed_ious])), 6) if routed_ious else 0.0,
                 "acc_IoU>=0.75_routed": round(float(np.mean([v >= 0.75 for v in routed_ious])), 6) if routed_ious else 0.0,
+                "mean_IoU_all_gt_birds": round(float(np.mean(all_ious)), 6),
+                "acc_IoU>=0.50_all_gt_birds": round(float(np.mean([v >= 0.50 for v in all_ious])), 6),
+                "acc_IoU>=0.75_all_gt_birds": round(float(np.mean([v >= 0.75 for v in all_ious])), 6),
                 f"no_detection_at_conf{det_min_conf}": no_det,
             }
 
-    # Stage 3a (Birds) & 3b (Cats/Dogs): known vs unseen separation
+    # Unseen class inventory
+    unseen_counts = {}
     if n_sub > 0:
-        bird_items = [(it, r) for it, r in zip(items, records) if it["true_species"] == "bird" and it["true_subclass"] is not None]
-        if bird_items and bird_known is not None:
-            b_known = [(it, r) for it, r in bird_items if it["true_subclass"] in bird_known]
-            b_unseen = [(it, r) for it, r in bird_items if it["true_subclass"] not in bird_known]
-            b_routed = [(it, r) for it, r in b_known if r["species"] == "bird"]
-            summary["stage3a_bird_recognition"] = {
-                "n_true_birds_known": len(b_known),
-                "n_routed_birds_known": len(b_routed),
-                "n_unseen_birds": len(b_unseen),
-                "unseen_bird_classes": sorted({it["true_subclass"] for it, _ in b_unseen}),
-                "det_top1_acc_all": round(sum(1 for it, r in b_known if r["species"] == "bird" and r.get("subclass_detection") == it["true_subclass"]) / len(b_known), 6) if b_known else None,
-                "seg_top1_acc_all": round(sum(1 for it, r in b_known if r["species"] == "bird" and r.get("subclass_segmentation") == it["true_subclass"]) / len(b_known), 6) if b_known else None,
-                "det_top1_acc_routed": round(sum(1 for it, r in b_routed if r.get("subclass_detection") == it["true_subclass"]) / len(b_routed), 6) if b_routed else None,
-                "seg_top1_acc_routed": round(sum(1 for it, r in b_routed if r.get("subclass_segmentation") == it["true_subclass"]) / len(b_routed), 6) if b_routed else None,
-            }
+        for i, r in enumerate(records):
+            row = df_in.iloc[i]
+            if row["has_subclass_gt"] and r.get("subclass_known") is False:
+                key = f"{row['species']}/{row['subclass']}"
+                unseen_counts[key] = unseen_counts.get(key, 0) + 1
+    summary["unseen_subclasses"] = dict(sorted(unseen_counts.items()))
+    summary["n_unseen_images"] = sum(unseen_counts.values())
 
-        pet_items = [(it, r) for it, r in zip(items, records) if it["true_species"] in ("cat", "dog") and it["true_subclass"] is not None]
-        if pet_items and catdog_known is not None:
-            p_known = [(it, r) for it, r in pet_items if it["true_subclass"] in catdog_known]
-            p_unseen = [(it, r) for it, r in pet_items if it["true_subclass"] not in catdog_known]
-            p_routed = [(it, r) for it, r in p_known if r["species"] == it["true_species"]]
-            c_known = [(it, r) for it, r in p_known if it["true_species"] == "cat"]
-            c_routed = [(it, r) for it, r in c_known if r["species"] == "cat"]
-            d_known = [(it, r) for it, r in p_known if it["true_species"] == "dog"]
-            d_routed = [(it, r) for it, r in d_known if r["species"] == "dog"]
-            summary["stage3b_catdog_recognition"] = {
-                "n_true_pets_known": len(p_known),
-                "n_routed_pets_known": len(p_routed),
-                "n_unseen_pets": len(p_unseen),
-                "unseen_pet_classes": sorted({it["true_subclass"] for it, _ in p_unseen}),
-                "catdog_seg_acc_all": round(sum(1 for it, r in p_known if r["species"] == it["true_species"] and r.get("subclass") == it["true_subclass"]) / len(p_known), 6) if p_known else None,
-                "catdog_seg_acc_routed": round(sum(1 for it, r in p_routed if r.get("subclass") == it["true_subclass"]) / len(p_routed), 6) if p_routed else None,
-                "cat_seg_acc_all": round(sum(1 for it, r in c_known if r["species"] == "cat" and r.get("subclass") == it["true_subclass"]) / len(c_known), 6) if c_known else None,
-                "cat_seg_acc_routed": round(sum(1 for it, r in c_routed if r.get("subclass") == it["true_subclass"]) / len(c_routed), 6) if c_routed else None,
-                "dog_seg_acc_all": round(sum(1 for it, r in d_known if r["species"] == "dog" and r.get("subclass") == it["true_subclass"]) / len(d_known), 6) if d_known else None,
-                "dog_seg_acc_routed": round(sum(1 for it, r in d_routed if r.get("subclass") == it["true_subclass"]) / len(d_routed), 6) if d_routed else None,
-            }
+    # Stage 3a (Birds) & 3b (Cats/Dogs): all GT & known-classes-only
+    def _bird_stats(pair_list):
+        if not pair_list:
+            return None
+        n_t = len(pair_list)
+        routed = [(i, r) for i, r in pair_list if r["species"] == "bird"]
+        det_t1_all = sum(1 for i, r in pair_list if r["species"] == "bird" and r.get("subclass_detection", "").lower() == df_in.iloc[i]["subclass"].lower())
+        seg_t1_all = sum(1 for i, r in pair_list if r["species"] == "bird" and r.get("subclass_segmentation", "").lower() == df_in.iloc[i]["subclass"].lower())
+        det_t5_all = sum(1 for i, r in pair_list if r.get("det_top5_ok") is True)
+        seg_t5_all = sum(1 for i, r in pair_list if r.get("seg_top5_ok") is True)
+        return {
+            "n_total": n_t,
+            "n_routed": len(routed),
+            "det_top1_acc_all": round(det_t1_all / n_t, 6),
+            "seg_top1_acc_all": round(seg_t1_all / n_t, 6),
+            "det_top5_acc_all": round(det_t5_all / n_t, 6),
+            "seg_top5_acc_all": round(seg_t5_all / n_t, 6),
+            "det_top1_acc_routed": round(det_t1_all / len(routed), 6) if routed else None,
+            "seg_top1_acc_routed": round(seg_t1_all / len(routed), 6) if routed else None,
+        }
 
-        # End-to-End exact accuracy on known-subclass images
-        known_all = [(it, r) for it, r in zip(items, records) if r.get("subclass_known") is True]
-        if known_all:
-            e2e = {
-                "overall_correct": sum(1 for it, r in known_all if r["species"] == it["true_species"] and r.get("subclass") == it["true_subclass"]),
-                "overall_total": len(known_all),
-            }
-            e2e["overall_exact_acc"] = round(e2e["overall_correct"] / e2e["overall_total"], 6)
+    def _pet_stats(pair_list):
+        if not pair_list:
+            return None
+        c_list = [(i, r) for i, r in pair_list if df_in.iloc[i]["species"] == "cat"]
+        d_list = [(i, r) for i, r in pair_list if df_in.iloc[i]["species"] == "dog"]
+        p_ok = sum(1 for i, r in pair_list if r["species"] == df_in.iloc[i]["species"] and r.get("subclass", "").lower() == df_in.iloc[i]["subclass"].lower())
+        p_routed = [(i, r) for i, r in pair_list if r["species"] == df_in.iloc[i]["species"]]
+        c_ok = sum(1 for i, r in c_list if r["species"] == "cat" and r.get("subclass", "").lower() == df_in.iloc[i]["subclass"].lower())
+        d_ok = sum(1 for i, r in d_list if r["species"] == "dog" and r.get("subclass", "").lower() == df_in.iloc[i]["subclass"].lower())
+        return {
+            "n_total": len(pair_list),
+            "n_routed": len(p_routed),
+            "catdog_seg_acc_all": round(p_ok / len(pair_list), 6),
+            "catdog_seg_acc_routed": round(p_ok / len(p_routed), 6) if p_routed else None,
+            "cat_seg_acc_all": round(c_ok / len(c_list), 6) if c_list else None,
+            "dog_seg_acc_all": round(d_ok / len(d_list), 6) if d_list else None,
+        }
+
+    def _e2e_block(pair_list):
+        if not pair_list:
+            return None
+        res = {}
+        for pipe_name, col in (("bird_det_pipeline", "e2e_det_correct"), ("bird_seg_pipeline", "e2e_seg_correct")):
+            ok_all = sum(1 for _, r in pair_list if r.get(col) is True)
+            blk = {"overall_correct": ok_all, "overall_total": len(pair_list), "overall_exact_acc": round(ok_all / len(pair_list), 6)}
             for sp in SPECIES:
-                sub = [(it, r) for it, r in known_all if it["true_species"] == sp]
+                sub = [(i, r) for i, r in pair_list if df_in.iloc[i]["species"] == sp]
                 if sub:
-                    c = sum(1 for it, r in sub if r["species"] == sp and r.get("subclass") == it["true_subclass"])
-                    e2e[f"{sp}_e2e_acc"] = round(c / len(sub), 6)
-                    e2e[f"{sp}_e2e_correct"] = c
-                    e2e[f"{sp}_e2e_total"] = len(sub)
-            summary["end_to_end"] = e2e
+                    c = sum(1 for _, r in sub if r.get(col) is True)
+                    blk[f"{sp}_e2e_correct"] = c
+                    blk[f"{sp}_e2e_total"] = len(sub)
+                    blk[f"{sp}_e2e_acc"] = round(c / len(sub), 6)
+            res[pipe_name] = blk
+        return res
+
+    if n_sub > 0:
+        sub_all = [(i, r) for i, r in enumerate(records) if df_in.iloc[i]["has_subclass_gt"]]
+        sub_known = [(i, r) for i, r in sub_all if r.get("subclass_known") is not False]
+
+        b_all = [(i, r) for i, r in sub_all if df_in.iloc[i]["species"] == "bird"]
+        b_known = [(i, r) for i, r in sub_known if df_in.iloc[i]["species"] == "bird"]
+        if b_all:
+            summary["stage3a_bird_recognition"] = {
+                "all": _bird_stats(b_all),
+                "known_only": _bird_stats(b_known) if len(b_known) != len(b_all) else None,
+                "n_unseen": len(b_all) - len(b_known),
+            }
+
+        p_all = [(i, r) for i, r in sub_all if df_in.iloc[i]["species"] in ("cat", "dog")]
+        p_known = [(i, r) for i, r in sub_known if df_in.iloc[i]["species"] in ("cat", "dog")]
+        if p_all:
+            summary["stage3b_catdog_recognition"] = {
+                "all": _pet_stats(p_all),
+                "known_only": _pet_stats(p_known) if len(p_known) != len(p_all) else None,
+                "n_unseen": len(p_all) - len(p_known),
+            }
+
+        summary["end_to_end"] = _e2e_block(sub_all)
+        if len(sub_known) != len(sub_all):
+            summary["end_to_end_known_only"] = _e2e_block(sub_known)
 
     out_json = Path(out_dir) / "evaluation_summary.json"
+    out_txt = Path(out_dir) / "evaluation_summary.txt"
     out_json.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    report_text, banner_text = format_eval_report(summary, det_min_conf=det_min_conf, out_json=out_json, out_txt=out_txt)
+    out_txt.write_text(report_text + "\n", encoding="utf-8")
+    return summary, report_text, banner_text
 
-    print("\n  === Automatic Ground-Truth Evaluation ===", flush=True)
+
+def format_eval_report(summary, det_min_conf=0.25, out_json=None, out_txt=None):
+    """Build (report_text, banner_text) from an evaluation summary dict."""
+    n_imgs = summary.get("n_images", 0)
+    unseen_counts = summary.get("unseen_subclasses", {})
+    lines = [f"Results ({n_imgs} images):"]
+    b1_parts = []
+    b2_parts = []
     if "stage1" in summary:
         s1 = summary["stage1"]
-        parts = ", ".join(f"{k}: {v['correct']}/{v['total']} ({100*v['acc']:.2f}%)" for k, v in s1["per_species"].items())
-        print(f"  [Eval Stage 1]  Species acc: {s1['correct']}/{s1['total']} ({100*s1['acc']:.2f}%) | {parts}", flush=True)
+        parts = ", ".join(f"{k}: {v['correct']}/{v['total']}" for k, v in s1["per_species"].items())
+        lines.append(f"  Stage 1 (species): {100*s1['acc']:.2f}% ({s1['correct']}/{s1['total']}) [{parts}]")
+        b1_parts.append(f"S1: {100*s1['acc']:.2f}% ({s1['correct']}/{s1['total']})")
     if "stage2a_segmentation" in summary:
         s2 = summary["stage2a_segmentation"]
-        print(
-            f"  [Eval Stage 2a] Seg (n={s2['n_evaluated']}): pixel_acc={100*s2['pixel_acc']:.2f}% | "
-            f"mIoU={s2['mIoU']:.4f} | mDice={s2['mDice']:.4f} | "
-            f"mean_fg_IoU={s2['mean_fg_iou']:.4f} | mean_fg_Dice={s2['mean_fg_dice']:.4f}",
-            flush=True,
+        lines.append(
+            f"  Stage 2a (segmentation): mIoU {100*s2['mIoU']:.2f}%, "
+            f"pixel acc {100*s2['pixel_acc']:.2f}%, mDice {100*s2['mDice']:.2f}%"
         )
+        b1_parts.append(f"S2a mIoU: {100*s2['mIoU']:.2f}%")
     if "stage2b_bird_detection" in summary:
         sd = summary["stage2b_bird_detection"]
-        print(
-            f"  [Eval Stage 2b] Bird det (routed {sd['routed_true_birds']}/{sd['total_true_birds_with_bbox']}): "
-            f"mean_IoU={sd['mean_IoU_routed']:.4f} | IoU>=0.5={100*sd['acc_IoU>=0.50_routed']:.2f}% | "
-            f"IoU>=0.75={100*sd['acc_IoU>=0.75_routed']:.2f}%",
-            flush=True,
+        miss_key = f"no_detection_at_conf{det_min_conf}"
+        lines.append(
+            f"  Stage 2b (bird detection): mean IoU {100*sd['mean_IoU_all_gt_birds']:.2f}%, "
+            f"IoU>=0.5: {100*sd['acc_IoU>=0.50_all_gt_birds']:.2f}%, "
+            f"IoU>=0.75: {100*sd['acc_IoU>=0.75_all_gt_birds']:.2f}% "
+            f"(misses: {sd.get(miss_key, 0)})"
         )
+        b1_parts.append(f"S2b IoU: {100*sd['mean_IoU_all_gt_birds']:.2f}%")
     if "stage3a_bird_recognition" in summary:
         sb = summary["stage3a_bird_recognition"]
-        det_a = f"{100*sb['det_top1_acc_all']:.2f}%" if sb["det_top1_acc_all"] is not None else "n/a"
-        seg_a = f"{100*sb['seg_top1_acc_all']:.2f}%" if sb["seg_top1_acc_all"] is not None else "n/a"
-        print(
-            f"  [Eval Stage 3a] Birds (known={sb['n_true_birds_known']}, unseen={sb['n_unseen_birds']}): "
-            f"det_top1={det_a} | seg_top1={seg_a}",
-            flush=True,
-        )
+        ba = sb["all"]
+        lines.append(f"  Stage 3a (birds, det): {100*ba['det_top1_acc_all']:.2f}% top-1, {100*ba['det_top5_acc_all']:.2f}% top-5")
+        lines.append(f"  Stage 3a (birds, seg): {100*ba['seg_top1_acc_all']:.2f}% top-1, {100*ba['seg_top5_acc_all']:.2f}% top-5")
+        if sb["known_only"]:
+            bk = sb["known_only"]
+            lines.append(
+                f"  Stage 3a known birds only ({bk['n_total']} images): "
+                f"det {100*bk['det_top1_acc_all']:.2f}% top-1 ({100*bk['det_top5_acc_all']:.2f}% top-5), "
+                f"seg {100*bk['seg_top1_acc_all']:.2f}% top-1 ({100*bk['seg_top5_acc_all']:.2f}% top-5)"
+            )
     if "stage3b_catdog_recognition" in summary:
         sp = summary["stage3b_catdog_recognition"]
-        all_a = f"{100*sp['catdog_seg_acc_all']:.2f}%" if sp["catdog_seg_acc_all"] is not None else "n/a"
-        cat_a = f"{100*sp['cat_seg_acc_all']:.2f}%" if sp["cat_seg_acc_all"] is not None else "n/a"
-        dog_a = f"{100*sp['dog_seg_acc_all']:.2f}%" if sp["dog_seg_acc_all"] is not None else "n/a"
-        print(
-            f"  [Eval Stage 3b] Cats & Dogs (known={sp['n_true_pets_known']}, unseen={sp['n_unseen_pets']}): "
-            f"overall={all_a} | cat={cat_a} | dog={dog_a}",
-            flush=True,
-        )
+        pa = sp["all"]
+        ca = f"{100*pa['cat_seg_acc_all']:.2f}%" if pa["cat_seg_acc_all"] is not None else "n/a"
+        da = f"{100*pa['dog_seg_acc_all']:.2f}%" if pa["dog_seg_acc_all"] is not None else "n/a"
+        lines.append(f"  Stage 3b (cats & dogs): {100*pa['catdog_seg_acc_all']:.2f}% (cat: {ca}, dog: {da})")
+        if sp["known_only"]:
+            pk = sp["known_only"]
+            ck = f"{100*pk['cat_seg_acc_all']:.2f}%" if pk["cat_seg_acc_all"] is not None else "n/a"
+            dk = f"{100*pk['dog_seg_acc_all']:.2f}%" if pk["dog_seg_acc_all"] is not None else "n/a"
+            lines.append(f"  Stage 3b known pets only ({pk['n_total']} images): {100*pk['catdog_seg_acc_all']:.2f}% (cat: {ck}, dog: {dk})")
     if "end_to_end" in summary:
-        e2 = summary["end_to_end"]
-        print(f"  [Eval E2E]      Known classes exact acc: {e2['overall_correct']}/{e2['overall_total']} ({100*e2['overall_exact_acc']:.2f}%)", flush=True)
-    print(f"  Evaluation summary -> {out_json}\n", flush=True)
-    return summary
+        ed = summary["end_to_end"]["bird_det_pipeline"]
+        es = summary["end_to_end"]["bird_seg_pipeline"]
+        lines.append("")
+        lines.append(f"  End-to-end (bird=det): {100*ed['overall_exact_acc']:.2f}% ({ed['overall_correct']}/{ed['overall_total']})")
+        lines.append(f"  End-to-end (bird=seg): {100*es['overall_exact_acc']:.2f}% ({es['overall_correct']}/{es['overall_total']})")
+        b2_parts.append(f"E2E Det: {100*ed['overall_exact_acc']:.2f}% ({ed['overall_correct']}/{ed['overall_total']})")
+        b2_parts.append(f"E2E Seg: {100*es['overall_exact_acc']:.2f}% ({es['overall_correct']}/{es['overall_total']})")
+        if "end_to_end_known_only" in summary:
+            edk = summary["end_to_end_known_only"]["bird_det_pipeline"]
+            esk = summary["end_to_end_known_only"]["bird_seg_pipeline"]
+            lines.append(
+                f"  Known classes only (bird=det): {100*edk['overall_exact_acc']:.2f}% ({edk['overall_correct']}/{edk['overall_total']})"
+            )
+            lines.append(
+                f"  Known classes only (bird=seg): {100*esk['overall_exact_acc']:.2f}% ({esk['overall_correct']}/{esk['overall_total']})"
+            )
+            b2_parts.append(f"Known Det: {100*edk['overall_exact_acc']:.2f}%")
+            b2_parts.append(f"Known Seg: {100*esk['overall_exact_acc']:.2f}%")
+    if unseen_counts:
+        listed = ", ".join(f"{k} ({v})" for k, v in sorted(unseen_counts.items()))
+        lines.append(f"  Unseen classes ({sum(unseen_counts.values())} images): {listed}")
+    if out_json is not None:
+        lines.append(f"  Saved: {out_json}")
+    report_text = "\n".join(lines)
+    banner_lines = []
+    if b1_parts:
+        banner_lines.append(" | ".join(b1_parts))
+    if b2_parts:
+        banner_lines.append(" | ".join(b2_parts))
+    return report_text, "\n".join(banner_lines)
 
 
 # ==========================================================================
@@ -1261,23 +1479,6 @@ def part1_pipeline(
 ):
     out_dir = Path(out_dir) / "pipeline"
     out_dir.mkdir(parents=True, exist_ok=True)
-    items = discover_test_items(test_dir)
-    image_paths = [str(it["path"]) for it in items]
-    print(f"PART 1 (Integrated Pipeline): {len(image_paths)} image(s) in {test_dir}", flush=True)
-    gt_sp = sum(1 for it in items if it["true_species"] is not None)
-    gt_sub = sum(1 for it in items if it["true_subclass"] is not None)
-    gt_mask = sum(1 for it in items if it["gt_mask"] is not None)
-    gt_bbox = sum(1 for it in items if it["gt_bbox"] is not None)
-    if gt_sp or gt_sub or gt_mask or gt_bbox:
-        print(
-            f"  Detected ground truth: species={gt_sp}, subclasses={gt_sub}, "
-            f"masks={gt_mask}, bboxes={gt_bbox} (masks/ & bboxes/ excluded from inference)",
-            flush=True,
-        )
-    print(f"  Settings: seg_batch={seg_batch_size}, chunk={seg_chunk_size}, yolo_batch={yolo_batch_size}, catdog_batch={catdog_batch_size}, workers={workers}, bird_method={bird_method}", flush=True)
-    if not image_paths:
-        print(f"  No images found. Place test images in: {test_dir}", flush=True)
-        return []
 
     stage1_path = find_model(models_dir, "stage1_classifier.pt")
     unetpp_path = find_model(models_dir, "segmentation_unetpp_effv2m.pt")
@@ -1299,6 +1500,32 @@ def part1_pipeline(
     if missing:
         raise FileNotFoundError(f"Missing required model(s) under {models_dir}: {missing}")
 
+    df_in, layout_mode = discover_test_inputs(test_dir)
+    if layout_mode != "structured_dataset" and not df_in.empty and not df_in["has_subclass_gt"].any():
+        kb_ck = torch.load(bird_crop_path, map_location="cpu", weights_only=False)
+        known_birds = list(kb_ck.get("proto_classes", []))
+        del kb_ck
+        cd_cls, cd_sp = _load_catdog_classes(catdog_seg_paths[0])
+        known_pets = list(zip(cd_cls, cd_sp)) if (cd_cls and cd_sp) else None
+        df_in, layout_mode = discover_test_inputs(test_dir, known_birds=known_birds, known_pets=known_pets)
+
+    image_paths = df_in["path"].tolist()
+    print(f"Part 1: {len(image_paths)} images in {test_dir}", flush=True)
+    gt_sp = int(df_in["has_species_gt"].sum())
+    gt_sub = int(df_in["has_subclass_gt"].sum())
+    gt_mask = int(df_in["has_mask_gt"].sum())
+    gt_bbox = int(df_in["has_bbox_gt"].sum())
+    if gt_sp or gt_sub or gt_mask or gt_bbox:
+        print(
+            f"  Ground truth found: species={gt_sp}, subclasses={gt_sub}, "
+            f"masks={gt_mask}, bboxes={gt_bbox}",
+            flush=True,
+        )
+    print(f"  Settings: seg_batch={seg_batch_size}, chunk={seg_chunk_size}, yolo_batch={yolo_batch_size}, catdog_batch={catdog_batch_size}, workers={workers}, bird_method={bird_method}", flush=True)
+    if not image_paths:
+        print(f"  No images found. Place test images in: {test_dir}", flush=True)
+        return []
+
     reset_peak_vram()
     t_total = time.time()
 
@@ -1309,8 +1536,11 @@ def part1_pipeline(
 
     # Stage 2a: 4-class segmentation (streams chunks + saves masks immediately + lossless PNG bytes)
     t0 = time.time()
-    encoded_maps = run_segmentation_chunked(
+    gt_mask_paths = df_in["mask_path"].tolist() if gt_mask > 0 else None
+    gt_species = df_in["species"].tolist() if gt_mask > 0 else None
+    encoded_maps, seg_metrics, per_img_seg = run_segmentation_chunked(
         unetpp_path, segformer_path, image_paths, save_dir=out_dir,
+        gt_mask_paths=gt_mask_paths, gt_species=gt_species,
         scales=seg_scales, batch_size=seg_batch_size, chunk_size=seg_chunk_size, workers=workers,
     )
     seg_label = "UNet++ + SegFormer-B2" if segformer_path else "UNet++ only"
@@ -1319,10 +1549,11 @@ def part1_pipeline(
     bird_idx = [i for i, s in enumerate(species_list) if s == "bird"]
     pet_idx = [i for i, s in enumerate(species_list) if s != "bird"]
     records = [
-        {"image": Path(it["path"]).name, "path": it["rel_path"], "species": s, "species_conf": round(c, 4)}
-        for it, s, c in zip(items, species_list, sp_confs)
+        {"image": Path(p).name, "path": rp, "species": s, "species_conf": round(c, 4)}
+        for p, rp, s, c in zip(image_paths, df_in["rel_path"].tolist(), species_list, sp_confs)
     ]
     dets_by_idx = {}
+    bird_top5_by_idx = {}
     bird_classes = None
     catdog_classes = None
 
@@ -1351,20 +1582,31 @@ def part1_pipeline(
         s_det = bird_scores(e_crop, ck_crop)
         s_seg = bird_scores(e_seg, ck_seg)
         bird_classes = ck_crop["proto_classes"]
+        bird_classes_lower = [c.lower() for c in bird_classes]
+        t5_det = s_det.topk(min(5, len(bird_classes)), dim=1).indices.numpy()
+        t5_seg = s_seg.topk(min(5, len(bird_classes)), dim=1).indices.numpy()
         print(f"  [Stage 3a] ResNet-12 crop & seg (separate, not ensembled; {len(bird_idx)} birds) done in {time.time() - t0:.1f}s | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
 
         for k, idx in enumerate(bird_idx):
             p = Path(image_paths[idx])
             det = dets[k]
-            sub_det = bird_classes[int(s_det[k].argmax())]
-            sub_seg = bird_classes[int(s_seg[k].argmax())]
+            sub_det = bird_classes[int(t5_det[k, 0])]
+            sub_seg = bird_classes[int(t5_seg[k, 0])]
             sub_primary = sub_seg if bird_method == "seg" else sub_det
             records[idx].update(
                 subclass=sub_primary,
                 subclass_detection=sub_det,
                 subclass_segmentation=sub_seg,
+                sim_detection=round(float(s_det[k].max()), 4),
+                sim_segmentation=round(float(s_seg[k].max()), 4),
                 det_conf=round(det[4], 4) if det is not None else 0.0,
             )
+            if df_in.iloc[idx]["has_subclass_gt"] and df_in.iloc[idx]["species"] == "bird":
+                t_sub_l = df_in.iloc[idx]["subclass"].lower()
+                bird_top5_by_idx[idx] = (
+                    t_sub_l in [bird_classes_lower[j] for j in t5_det[k]],
+                    t_sub_l in [bird_classes_lower[j] for j in t5_seg[k]],
+                )
             vis = load_rgb(p)
             d = ImageDraw.Draw(vis)
             if det is not None:
@@ -1399,35 +1641,37 @@ def part1_pipeline(
             (out_dir / f"{p.stem}.txt").write_text(f"{sp}\n{pred}\n", encoding="utf-8")
         del pet_enc_maps
 
-    # Ensure known class lists are available for GT evaluation even if one branch had 0 routed images
-    if bird_classes is None and any(it["true_species"] == "bird" and it["true_subclass"] is not None for it in items):
-        bird_classes = _load_ckpt_classes(bird_crop_path, "proto_classes")
-    if catdog_classes is None and any(it["true_species"] in ("cat", "dog") and it["true_subclass"] is not None for it in items):
-        catdog_classes = _load_ckpt_classes(catdog_seg_paths[0] if catdog_seg_paths else None, "classes")
-
-    evaluate_part1_outputs(
-        items, records, encoded_maps, dets_by_idx,
-        bird_classes, catdog_classes, det_min_conf, out_dir,
-    )
-
     del encoded_maps
     gc.collect()
 
+    # Ensure known class lists are available for GT evaluation even if one branch had 0 routed images
+    if bird_classes is None and ((df_in["species"] == "bird") & df_in["has_subclass_gt"]).any():
+        ck_tmp = torch.load(bird_crop_path, map_location="cpu", weights_only=False)
+        bird_classes = list(ck_tmp.get("proto_classes", [])) or None
+        del ck_tmp
+    if catdog_classes is None and (df_in["species"].isin(["cat", "dog"]) & df_in["has_subclass_gt"]).any():
+        catdog_classes, _ = _load_catdog_classes(catdog_seg_paths[0] if catdog_seg_paths else None)
+
+    _, report_text, banner_text = evaluate_part1_outputs(
+        df_in, layout_mode, records, seg_metrics, per_img_seg,
+        dets_by_idx, bird_top5_by_idx, bird_classes, catdog_classes,
+        det_min_conf, out_dir, bird_method,
+    )
+
     elapsed = time.time() - t_total
     pd.DataFrame(records).to_csv(out_dir / "predictions.csv", index=False)
-    for i, r in enumerate(records[:50], 1):
+    for i, r in enumerate(records[:20], 1):
         extra = (
             f"  [det: {r['subclass_detection']} | seg: {r['subclass_segmentation']}]"
             if r["species"] == "bird" else ""
         )
         print(f"  [{i}/{len(records)}] {r['image']}: {r['species']} -> {r['subclass']}{extra}", flush=True)
-    if len(records) > 50:
-        print(f"  ... ({len(records) - 50} more rows written to {out_dir / 'predictions.csv'})", flush=True)
-    print(f"  Total: {elapsed:.1f}s ({1000 * elapsed / len(records):.0f} ms/img) | peak VRAM {peak_vram_mb():.0f} MB | outputs -> {out_dir}", flush=True)
+    if len(records) > 20:
+        print(f"  ... ({len(records) - 20} more rows written to {out_dir / 'predictions.csv'})", flush=True)
 
     # Save summary grid (up to 12 images)
     n = min(len(records), 12)
-    src = {r["path"]: str(it["path"]) for it, r in zip(items, records)}
+    src = {r["path"]: p for p, r in zip(image_paths, records)}
     fig, axes = plt.subplots(n, 3, figsize=(12, 3.4 * n), squeeze=False)
     for row, r in zip(axes, records[:n]):
         stem = Path(r["image"]).stem
@@ -1444,9 +1688,17 @@ def part1_pipeline(
         row[2].set_title("segmentation mask", fontsize=9)
         for a in row:
             a.axis("off")
-    plt.tight_layout()
+    if banner_text:
+        fig.suptitle(banner_text, fontsize=10, fontweight="bold")
+        plt.tight_layout(rect=[0, 0, 1, 0.96])
+    else:
+        plt.tight_layout()
     plt.savefig(out_dir / "summary.png", dpi=90)
     plt.close()
+
+    if report_text:
+        print("\n" + report_text + "\n", flush=True)
+    print(f"  Total: {elapsed:.1f}s ({1000 * elapsed / len(records):.0f} ms/img) | peak VRAM {peak_vram_mb():.0f} MB | outputs -> {out_dir}", flush=True)
     return records
 
 
@@ -1472,26 +1724,29 @@ def resolve_unseen_thresholds(models_dir, override=None):
     return {"crop": 0.365, "seg": 0.380}, "default"
 
 
-def _save_unseen_result(method_label, anchor, vis_a_png, e_a, items, vis_g_pngs, e_g, threshold, out_dir):
+def _save_unseen_result(method_label, anchor, vis_a_png, e_a, items, vis_g_pngs, e_g, threshold, out_dir, name_override=None, quiet=False):
     sims = (e_g @ e_a).numpy()
     table = pd.DataFrame({
-        "image": [p.name for p, _ in items],
+        "image": [Path(p).name for p, _ in items],
         "category": [c for _, c in items],
         "similarity": sims.round(4),
     })
     per_cat = table.groupby("category").similarity.mean().sort_values(ascending=False)
     best_cat, best_sim = per_cat.index[0], float(per_cat.iloc[0])
+    margin = (best_sim - float(per_cat.iloc[1])) if len(per_cat) >= 2 else None
     decision = best_cat if best_sim >= threshold else "no match"
+    base_name = name_override or f"{Path(anchor).stem}_{method_label}"
     lines = [
         f"method: {method_label}",
-        f"anchor: {anchor.name}",
+        f"anchor: {Path(anchor).name}",
         f"result: {decision}",
         f"best similarity: {best_sim:.4f} ('{best_cat}') | threshold {threshold:.4f}",
         "",
         "similarity per category:",
     ] + [f"  {c}: {s:.4f}" for c, s in per_cat.items()]
-    (out_dir / f"{anchor.stem}_{method_label}_result.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print("\n".join(lines), flush=True)
+    (Path(out_dir) / f"{base_name}_result.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    if not quiet:
+        print("\n".join(lines), flush=True)
 
     order = np.argsort(-sims)
     n = len(order) + 1
@@ -1508,28 +1763,294 @@ def _save_unseen_result(method_label, anchor, vis_a_png, e_a, items, vis_g_pngs,
         color = "green" if (decision != "no match" and items[j][1] == best_cat) else "black"
         a.set_title(f"{items[j][1][:22]}\ncos {sims[j]:.3f}", fontsize=8, color=color)
     plt.tight_layout()
-    plt.savefig(out_dir / f"{anchor.stem}_{method_label}_result.png", dpi=90)
+    plt.savefig(Path(out_dir) / f"{base_name}_result.png", dpi=90)
     plt.close()
+    return decision, best_cat, best_sim, margin
+
+
+def _discover_anchor_items(anchor_dir):
+    """Return list of (path, true_category_or_None) from anchor_dir."""
+    adir = Path(anchor_dir)
+    if not adir.is_dir():
+        return []
+    subdirs = sorted(d for d in adir.iterdir() if d.is_dir() and not d.name.startswith("."))
+    if subdirs:
+        return [(p, d.name) for d in subdirs for p in list_images(d)]
+    return [(p, None) for p in list_images(adir)]
+
+
+def _resolve_unseen_birds_dir(folder):
+    """Accept a folder of species subfolders, or auto-resolve <dir>/Birds/images."""
+    p = Path(folder)
+    if not p.is_dir():
+        raise FileNotFoundError(f"Unseen-bird eval folder not found: {p}")
+    sub_map = _dir_map(p)
+    if "birds" in sub_map:
+        b_map = _dir_map(sub_map["birds"])
+        if "images" in b_map:
+            return b_map["images"]
+    if "images" in sub_map:
+        img_subs = [d for d in sub_map["images"].iterdir() if d.is_dir()]
+        if img_subs:
+            return sub_map["images"]
+    return p
+
+
+def _episodic_match_eval(emb, labels, k_shot, n_way=5, n_episodes=2000, seed=42):
+    """Closed-set N-way k-shot episodic accuracy + per-species accuracy using mean cosine prototypes."""
+    rng = np.random.RandomState(seed)
+    classes = sorted(np.unique(labels))
+    by_c = {c: np.where(labels == c)[0] for c in classes}
+    by_c = {c: v for c, v in by_c.items() if len(v) >= k_shot + 1}
+    if len(by_c) < 2:
+        return None, {}
+    avail = sorted(by_c.keys())
+    nw = min(n_way, len(avail))
+    correct_total, count_total = 0, 0
+    per_cls_ok = {c: 0 for c in avail}
+    per_cls_n = {c: 0 for c in avail}
+    for _ in range(n_episodes):
+        ep_cls = rng.choice(avail, nw, replace=False)
+        sup_protos, qry_embs, qry_y = [], [], []
+        for j, c in enumerate(ep_cls):
+            idx = rng.permutation(by_c[c])
+            nq = min(15, len(idx) - k_shot)
+            sup_protos.append(F.normalize(emb[idx[:k_shot]].mean(0), dim=-1))
+            qry_embs.append(emb[idx[k_shot:k_shot + nq]])
+            qry_y.extend([j] * nq)
+        proto_mat = torch.stack(sup_protos)
+        preds = (torch.cat(qry_embs) @ proto_mat.t()).argmax(1).numpy()
+        qy = np.array(qry_y)
+        hits = (preds == qy)
+        correct_total += int(hits.sum())
+        count_total += len(hits)
+        for j, c in enumerate(ep_cls):
+            mask = (qy == j)
+            per_cls_ok[c] += int(hits[mask].sum())
+            per_cls_n[c] += int(mask.sum())
+    per_cls_acc = {c: round(per_cls_ok[c] / per_cls_n[c], 6) for c in avail if per_cls_n[c] > 0}
+    return float(correct_total / count_total), per_cls_acc
+
+
+def _simulate_open_set_trials(emb, labels, gallery_size, k_gal, threshold, n_trials=3000, seed=42):
+    """Open-set anchor vs gallery match / no-match simulation matching part2_unseen_birds scoring.
+
+    Each gallery category is scored by mean cosine similarity across its k_gal images.
+    """
+    from sklearn.metrics import roc_auc_score
+    rng = np.random.RandomState(seed)
+    classes = np.array(sorted(np.unique(labels)))
+    by_c = {c: np.where(labels == c)[0] for c in classes}
+    eligible = np.array([c for c in classes if len(by_c[c]) >= max(2, k_gal + 1)])
+    if len(eligible) < 2:
+        return None
+    G = min(int(gallery_size), len(eligible) - 1)
+    max_sims = np.empty(n_trials, dtype=np.float64)
+    has_match = np.zeros(n_trials, dtype=bool)
+    argmax_ok = np.zeros(n_trials, dtype=bool)
+
+    for t in range(n_trials):
+        anchor_c = rng.choice(eligible)
+        others = rng.choice(eligible[eligible != anchor_c], G, replace=False)
+        match = (t % 2 == 0)
+        if match:
+            pool = rng.choice(by_c[anchor_c], k_gal + 1, replace=False)
+            a_idx = pool[0]
+            cat_embs = [emb[pool[1:1 + k_gal]]]
+            for oc in others[:G - 1]:
+                o_idx = rng.choice(by_c[oc], k_gal, replace=False)
+                cat_embs.append(emb[o_idx])
+        else:
+            a_idx = rng.choice(by_c[anchor_c])
+            cat_embs = [emb[rng.choice(by_c[oc], k_gal, replace=False)] for oc in others[:G]]
+
+        ea = emb[a_idx]
+        scores = np.array([float((ce @ ea).mean()) for ce in cat_embs], dtype=np.float64)
+        best_j = int(scores.argmax())
+        max_sims[t] = scores[best_j]
+        has_match[t] = match
+        argmax_ok[t] = match and (best_j == 0)
+
+    def _acc_at(thr):
+        return float(np.mean(np.where(has_match, argmax_ok & (max_sims >= thr), max_sims < thr)))
+
+    grid = np.linspace(0.0, 1.0, 401)
+    grid_accs = [_acc_at(float(g)) for g in grid]
+    best_i = int(np.argmax(grid_accs))
+    roc = float(roc_auc_score(has_match.astype(np.int32), max_sims))
+
+    return {
+        "gallery_categories": G,
+        "k_gal": k_gal,
+        "n_trials": n_trials,
+        "threshold": float(threshold),
+        "decision_acc_at_thr": round(_acc_at(threshold), 6),
+        "match_present_acc_at_thr": round(float((argmax_ok[has_match] & (max_sims[has_match] >= threshold)).mean()), 6),
+        "closed_set_top1_when_present": round(float(argmax_ok[has_match].mean()), 6),
+        "no_match_acc_when_absent": round(float((max_sims[~has_match] < threshold).mean()), 6),
+        "roc_auc": round(roc, 6),
+        "oracle_best_thr": round(float(grid[best_i]), 4),
+        "oracle_best_acc": round(float(grid_accs[best_i]), 6),
+        "mean_sim_match_present": round(float(max_sims[has_match].mean()), 6),
+        "mean_sim_match_absent": round(float(max_sims[~has_match].mean()), 6),
+    }
+
+
+def _pairwise_sim_stats(emb, labels):
+    sim = (emb @ emb.t()).numpy()
+    n = len(labels)
+    iu, ju = np.triu_indices(n, k=1)
+    same = (labels[iu] == labels[ju])
+    return {
+        "same_species_mean": round(float(sim[iu[same], ju[same]].mean()), 6) if same.any() else None,
+        "diff_species_mean": round(float(sim[iu[~same], ju[~same]].mean()), 6) if (~same).any() else None,
+        "separation_gap": round(float(sim[iu[same], ju[same]].mean() - sim[iu[~same], ju[~same]].mean()), 6)
+        if (same.any() and (~same).any()) else None,
+    }
+
+
+def _compute_unseen_benchmark(
+    e_crop, e_seg, labels, thresholds, thr_src, crop_name, seg_name,
+    source_label, out_dir, species_tag="unseen", skipped_known=0,
+    gallery_size=5, n_trials=3000, elapsed_s=None, include_known=False,
+    has_demos=False,
+):
+    """Compute closed-set episodic + open-set Anchor/Gallery metrics for det & seg separately, save JSON/TXT, return (summary, report_text)."""
+    labels = np.asarray(labels)
+    classes = np.array(sorted(np.unique(labels)))
+    cls_counts = {str(c): int((labels == c).sum()) for c in classes}
+    n_way = min(5, len(classes))
+    eff_G = min(int(gallery_size), len(classes) - 1)
+    summary = {
+        "eval_dir": str(source_label),
+        "include_known": bool(include_known),
+        "n_images": len(labels),
+        "n_species": len(classes),
+        "species_counts": cls_counts,
+        "skipped_known_species": int(skipped_known),
+        "embedders": {"det": crop_name, "seg": seg_name},
+        "thresholds": thresholds,
+        "threshold_source": thr_src,
+        "n_way": n_way,
+        "gallery_categories": eff_G,
+        "n_trials": n_trials,
+        "ensembled": False,
+        "methods": {},
+    }
+    if elapsed_s is not None:
+        summary["total_time_s"] = round(elapsed_s, 2)
+        summary["peak_vram_mb"] = round(peak_vram_mb(), 1)
+
+    for m_label, emb, thr in (("det", e_crop, thresholds["crop"]), ("seg", e_seg, thresholds["seg"])):
+        episodic = {}
+        per_sp = {}
+        for k_shot in (1, 5, 10):
+            acc_k, pc_k = _episodic_match_eval(emb, labels, k_shot=k_shot, n_way=n_way, n_episodes=2000, seed=42)
+            if acc_k is not None:
+                episodic[f"{n_way}way_{k_shot}shot"] = round(acc_k, 6)
+                if k_shot in (1, 5):
+                    per_sp[f"{k_shot}shot"] = pc_k
+        open_set = {}
+        for k_gal in (1, 5):
+            res_g = _simulate_open_set_trials(emb, labels, gallery_size=eff_G, k_gal=k_gal, threshold=thr, n_trials=n_trials, seed=42)
+            if res_g is not None:
+                open_set[f"k_gal={k_gal}"] = res_g
+        summary["methods"][m_label] = {
+            "threshold": thr,
+            "episodic_closed_set": episodic,
+            "per_species_episodic": per_sp,
+            "open_set_anchor_gallery": open_set,
+            "pairwise_cosine_similarity": _pairwise_sim_stats(emb, labels),
+        }
+
+    out_dir = Path(out_dir)
+    out_json = out_dir / "unseen_eval_summary.json"
+    out_txt = out_dir / "unseen_eval_summary.txt"
+
+    # Build a short, plain-text summary for CMD (full metrics remain in JSON)
+    pick_key = "k_gal=5" if "k_gal=5" in summary["methods"]["det"]["open_set_anchor_gallery"] else (
+        "k_gal=1" if "k_gal=1" in summary["methods"]["det"]["open_set_anchor_gallery"] else None
+    )
+    rep = [f"Gallery match / no-match test ({len(classes)} species, {len(labels)} images):"]
+    if pick_key is not None:
+        nt = summary["methods"]["det"]["open_set_anchor_gallery"][pick_key]["n_trials"]
+        rep[0] = f"Gallery match / no-match test ({len(classes)} species, {len(labels)} images, {nt} trials):"
+        for m_label, disp in (("det", "det"), ("seg", "seg")):
+            os_res = summary["methods"][m_label]["open_set_anchor_gallery"][pick_key]
+            rep.append(
+                f"  {disp}: {100*os_res['decision_acc_at_thr']:.1f}% overall "
+                f"(match: {100*os_res['match_present_acc_at_thr']:.1f}%, "
+                f"no-match: {100*os_res['no_match_acc_when_absent']:.1f}%)"
+            )
+    else:
+        for m_label, disp in (("det", "det"), ("seg", "seg")):
+            ep = summary["methods"][m_label]["episodic_closed_set"]
+            if ep:
+                first_k, first_v = next(iter(ep.items()))
+                rep.append(f"  {disp}: {100*first_v:.1f}% ({first_k})")
+
+    if has_demos:
+        det_sp = summary["methods"]["det"]["per_species_episodic"]
+        seg_sp = summary["methods"]["seg"]["per_species_episodic"]
+        sp_key = "5shot" if ("5shot" in det_sp and "5shot" in seg_sp) else ("1shot" if ("1shot" in det_sp and "1shot" in seg_sp) else None)
+        if sp_key is not None:
+            rep.append("")
+            rep.append("Per-species accuracy:")
+            for c in classes:
+                sc = str(c)
+                rep.append(f"  {sc}: det {100*det_sp[sp_key].get(sc, 0.0):.1f}%, seg {100*seg_sp[sp_key].get(sc, 0.0):.1f}%")
+    rep.append("")
+    rep.append(f"Saved: {out_json}")
+    report_text = "\n".join(rep)
+    out_json.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    out_txt.write_text(report_text + "\n", encoding="utf-8")
+    return summary, report_text
 
 
 def part2_unseen_birds(
     models_dir, anchor_dir, gallery_dir, out_dir,
+    gallery_size=5, n_trials=3000,
     use_seg_ensemble=True, seg_scales=(512, 640),
     seg_batch_size=2, seg_chunk_size=32,
     yolo_imgsz=768, yolo_tta=True, yolo_batch_size=4, det_min_conf=0.10,
     bird_batch_size=64, threshold_override=None, use_base=False, workers=4,
 ):
-    out_dir = Path(out_dir) / "unseen_birds"
+    out_base = Path(out_dir)
+    out_dir = out_base / "unseen_birds"
     out_dir.mkdir(parents=True, exist_ok=True)
-    anchors = list_images(anchor_dir)
+    anchor_items = _discover_anchor_items(anchor_dir)
+    anchors = [p for p, _ in anchor_items]
     gdir = Path(gallery_dir)
-    subdirs = sorted(d for d in gdir.iterdir() if d.is_dir()) if gdir.is_dir() else []
+    g_root = _resolve_unseen_birds_dir(gdir) if gdir.is_dir() else gdir
+    subdirs = sorted(d for d in g_root.iterdir() if d.is_dir() and not d.name.startswith(".")) if g_root.is_dir() else []
     items = (
         [(p, d.name) for d in subdirs for p in list_images(d)]
         if subdirs
-        else [(p, p.stem) for p in list_images(gdir)]
+        else [(p, p.stem) for p in list_images(g_root)]
     )
-    print(f"PART 2 (Unseen Bird Matching — separate det & seg, NO ensembling): {len(anchors)} anchor(s), {len(items)} gallery image(s)", flush=True)
+
+    # Case A: empty anchor_dir + multi-species gallery_dir (>=2 classes with >=2 images each) -> auto-benchmark
+    eligible_gal_cats = {}
+    if subdirs:
+        for _, c in items:
+            eligible_gal_cats[c] = eligible_gal_cats.get(c, 0) + 1
+    can_benchmark_gal = sum(1 for v in eligible_gal_cats.values() if v >= 2) >= 2
+
+    if not anchors and can_benchmark_gal:
+        print(f"Part 2: no anchors found, running gallery test on {g_root}", flush=True)
+        return part2_eval_unseen_folder(
+            models_dir, g_root, out_base,
+            include_known=True, gallery_size=gallery_size, n_trials=n_trials,
+            use_seg_ensemble=use_seg_ensemble, seg_scales=seg_scales,
+            seg_batch_size=seg_batch_size, seg_chunk_size=seg_chunk_size,
+            yolo_imgsz=yolo_imgsz, yolo_tta=yolo_tta, yolo_batch_size=yolo_batch_size, det_min_conf=det_min_conf,
+            bird_batch_size=bird_batch_size, threshold_override=threshold_override, use_base=use_base, workers=workers,
+        )
+
+    has_anchor_gt = any(gt is not None for _, gt in anchor_items)
+    print(f"Part 2: {len(anchors)} anchors, {len(items)} gallery images", flush=True)
+    if has_anchor_gt:
+        print(f"  Detected anchor ground-truth subfolders for {sum(1 for _, gt in anchor_items if gt)} anchor(s)", flush=True)
     if not anchors or not items:
         print(f"  Place anchor image(s) in {anchor_dir} and gallery images in {gallery_dir}", flush=True)
         return
@@ -1563,7 +2084,7 @@ def part2_unseen_birds(
         yolo_path, all_paths, imgsz=yolo_imgsz, conf=0.01,
         augment=yolo_tta, batch_size=yolo_batch_size, workers=workers,
     )
-    encoded_maps = run_segmentation_chunked(
+    encoded_maps, _, _ = run_segmentation_chunked(
         unetpp_path, segformer_path, all_paths, save_dir=None,
         scales=seg_scales, batch_size=seg_batch_size, chunk_size=seg_chunk_size, workers=workers,
     )
@@ -1575,13 +2096,257 @@ def part2_unseen_birds(
         seg_model_path, all_paths, mode="seg", encoded_maps=encoded_maps,
         batch_size=bird_batch_size, tta=True, workers=workers, return_vis_pngs=True,
     )
-    print(f"  Embedded {len(all_paths)} images (det & seg separately) in {time.time() - t0:.1f}s | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
+    embed_elapsed = time.time() - t0
+    print(f"  Embedded {len(all_paths)} images (det & seg separately) in {embed_elapsed:.1f}s | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
 
     ng = len(items)
-    for k, anchor in enumerate(anchors):
-        _save_unseen_result("det", anchor, crop_pngs[ng + k], e_crop[ng + k], items, crop_pngs[:ng], e_crop[:ng], thresholds["crop"], out_dir)
-        _save_unseen_result("seg", anchor, seg_pngs[ng + k], e_seg[ng + k], items, seg_pngs[:ng], e_seg[:ng], thresholds["seg"], out_dir)
-    print(f"  outputs -> {out_dir}", flush=True)
+    gal_cats_lower = {c.lower(): c for _, c in items}
+    eval_records = {"det": [], "seg": []}
+    row_summaries = []
+    for k, (anchor, true_cat) in enumerate(anchor_items):
+        d_det, b_det, s_det, _ = _save_unseen_result("det", anchor, crop_pngs[ng + k], e_crop[ng + k], items, crop_pngs[:ng], e_crop[:ng], thresholds["crop"], out_dir, quiet=True)
+        d_seg, b_seg, s_seg, _ = _save_unseen_result("seg", anchor, seg_pngs[ng + k], e_seg[ng + k], items, seg_pngs[:ng], e_seg[:ng], thresholds["seg"], out_dir, quiet=True)
+        ok_det = ok_seg = None
+        if true_cat is not None:
+            expected = gal_cats_lower.get(true_cat.lower(), "no match")
+            ok_det = (d_det.lower() == expected.lower())
+            ok_seg = (d_seg.lower() == expected.lower())
+            eval_records["det"].append({"anchor": anchor.name, "true_category": true_cat, "expected": expected, "predicted": d_det, "best_cat": b_det, "best_sim": round(s_det, 4), "correct": ok_det})
+            eval_records["seg"].append({"anchor": anchor.name, "true_category": true_cat, "expected": expected, "predicted": d_seg, "best_cat": b_seg, "best_sim": round(s_seg, 4), "correct": ok_seg})
+        row_summaries.append({
+            "anchor": anchor.name,
+            "true": true_cat,
+            "det": (d_det, s_det, ok_det),
+            "seg": (d_seg, s_seg, ok_seg),
+        })
+
+    # Plain-text final summary (no decorative separator bars)
+    out_lines = [
+        "",
+        f"Unseen bird matching ({len(row_summaries)} anchors, {len(gal_cats_lower)} gallery species):",
+    ]
+    for i, rs in enumerate(row_summaries[:25], 1):
+        t_part = f" (true: {rs['true']})" if rs["true"] else ""
+        det_tag = f" [{'ok' if rs['det'][2] else 'wrong'}]" if rs["det"][2] is not None else ""
+        seg_tag = f" [{'ok' if rs['seg'][2] else 'wrong'}]" if rs["seg"][2] is not None else ""
+        out_lines.append(f"  {i}. {rs['anchor']}{t_part}")
+        out_lines.append(f"     det: {rs['det'][0]} ({rs['det'][1]:.2f}){det_tag}")
+        out_lines.append(f"     seg: {rs['seg'][0]} ({rs['seg'][1]:.2f}){seg_tag}")
+    if len(row_summaries) > 25:
+        out_lines.append(f"  ... ({len(row_summaries) - 25} more anchors saved in {out_dir})")
+
+    if has_anchor_gt:
+        summary = {
+            "n_anchors": len(anchor_items),
+            "n_gallery_images": len(items),
+            "n_gallery_categories": len(gal_cats_lower),
+            "thresholds": thresholds,
+            "threshold_source": thr_src,
+            "embedders": {"det": crop_model_path.name, "seg": seg_model_path.name},
+            "methods": {},
+        }
+        acc_lines = [f"Anchor accuracy ({len(anchor_items)} anchors):"]
+        for m in ("det", "seg"):
+            recs = eval_records[m]
+            pres = [r for r in recs if r["expected"] != "no match"]
+            abse = [r for r in recs if r["expected"] == "no match"]
+            ov_ok = sum(1 for r in recs if r["correct"])
+            pr_ok = sum(1 for r in pres if r["correct"])
+            ab_ok = sum(1 for r in abse if r["correct"])
+            summary["methods"][m] = {
+                "overall_correct": ov_ok, "overall_total": len(recs), "overall_acc": round(ov_ok / len(recs), 6),
+                "match_present_correct": pr_ok, "match_present_total": len(pres),
+                "match_present_acc": round(pr_ok / len(pres), 6) if pres else None,
+                "match_absent_correct": ab_ok, "match_absent_total": len(abse),
+                "match_absent_acc": round(ab_ok / len(abse), 6) if abse else None,
+                "results": recs,
+            }
+            line = f"  {m}: {100*ov_ok/len(recs):.1f}% ({ov_ok}/{len(recs)})"
+            if pres and abse:
+                line += f" (match: {pr_ok}/{len(pres)}, no-match: {ab_ok}/{len(abse)})"
+            acc_lines.append(line)
+        out_json = out_dir / "unseen_anchor_eval_summary.json"
+        out_txt = out_dir / "unseen_anchor_eval_summary.txt"
+        out_json.write_text(json.dumps(summary, indent=2), encoding="utf-8")
+        out_txt.write_text("\n".join(acc_lines) + "\n", encoding="utf-8")
+        out_lines.append("")
+        out_lines.extend(acc_lines)
+
+    # Automatic gallery match / no-match test (zero extra GPU cost)
+    if can_benchmark_gal:
+        gal_labels = np.array([c for _, c in items])
+        gal_summary, _ = _compute_unseen_benchmark(
+            e_crop[:ng], e_seg[:ng], gal_labels, thresholds, thr_src,
+            crop_model_path.name, seg_model_path.name,
+            source_label=g_root, out_dir=out_dir, species_tag="gallery",
+            gallery_size=gallery_size, n_trials=n_trials,
+            include_known=True, has_demos=False,
+        )
+        pick_key = "k_gal=5" if "k_gal=5" in gal_summary["methods"]["det"]["open_set_anchor_gallery"] else (
+            "k_gal=1" if "k_gal=1" in gal_summary["methods"]["det"]["open_set_anchor_gallery"] else None
+        )
+        if pick_key is not None:
+            nt = gal_summary["methods"]["det"]["open_set_anchor_gallery"][pick_key]["n_trials"]
+            out_lines.append("")
+            out_lines.append(f"Gallery match / no-match test ({len(gal_cats_lower)} species, {len(items)} images, {nt} trials):")
+            for m in ("det", "seg"):
+                os_res = gal_summary["methods"][m]["open_set_anchor_gallery"][pick_key]
+                out_lines.append(
+                    f"  {m}: {100*os_res['decision_acc_at_thr']:.1f}% overall "
+                    f"(match: {100*os_res['match_present_acc_at_thr']:.1f}%, "
+                    f"no-match: {100*os_res['no_match_acc_when_absent']:.1f}%)"
+                )
+
+    out_lines.append("")
+    out_lines.append(f"Outputs saved to: {out_dir}")
+    print("\n".join(out_lines), flush=True)
+
+
+def part2_eval_unseen_folder(
+    models_dir, eval_dir, out_dir,
+    include_known=False, gallery_size=5, n_trials=3000,
+    use_seg_ensemble=True, seg_scales=(512, 640),
+    seg_batch_size=2, seg_chunk_size=32,
+    yolo_imgsz=768, yolo_tta=True, yolo_batch_size=4, det_min_conf=0.10,
+    bird_batch_size=64, threshold_override=None, use_base=False, workers=4,
+):
+    """Quantitative Anchor + Gallery benchmark on a folder of unseen bird species subfolders."""
+    out_dir = Path(out_dir) / "unseen_birds"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    birds_root = _resolve_unseen_birds_dir(eval_dir)
+
+    unetpp_path = find_model(models_dir, "segmentation_unetpp_effv2m.pt")
+    segformer_path = ensure_segformer(models_dir) if use_seg_ensemble else None
+    yolo_path = find_model(models_dir, "bird_detector_yolo.pt")
+    if use_base:
+        crop_model_path = find_model(models_dir, "bird_resnet12_crop_base.pt", "bird_resnet12_crop_all.pt")
+        seg_model_path = find_model(models_dir, "bird_resnet12_seg_base.pt", "bird_resnet12_seg_all.pt")
+    else:
+        crop_model_path = find_model(models_dir, "bird_resnet12_crop_all.pt", "bird_resnet12_crop_base.pt")
+        seg_model_path = find_model(models_dir, "bird_resnet12_seg_all.pt", "bird_resnet12_seg_base.pt")
+    for name, p in [
+        ("segmentation_unetpp_effv2m.pt", unetpp_path),
+        ("bird_detector_yolo.pt", yolo_path),
+        ("bird_resnet12_crop_*.pt", crop_model_path),
+        ("bird_resnet12_seg_*.pt", seg_model_path),
+    ]:
+        if p is None:
+            raise FileNotFoundError(f"Missing required model '{name}' under {models_dir}")
+
+    ck_meta = torch.load(crop_model_path, map_location="cpu", weights_only=False)
+    trained_classes = set(ck_meta.get("train_classes", ck_meta.get("proto_classes", [])))
+    del ck_meta
+
+    subdirs = sorted(d for d in birds_root.iterdir() if d.is_dir() and not d.name.startswith("."))
+    pairs = []
+    skipped_known = 0
+    for d in subdirs:
+        if (not include_known) and d.name in trained_classes:
+            skipped_known += 1
+            continue
+        imgs = list_images(d)
+        if len(imgs) >= 2:
+            for p in imgs:
+                pairs.append((str(p), d.name))
+
+    if not pairs:
+        raise ValueError(f"No eligible bird species subfolders (with >=2 images) found in {birds_root} (skipped_known={skipped_known})")
+
+    paths = [p for p, _ in pairs]
+    labels = np.array([c for _, c in pairs])
+    classes = np.array(sorted(np.unique(labels)))
+    if len(classes) < 2:
+        raise ValueError(f"Need at least 2 bird species for anchor+gallery eval, found {len(classes)}: {classes.tolist()}")
+
+    thresholds, thr_src = resolve_unseen_thresholds(models_dir, override=threshold_override)
+    cls_counts = {str(c): int((labels == c).sum()) for c in classes}
+    print(
+        f"Part 2 (gallery eval): {len(paths)} images, {len(classes)} {'all' if include_known else 'unseen'} species "
+        f"(skipped {skipped_known} trained)",
+        flush=True,
+    )
+    print(f"  Source dir: {birds_root}", flush=True)
+    print(f"  Species counts: {cls_counts}", flush=True)
+    print(f"  Embedders: det={crop_model_path.name} | seg={seg_model_path.name}", flush=True)
+    print(f"  Thresholds ({thr_src}): det/crop={thresholds['crop']:.4f} | seg={thresholds['seg']:.4f}", flush=True)
+
+    reset_peak_vram()
+    t0 = time.time()
+    boxes = run_bird_detection_from_paths(
+        yolo_path, paths, imgsz=yolo_imgsz, conf=0.01,
+        augment=yolo_tta, batch_size=yolo_batch_size, workers=workers,
+    )
+    print(f"  [Stage 2b] YOLO26x ({len(paths)} birds) done in {time.time() - t0:.1f}s | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
+
+    t1 = time.time()
+    encoded_maps, _, _ = run_segmentation_chunked(
+        unetpp_path, segformer_path, paths, save_dir=None,
+        scales=seg_scales, batch_size=seg_batch_size, chunk_size=seg_chunk_size, workers=workers,
+    )
+    seg_label = "UNet++ + SegFormer-B2" if segformer_path else "UNet++ only"
+    print(f"  [Stage 2a] {seg_label} done in {time.time() - t1:.1f}s | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
+
+    t2 = time.time()
+    e_crop, _ = embed_birds_from_paths(
+        crop_model_path, paths, mode="crop", boxes=boxes,
+        det_min_conf=det_min_conf, batch_size=bird_batch_size, tta=True, workers=workers, return_vis_pngs=False,
+    )
+    e_seg, _ = embed_birds_from_paths(
+        seg_model_path, paths, mode="seg", encoded_maps=encoded_maps,
+        batch_size=bird_batch_size, tta=True, workers=workers, return_vis_pngs=False,
+    )
+    print(f"  [Stage 3a] ResNet-12 crop & seg (separate, not ensembled) done in {time.time() - t2:.1f}s | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
+
+    eff_G = min(int(gallery_size), len(classes) - 1)
+
+    # Build 4 small visual demos (1 anchor + eff_G gallery images) without keeping all crops in RAM
+    rng = np.random.RandomState(7)
+    demo_cls = list(rng.choice(classes, min(len(classes), eff_G + 1), replace=False))
+    by_c = {c: np.where(labels == c)[0] for c in demo_cls}
+    a_cls = demo_cls[0]
+    a_idx = int(rng.choice(by_c[a_cls], 2, replace=False)[0])
+    pos_idx = int([i for i in by_c[a_cls] if i != a_idx][0])
+    g_match_idx = [pos_idx] + [int(by_c[c][0]) for c in demo_cls[1:eff_G]]
+    g_nomatch_idx = [int(by_c[c][0]) for c in demo_cls[1:1 + eff_G]]
+
+    needed_idx = sorted(set([a_idx] + g_match_idx + g_nomatch_idx))
+    crop_vis_map, seg_vis_map = {}, {}
+    for idx in needed_idx:
+        im = load_rgb(paths[idx])
+        det = boxes[idx]
+        box = det[:4] if (det is not None and det[4] >= det_min_conf) else None
+        crop_vis_map[idx] = encode_pil_png(bird_fewshot_input(im, "crop", box=box, margin=0.10))
+        cm = decode_mask_png(encoded_maps[idx])
+        seg_vis_map[idx] = encode_pil_png(bird_fewshot_input(im, "seg", mask=foreground_from_classmap(cm, "bird"), margin=SEG_CROP_MARGIN, seg_crop=True))
+
+    del encoded_maps
+    gc.collect()
+
+    for m_label, emb, vis_map, thr in (("det", e_crop, crop_vis_map, thresholds["crop"]), ("seg", e_seg, seg_vis_map, thresholds["seg"])):
+        _save_unseen_result(
+            m_label, paths[a_idx], vis_map[a_idx], emb[a_idx],
+            [(paths[j], str(labels[j])) for j in g_match_idx],
+            [vis_map[j] for j in g_match_idx], emb[g_match_idx],
+            thr, out_dir, name_override=f"demo_match_{m_label}", quiet=True,
+        )
+        _save_unseen_result(
+            m_label, paths[a_idx], vis_map[a_idx], emb[a_idx],
+            [(paths[j], str(labels[j])) for j in g_nomatch_idx],
+            [vis_map[j] for j in g_nomatch_idx], emb[g_nomatch_idx],
+            thr, out_dir, name_override=f"demo_no_match_{m_label}", quiet=True,
+        )
+
+    elapsed = time.time() - t0
+    summary, report_text = _compute_unseen_benchmark(
+        e_crop, e_seg, labels, thresholds, thr_src,
+        crop_model_path.name, seg_model_path.name,
+        source_label=birds_root, out_dir=out_dir,
+        species_tag="all" if include_known else "unseen",
+        skipped_known=skipped_known, gallery_size=gallery_size, n_trials=n_trials,
+        elapsed_s=elapsed, include_known=include_known, has_demos=True,
+    )
+    print("\n" + report_text + "\n", flush=True)
+    return summary
 
 
 def main():
@@ -1589,22 +2354,26 @@ def main():
     ap = argparse.ArgumentParser(
         description="CLI test runner: integrated pipeline (part 1) and unseen-bird matching (part 2)"
     )
-    ap.add_argument("--part", choices=["1", "2", "both"], default="both")
-    ap.add_argument("--models-dir", default=str(repo_root / "models"))
-    ap.add_argument("--test-dir", default=str(repo_root / "test" / "images"))
-    ap.add_argument("--anchor-dir", default=str(repo_root / "test" / "anchor"))
-    ap.add_argument("--gallery-dir", default=str(repo_root / "test" / "gallery"))
-    ap.add_argument("--output-dir", default=str(repo_root / "test" / "outputs"))
-    ap.add_argument("--fast", action="store_true", help="Single-scale 512px seg + 2-view cat/dog TTA")
-    ap.add_argument("--no-seg-ensemble", action="store_true", help="Use UNet++ only (skip SegFormer-B2)")
+    ap.add_argument("--part", choices=["1", "2", "both"], default="both", help="Run part 1 (pipeline), part 2 (unseen birds), or both")
+    ap.add_argument("--models-dir", default=str(repo_root / "models"), help="Directory containing model checkpoints")
+    ap.add_argument("--test-dir", default=str(repo_root / "test" / "images"), help="Part 1 input folder")
+    ap.add_argument("--anchor-dir", default=str(repo_root / "test" / "anchor"), help="Part 2 anchor bird folder")
+    ap.add_argument("--gallery-dir", default=str(repo_root / "test" / "gallery"), help="Part 2 gallery bird folder")
+    ap.add_argument("--output-dir", default=str(repo_root / "test" / "outputs"), help="Output directory")
+    ap.add_argument("--eval-unseen-dir", default=None, help=argparse.SUPPRESS)
+    ap.add_argument("--include-known", action="store_true", help=argparse.SUPPRESS)
+    ap.add_argument("--gallery-size", type=int, default=5, help=argparse.SUPPRESS)
+    ap.add_argument("--n-trials", type=int, default=3000, help=argparse.SUPPRESS)
+    ap.add_argument("--fast", action="store_true", help="Faster single-scale 512px seg + 2-view cat/dog TTA")
+    ap.add_argument("--no-seg-ensemble", action="store_true", help=argparse.SUPPRESS)
     ap.add_argument("--bird-method", choices=["seg", "det"], default="seg", help="Standalone bird branch for line 2 of .txt (never ensembled)")
     ap.add_argument("--threshold", type=float, default=None, help="Override Part 2 no-match thresholds (both det and seg)")
     ap.add_argument("--use-base-for-unseen", action="store_true", help="Use _base.pt (127-class) instead of _all.pt (195-class) in Part 2")
-    ap.add_argument("--seg-batch", type=int, default=2, help="Segmentation GPU batch size (2 is sweet spot for 4 GB WDDM; 4 spills to shared RAM)")
-    ap.add_argument("--yolo-batch", type=int, default=4, help="YOLO26x GPU batch size (auto-halves on OOM)")
-    ap.add_argument("--catdog-batch", type=int, default=4, help="Cat/Dog EVA-02 GPU batch size (auto-halves on OOM)")
-    ap.add_argument("--chunk-size", type=int, default=32, help="Images processed per segmentation chunk (bounds RAM)")
-    ap.add_argument("--workers", type=int, default=4, help="CPU threads for parallel image loading")
+    ap.add_argument("--seg-batch", type=int, default=2, help=argparse.SUPPRESS)
+    ap.add_argument("--yolo-batch", type=int, default=4, help=argparse.SUPPRESS)
+    ap.add_argument("--catdog-batch", type=int, default=4, help=argparse.SUPPRESS)
+    ap.add_argument("--chunk-size", type=int, default=32, help=argparse.SUPPRESS)
+    ap.add_argument("--workers", type=int, default=4, help=argparse.SUPPRESS)
     args = ap.parse_args()
 
     seed_everything()
@@ -1628,14 +2397,26 @@ def main():
             bird_method=args.bird_method, workers=args.workers,
         )
     if args.part in ("2", "both"):
-        part2_unseen_birds(
-            args.models_dir, args.anchor_dir, args.gallery_dir, args.output_dir,
-            use_seg_ensemble=use_seg_ens, seg_scales=seg_scales,
-            seg_batch_size=args.seg_batch, seg_chunk_size=args.chunk_size,
-            yolo_tta=not args.fast, yolo_batch_size=args.yolo_batch,
-            threshold_override=args.threshold, use_base=args.use_base_for_unseen,
-            workers=args.workers,
-        )
+        if args.eval_unseen_dir:
+            part2_eval_unseen_folder(
+                args.models_dir, args.eval_unseen_dir, args.output_dir,
+                include_known=args.include_known, gallery_size=args.gallery_size, n_trials=args.n_trials,
+                use_seg_ensemble=use_seg_ens, seg_scales=seg_scales,
+                seg_batch_size=args.seg_batch, seg_chunk_size=args.chunk_size,
+                yolo_tta=not args.fast, yolo_batch_size=args.yolo_batch,
+                threshold_override=args.threshold, use_base=args.use_base_for_unseen,
+                workers=args.workers,
+            )
+        else:
+            part2_unseen_birds(
+                args.models_dir, args.anchor_dir, args.gallery_dir, args.output_dir,
+                gallery_size=args.gallery_size, n_trials=args.n_trials,
+                use_seg_ensemble=use_seg_ens, seg_scales=seg_scales,
+                seg_batch_size=args.seg_batch, seg_chunk_size=args.chunk_size,
+                yolo_tta=not args.fast, yolo_batch_size=args.yolo_batch,
+                threshold_override=args.threshold, use_base=args.use_base_for_unseen,
+                workers=args.workers,
+            )
 
 
 if __name__ == "__main__":
