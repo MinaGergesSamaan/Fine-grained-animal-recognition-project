@@ -886,7 +886,7 @@ def embed_birds_from_paths(
     total = len(bird_paths)
 
     def _exec(bs):
-        embs = []
+        embs, pooled = [], []
         vis_pngs = [] if return_vis_pngs else None
         t0 = time.time()
         for i in range(0, total, bs):
@@ -907,22 +907,30 @@ def embed_birds_from_paths(
                     vis_pngs.append(encode_pil_png(inp))
                 batch_in.append(tf(inp))
             x = torch.stack(batch_in).to(DEVICE, non_blocking=True)
-            with torch.autocast(DEVICE.type, dtype=torch.float16, enabled=USE_AMP):
-                e = model(x).float()
-                if tta:
-                    e = e + model(torch.flip(x, dims=[3])).float()
+            views = (x, torch.flip(x, dims=[3])) if tta else (x,)
+            e = f_sum = 0
+            for v in views:
+                with torch.autocast(DEVICE.type, dtype=torch.float16, enabled=USE_AMP):
+                    fmap = model.backbone(v)
+                f = F.adaptive_avg_pool2d(fmap.float(), 1).flatten(1)   # pooled features, used by the unseen-bird matcher
+                e = e + F.normalize(F.normalize(model.head(f), dim=-1) - model.center, dim=-1)
+                f_sum = f_sum + f / len(views)
             embs.append(F.normalize(e, dim=-1).cpu())
+            pooled.append(f_sum.cpu())
             if total >= 256 and (end % 256 == 0 or end == total):
                 el = time.time() - t0
                 print(f"  [Stage 3a-{mode}] {end}/{total} | {el:.1f}s | ETA {fmt_eta(el, end, total)}", flush=True)
-        return (torch.cat(embs) if embs else torch.zeros(0, ck["emb_dim"])), vis_pngs
+        if not embs:
+            return torch.zeros(0, ck["emb_dim"]), torch.zeros(0, ck["widths"][-1]), vis_pngs
+        return torch.cat(embs), torch.cat(pooled), vis_pngs
 
     try:
-        embs, vis_pngs = run_with_oom_backoff(_exec, batch_size, label=f"Stage 3a-{mode}")
+        embs, pooled, vis_pngs = run_with_oom_backoff(_exec, batch_size, label=f"Stage 3a-{mode}")
     finally:
         del model
         free_gpu()
     meta = {k: v for k, v in ck.items() if k != "state_dict"}
+    meta["pooled"] = pooled
     if return_vis_pngs:
         return embs, meta, vis_pngs
     return embs, meta
@@ -1484,8 +1492,8 @@ def part1_pipeline(
     unetpp_path = find_model(models_dir, "segmentation_unetpp_effv2m.pt")
     segformer_path = ensure_segformer(models_dir) if use_seg_ensemble else None
     yolo_path = find_model(models_dir, "bird_detector_yolo.pt")
-    bird_crop_path = find_model(models_dir, "bird_resnet12_crop_all.pt", "bird_resnet12_crop_base.pt")
-    bird_seg_path = find_model(models_dir, "bird_resnet12_seg_all.pt", "bird_resnet12_seg_base.pt")
+    bird_crop_path = find_model(models_dir, "bird_resnet12_hr_crop_all.pt", "bird_resnet12_crop_all.pt", "bird_resnet12_crop_base.pt")
+    bird_seg_path = find_model(models_dir, "bird_resnet12_hr_seg_all.pt", "bird_resnet12_seg_all.pt", "bird_resnet12_seg_base.pt")
     catdog_seg_paths = find_catdog_checkpoints(models_dir, "seg")
 
     required = {
@@ -1705,6 +1713,66 @@ def part1_pipeline(
 # ==========================================================================
 # Part 2: Unseen Bird Anchor Matching (Separate det & seg, NO ensembling)
 # ==========================================================================
+# Matching rule for unseen birds (each method has its own, crop and seg are never mixed).
+# Plain cosine similarity had two problems: some bird photos look similar to everything, and photos of one species can
+# differ a lot because of pose and light. So we (1) scale down the directions in which photos of the SAME species differ
+# (within-class whitening) and (2) compare every similarity with how similar the two photos are to birds in general
+# (score normalisation). Everything is computed from the training species only.
+def fit_unseen_matcher(emb, pooled, labels, shrink=1.0):
+    labels = torch.as_tensor(labels)
+    n = int(labels.max()) + 1
+    mu = pooled.mean(0)
+    z = pooled - mu
+    d = z - torch.stack([z[labels == c].mean(0) for c in range(n)])[labels]
+    ev, vec = torch.linalg.eigh(d.t() @ d / len(d))
+    m = {"mu": mu, "W": vec @ torch.diag((ev.clamp(min=0) + shrink * ev.mean()).rsqrt())}
+    x = _whitened(emb, pooled, m)
+    m["species_means"] = F.normalize(torch.stack([x[labels == c].mean(0) for c in range(n)]), dim=-1)
+    return m
+
+
+def _whitened(emb, pooled, m):
+    return F.normalize(torch.cat([emb, F.normalize((pooled - m["mu"]) @ m["W"], dim=-1)], dim=1), dim=-1)
+
+
+def unseen_similarity_matrix(emb, pooled=None, matcher=None):
+    """Score of every photo against every other photo. Without a matcher file this is the plain cosine similarity."""
+    if matcher is None:
+        return (emb @ emb.t()).numpy()
+    x = _whitened(emb, pooled, matcher)
+    s, ref = x @ x.t(), x @ matcher["species_means"].t()
+    mean, std = ref.mean(1), ref.std(1)
+    return (((s - mean[:, None]) / std[:, None] + (s - mean[None]) / std[None]) / 2).numpy()
+
+
+def matcher_threshold(matcher, n_categories, photos_per_category):
+    """The more species in the gallery, the easier one of them looks similar by accident, so the threshold grows with it."""
+    a, b, c = matcher["threshold"]
+    return float(a + b * math.log(min(max(n_categories, 2), 20)) + c * math.log(min(max(photos_per_category, 1), 10)))
+
+
+def load_unseen_matcher(models_dir, crop_path, seg_path, override=None):
+    """Matcher for both methods, or None if the file is missing or was made for other bird models."""
+    path = find_model(models_dir, "unseen_matcher.pt") or find_model(Path(__file__).resolve().parent / "assets", "unseen_matcher.pt")
+    if path is None or override is not None:
+        return None
+    data = torch.load(path, map_location="cpu", weights_only=False)
+    for method, model_path in (("crop", crop_path), ("seg", seg_path)):
+        if data[method]["model"] != Path(model_path).name:
+            print(f"  NOTE: {path.name} was made for {data[method]['model']}, not {Path(model_path).name} -> using plain cosine similarity", flush=True)
+            return None
+        for k in ("mu", "W", "species_means"):
+            data[method][k] = data[method][k].float()
+    return data
+
+
+def find_unseen_bird_models(models_dir, use_base=False):
+    """The matching rule was fitted and tested on the base models (species of the test never seen), so they come first."""
+    has_matcher = any(Path(d).is_dir() and find_model(d, "unseen_matcher.pt") for d in (models_dir, Path(__file__).resolve().parent / "assets"))
+    kinds = ("base", "all") if (use_base or has_matcher) else ("all", "base")
+    return [find_model(models_dir, *[f"bird_resnet12_{hr}{m}_{k}.pt" for k in kinds for hr in ("hr_", "")]) for m in ("crop", "seg")]
+
+
 def resolve_unseen_thresholds(models_dir, override=None):
     if override is not None:
         t = float(override)
@@ -1724,8 +1792,9 @@ def resolve_unseen_thresholds(models_dir, override=None):
     return {"crop": 0.365, "seg": 0.380}, "default"
 
 
-def _save_unseen_result(method_label, anchor, vis_a_png, e_a, items, vis_g_pngs, e_g, threshold, out_dir, name_override=None, quiet=False):
-    sims = (e_g @ e_a).numpy()
+def _save_unseen_result(method_label, anchor, vis_a_png, items, vis_g_pngs, sims, threshold, out_dir, name_override=None, quiet=False):
+    """sims = score of the anchor against every gallery photo."""
+    sims = np.asarray(sims, dtype=np.float64)
     table = pd.DataFrame({
         "image": [Path(p).name for p, _ in items],
         "category": [c for _, c in items],
@@ -1761,7 +1830,7 @@ def _save_unseen_result(method_label, anchor, vis_a_png, e_a, items, vis_g_pngs,
         a = axes.ravel()[k]
         a.imshow(decode_pil_png(vis_g_pngs[j]))
         color = "green" if (decision != "no match" and items[j][1] == best_cat) else "black"
-        a.set_title(f"{items[j][1][:22]}\ncos {sims[j]:.3f}", fontsize=8, color=color)
+        a.set_title(f"{items[j][1][:22]}\nscore {sims[j]:.3f}", fontsize=8, color=color)
     plt.tight_layout()
     plt.savefig(Path(out_dir) / f"{base_name}_result.png", dpi=90)
     plt.close()
@@ -1796,8 +1865,8 @@ def _resolve_unseen_birds_dir(folder):
     return p
 
 
-def _episodic_match_eval(emb, labels, k_shot, n_way=5, n_episodes=2000, seed=42):
-    """Closed-set N-way k-shot episodic accuracy + per-species accuracy using mean cosine prototypes."""
+def _episodic_match_eval(S, labels, k_shot, n_way=5, n_episodes=2000, seed=42):
+    """Closed-set N-way k-shot episodic accuracy + per-species accuracy (mean score to the k support photos)."""
     rng = np.random.RandomState(seed)
     classes = sorted(np.unique(labels))
     by_c = {c: np.where(labels == c)[0] for c in classes}
@@ -1811,15 +1880,15 @@ def _episodic_match_eval(emb, labels, k_shot, n_way=5, n_episodes=2000, seed=42)
     per_cls_n = {c: 0 for c in avail}
     for _ in range(n_episodes):
         ep_cls = rng.choice(avail, nw, replace=False)
-        sup_protos, qry_embs, qry_y = [], [], []
+        sup, qry, qry_y = [], [], []
         for j, c in enumerate(ep_cls):
             idx = rng.permutation(by_c[c])
             nq = min(15, len(idx) - k_shot)
-            sup_protos.append(F.normalize(emb[idx[:k_shot]].mean(0), dim=-1))
-            qry_embs.append(emb[idx[k_shot:k_shot + nq]])
+            sup.append(idx[:k_shot])
+            qry.append(idx[k_shot:k_shot + nq])
             qry_y.extend([j] * nq)
-        proto_mat = torch.stack(sup_protos)
-        preds = (torch.cat(qry_embs) @ proto_mat.t()).argmax(1).numpy()
+        q_idx = np.concatenate(qry)
+        preds = np.stack([S[np.ix_(q_idx, si)].mean(1) for si in sup], axis=1).argmax(1)
         qy = np.array(qry_y)
         hits = (preds == qy)
         correct_total += int(hits.sum())
@@ -1832,10 +1901,10 @@ def _episodic_match_eval(emb, labels, k_shot, n_way=5, n_episodes=2000, seed=42)
     return float(correct_total / count_total), per_cls_acc
 
 
-def _simulate_open_set_trials(emb, labels, gallery_size, k_gal, threshold, n_trials=3000, seed=42):
+def _simulate_open_set_trials(S, labels, gallery_size, k_gal, threshold, n_trials=3000, seed=42):
     """Open-set anchor vs gallery match / no-match simulation matching part2_unseen_birds scoring.
 
-    Each gallery category is scored by mean cosine similarity across its k_gal images.
+    Each gallery category is scored by the mean score across its k_gal images.
     """
     from sklearn.metrics import roc_auc_score
     rng = np.random.RandomState(seed)
@@ -1856,16 +1925,14 @@ def _simulate_open_set_trials(emb, labels, gallery_size, k_gal, threshold, n_tri
         if match:
             pool = rng.choice(by_c[anchor_c], k_gal + 1, replace=False)
             a_idx = pool[0]
-            cat_embs = [emb[pool[1:1 + k_gal]]]
+            cats = [pool[1:1 + k_gal]]
             for oc in others[:G - 1]:
-                o_idx = rng.choice(by_c[oc], k_gal, replace=False)
-                cat_embs.append(emb[o_idx])
+                cats.append(rng.choice(by_c[oc], k_gal, replace=False))
         else:
             a_idx = rng.choice(by_c[anchor_c])
-            cat_embs = [emb[rng.choice(by_c[oc], k_gal, replace=False)] for oc in others[:G]]
+            cats = [rng.choice(by_c[oc], k_gal, replace=False) for oc in others[:G]]
 
-        ea = emb[a_idx]
-        scores = np.array([float((ce @ ea).mean()) for ce in cat_embs], dtype=np.float64)
+        scores = np.array([S[a_idx, ci].mean() for ci in cats], dtype=np.float64)
         best_j = int(scores.argmax())
         max_sims[t] = scores[best_j]
         has_match[t] = match
@@ -1874,7 +1941,7 @@ def _simulate_open_set_trials(emb, labels, gallery_size, k_gal, threshold, n_tri
     def _acc_at(thr):
         return float(np.mean(np.where(has_match, argmax_ok & (max_sims >= thr), max_sims < thr)))
 
-    grid = np.linspace(0.0, 1.0, 401)
+    grid = np.linspace(min(0.0, float(max_sims.min())), max(1.0, float(max_sims.max())), 401)
     grid_accs = [_acc_at(float(g)) for g in grid]
     best_i = int(np.argmax(grid_accs))
     roc = float(roc_auc_score(has_match.astype(np.int32), max_sims))
@@ -1896,8 +1963,7 @@ def _simulate_open_set_trials(emb, labels, gallery_size, k_gal, threshold, n_tri
     }
 
 
-def _pairwise_sim_stats(emb, labels):
-    sim = (emb @ emb.t()).numpy()
+def _pairwise_sim_stats(sim, labels):
     n = len(labels)
     iu, ju = np.triu_indices(n, k=1)
     same = (labels[iu] == labels[ju])
@@ -1910,10 +1976,10 @@ def _pairwise_sim_stats(emb, labels):
 
 
 def _compute_unseen_benchmark(
-    e_crop, e_seg, labels, thresholds, thr_src, crop_name, seg_name,
+    S_crop, S_seg, labels, thresholds, thr_src, crop_name, seg_name,
     source_label, out_dir, species_tag="unseen", skipped_known=0,
     gallery_size=5, n_trials=3000, elapsed_s=None, include_known=False,
-    has_demos=False,
+    has_demos=False, matcher=None,
 ):
     """Compute closed-set episodic + open-set Anchor/Gallery metrics for det & seg separately, save JSON/TXT, return (summary, report_text)."""
     labels = np.asarray(labels)
@@ -1941,18 +2007,20 @@ def _compute_unseen_benchmark(
         summary["total_time_s"] = round(elapsed_s, 2)
         summary["peak_vram_mb"] = round(peak_vram_mb(), 1)
 
-    for m_label, emb, thr in (("det", e_crop, thresholds["crop"]), ("seg", e_seg, thresholds["seg"])):
+    for m_label, key, S in (("det", "crop", S_crop), ("seg", "seg", S_seg)):
+        thr = thresholds[key]
         episodic = {}
         per_sp = {}
         for k_shot in (1, 5, 10):
-            acc_k, pc_k = _episodic_match_eval(emb, labels, k_shot=k_shot, n_way=n_way, n_episodes=2000, seed=42)
+            acc_k, pc_k = _episodic_match_eval(S, labels, k_shot=k_shot, n_way=n_way, n_episodes=2000, seed=42)
             if acc_k is not None:
                 episodic[f"{n_way}way_{k_shot}shot"] = round(acc_k, 6)
                 if k_shot in (1, 5):
                     per_sp[f"{k_shot}shot"] = pc_k
         open_set = {}
         for k_gal in (1, 5):
-            res_g = _simulate_open_set_trials(emb, labels, gallery_size=eff_G, k_gal=k_gal, threshold=thr, n_trials=n_trials, seed=42)
+            thr_k = matcher_threshold(matcher[key], eff_G, k_gal) if matcher else thr
+            res_g = _simulate_open_set_trials(S, labels, gallery_size=eff_G, k_gal=k_gal, threshold=thr_k, n_trials=n_trials, seed=42)
             if res_g is not None:
                 open_set[f"k_gal={k_gal}"] = res_g
         summary["methods"][m_label] = {
@@ -1960,7 +2028,7 @@ def _compute_unseen_benchmark(
             "episodic_closed_set": episodic,
             "per_species_episodic": per_sp,
             "open_set_anchor_gallery": open_set,
-            "pairwise_cosine_similarity": _pairwise_sim_stats(emb, labels),
+            "pairwise_cosine_similarity": _pairwise_sim_stats(S, labels),
         }
 
     out_dir = Path(out_dir)
@@ -2058,12 +2126,7 @@ def part2_unseen_birds(
     unetpp_path = find_model(models_dir, "segmentation_unetpp_effv2m.pt")
     segformer_path = ensure_segformer(models_dir) if use_seg_ensemble else None
     yolo_path = find_model(models_dir, "bird_detector_yolo.pt")
-    if use_base:
-        crop_model_path = find_model(models_dir, "bird_resnet12_crop_base.pt", "bird_resnet12_crop_all.pt")
-        seg_model_path = find_model(models_dir, "bird_resnet12_seg_base.pt", "bird_resnet12_seg_all.pt")
-    else:
-        crop_model_path = find_model(models_dir, "bird_resnet12_crop_all.pt", "bird_resnet12_crop_base.pt")
-        seg_model_path = find_model(models_dir, "bird_resnet12_seg_all.pt", "bird_resnet12_seg_base.pt")
+    crop_model_path, seg_model_path = find_unseen_bird_models(models_dir, use_base)
     for name, p in [
         ("segmentation_unetpp_effv2m.pt", unetpp_path),
         ("bird_detector_yolo.pt", yolo_path),
@@ -2074,7 +2137,15 @@ def part2_unseen_birds(
             raise FileNotFoundError(f"Missing required model '{name}' under {models_dir}")
     print(f"  Bird embedders: det={crop_model_path.name} | seg={seg_model_path.name}", flush=True)
 
-    thresholds, thr_src = resolve_unseen_thresholds(models_dir, override=threshold_override)
+    matcher = load_unseen_matcher(models_dir, crop_model_path, seg_model_path, threshold_override)
+    cat_sizes = {}
+    for _, c in items:
+        cat_sizes[c] = cat_sizes.get(c, 0) + 1
+    if matcher:
+        k_typ = float(np.median(list(cat_sizes.values())))
+        thresholds, thr_src = {m: matcher_threshold(matcher[m], len(cat_sizes), k_typ) for m in ("crop", "seg")}, "unseen_matcher.pt"
+    else:
+        thresholds, thr_src = resolve_unseen_thresholds(models_dir, override=threshold_override)
     print(f"  Thresholds (source: {thr_src}) -> det/crop: {thresholds['crop']:.4f} | seg: {thresholds['seg']:.4f}", flush=True)
 
     reset_peak_vram()
@@ -2088,14 +2159,16 @@ def part2_unseen_birds(
         unetpp_path, segformer_path, all_paths, save_dir=None,
         scales=seg_scales, batch_size=seg_batch_size, chunk_size=seg_chunk_size, workers=workers,
     )
-    e_crop, _, crop_pngs = embed_birds_from_paths(
+    e_crop, meta_crop, crop_pngs = embed_birds_from_paths(
         crop_model_path, all_paths, mode="crop", boxes=boxes,
         det_min_conf=det_min_conf, batch_size=bird_batch_size, tta=True, workers=workers, return_vis_pngs=True,
     )
-    e_seg, _, seg_pngs = embed_birds_from_paths(
+    e_seg, meta_seg, seg_pngs = embed_birds_from_paths(
         seg_model_path, all_paths, mode="seg", encoded_maps=encoded_maps,
         batch_size=bird_batch_size, tta=True, workers=workers, return_vis_pngs=True,
     )
+    S_crop = unseen_similarity_matrix(e_crop, meta_crop["pooled"], matcher and matcher["crop"])
+    S_seg = unseen_similarity_matrix(e_seg, meta_seg["pooled"], matcher and matcher["seg"])
     embed_elapsed = time.time() - t0
     print(f"  Embedded {len(all_paths)} images (det & seg separately) in {embed_elapsed:.1f}s | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
 
@@ -2104,8 +2177,8 @@ def part2_unseen_birds(
     eval_records = {"det": [], "seg": []}
     row_summaries = []
     for k, (anchor, true_cat) in enumerate(anchor_items):
-        d_det, b_det, s_det, _ = _save_unseen_result("det", anchor, crop_pngs[ng + k], e_crop[ng + k], items, crop_pngs[:ng], e_crop[:ng], thresholds["crop"], out_dir, quiet=True)
-        d_seg, b_seg, s_seg, _ = _save_unseen_result("seg", anchor, seg_pngs[ng + k], e_seg[ng + k], items, seg_pngs[:ng], e_seg[:ng], thresholds["seg"], out_dir, quiet=True)
+        d_det, b_det, s_det, _ = _save_unseen_result("det", anchor, crop_pngs[ng + k], items, crop_pngs[:ng], S_crop[ng + k, :ng], thresholds["crop"], out_dir, quiet=True)
+        d_seg, b_seg, s_seg, _ = _save_unseen_result("seg", anchor, seg_pngs[ng + k], items, seg_pngs[:ng], S_seg[ng + k, :ng], thresholds["seg"], out_dir, quiet=True)
         ok_det = ok_seg = None
         if true_cat is not None:
             expected = gal_cats_lower.get(true_cat.lower(), "no match")
@@ -2176,11 +2249,11 @@ def part2_unseen_birds(
     if can_benchmark_gal:
         gal_labels = np.array([c for _, c in items])
         gal_summary, _ = _compute_unseen_benchmark(
-            e_crop[:ng], e_seg[:ng], gal_labels, thresholds, thr_src,
+            S_crop[:ng, :ng], S_seg[:ng, :ng], gal_labels, thresholds, thr_src,
             crop_model_path.name, seg_model_path.name,
             source_label=g_root, out_dir=out_dir, species_tag="gallery",
             gallery_size=gallery_size, n_trials=n_trials,
-            include_known=True, has_demos=False,
+            include_known=True, has_demos=False, matcher=matcher,
         )
         pick_key = "k_gal=5" if "k_gal=5" in gal_summary["methods"]["det"]["open_set_anchor_gallery"] else (
             "k_gal=1" if "k_gal=1" in gal_summary["methods"]["det"]["open_set_anchor_gallery"] else None
@@ -2218,12 +2291,7 @@ def part2_eval_unseen_folder(
     unetpp_path = find_model(models_dir, "segmentation_unetpp_effv2m.pt")
     segformer_path = ensure_segformer(models_dir) if use_seg_ensemble else None
     yolo_path = find_model(models_dir, "bird_detector_yolo.pt")
-    if use_base:
-        crop_model_path = find_model(models_dir, "bird_resnet12_crop_base.pt", "bird_resnet12_crop_all.pt")
-        seg_model_path = find_model(models_dir, "bird_resnet12_seg_base.pt", "bird_resnet12_seg_all.pt")
-    else:
-        crop_model_path = find_model(models_dir, "bird_resnet12_crop_all.pt", "bird_resnet12_crop_base.pt")
-        seg_model_path = find_model(models_dir, "bird_resnet12_seg_all.pt", "bird_resnet12_seg_base.pt")
+    crop_model_path, seg_model_path = find_unseen_bird_models(models_dir, use_base)
     for name, p in [
         ("segmentation_unetpp_effv2m.pt", unetpp_path),
         ("bird_detector_yolo.pt", yolo_path),
@@ -2258,7 +2326,12 @@ def part2_eval_unseen_folder(
     if len(classes) < 2:
         raise ValueError(f"Need at least 2 bird species for anchor+gallery eval, found {len(classes)}: {classes.tolist()}")
 
-    thresholds, thr_src = resolve_unseen_thresholds(models_dir, override=threshold_override)
+    matcher = load_unseen_matcher(models_dir, crop_model_path, seg_model_path, threshold_override)
+    if matcher:   # the demos below use one photo per gallery species
+        thresholds = {m: matcher_threshold(matcher[m], min(int(gallery_size), len(classes) - 1), 1) for m in ("crop", "seg")}
+        thr_src = "unseen_matcher.pt"
+    else:
+        thresholds, thr_src = resolve_unseen_thresholds(models_dir, override=threshold_override)
     cls_counts = {str(c): int((labels == c).sum()) for c in classes}
     print(
         f"Part 2 (gallery eval): {len(paths)} images, {len(classes)} {'all' if include_known else 'unseen'} species "
@@ -2287,14 +2360,16 @@ def part2_eval_unseen_folder(
     print(f"  [Stage 2a] {seg_label} done in {time.time() - t1:.1f}s | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
 
     t2 = time.time()
-    e_crop, _ = embed_birds_from_paths(
+    e_crop, meta_crop = embed_birds_from_paths(
         crop_model_path, paths, mode="crop", boxes=boxes,
         det_min_conf=det_min_conf, batch_size=bird_batch_size, tta=True, workers=workers, return_vis_pngs=False,
     )
-    e_seg, _ = embed_birds_from_paths(
+    e_seg, meta_seg = embed_birds_from_paths(
         seg_model_path, paths, mode="seg", encoded_maps=encoded_maps,
         batch_size=bird_batch_size, tta=True, workers=workers, return_vis_pngs=False,
     )
+    S_crop = unseen_similarity_matrix(e_crop, meta_crop["pooled"], matcher and matcher["crop"])
+    S_seg = unseen_similarity_matrix(e_seg, meta_seg["pooled"], matcher and matcher["seg"])
     print(f"  [Stage 3a] ResNet-12 crop & seg (separate, not ensembled) done in {time.time() - t2:.1f}s | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
 
     eff_G = min(int(gallery_size), len(classes) - 1)
@@ -2322,28 +2397,28 @@ def part2_eval_unseen_folder(
     del encoded_maps
     gc.collect()
 
-    for m_label, emb, vis_map, thr in (("det", e_crop, crop_vis_map, thresholds["crop"]), ("seg", e_seg, seg_vis_map, thresholds["seg"])):
+    for m_label, S, vis_map, thr in (("det", S_crop, crop_vis_map, thresholds["crop"]), ("seg", S_seg, seg_vis_map, thresholds["seg"])):
         _save_unseen_result(
-            m_label, paths[a_idx], vis_map[a_idx], emb[a_idx],
+            m_label, paths[a_idx], vis_map[a_idx],
             [(paths[j], str(labels[j])) for j in g_match_idx],
-            [vis_map[j] for j in g_match_idx], emb[g_match_idx],
+            [vis_map[j] for j in g_match_idx], S[a_idx, g_match_idx],
             thr, out_dir, name_override=f"demo_match_{m_label}", quiet=True,
         )
         _save_unseen_result(
-            m_label, paths[a_idx], vis_map[a_idx], emb[a_idx],
+            m_label, paths[a_idx], vis_map[a_idx],
             [(paths[j], str(labels[j])) for j in g_nomatch_idx],
-            [vis_map[j] for j in g_nomatch_idx], emb[g_nomatch_idx],
+            [vis_map[j] for j in g_nomatch_idx], S[a_idx, g_nomatch_idx],
             thr, out_dir, name_override=f"demo_no_match_{m_label}", quiet=True,
         )
 
     elapsed = time.time() - t0
     summary, report_text = _compute_unseen_benchmark(
-        e_crop, e_seg, labels, thresholds, thr_src,
+        S_crop, S_seg, labels, thresholds, thr_src,
         crop_model_path.name, seg_model_path.name,
         source_label=birds_root, out_dir=out_dir,
         species_tag="all" if include_known else "unseen",
         skipped_known=skipped_known, gallery_size=gallery_size, n_trials=n_trials,
-        elapsed_s=elapsed, include_known=include_known, has_demos=True,
+        elapsed_s=elapsed, include_known=include_known, has_demos=True, matcher=matcher,
     )
     print("\n" + report_text + "\n", flush=True)
     return summary
