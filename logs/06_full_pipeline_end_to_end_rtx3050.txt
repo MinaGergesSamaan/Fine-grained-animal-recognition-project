@@ -1,0 +1,110 @@
+Notebook:     notebooks/06_full_pipeline.ipynb (RUN_MODE=dataset_val)
+Stage:        Full End-to-End Pipeline Validation (All 3,466 val images, strict predicted routing)
+Architectures:
+  - Stage 1 (Parent):       convnext_tiny.fb_in22k_ft_in1k (224px, flip TTA)
+  - Stage 2a (Seg):         UNet++ (tu-tf_efficientnetv2_m.in21k_ft_in1k) + SegFormer-B2 (MS-TTA 512+640, 0.55/0.45)
+  - Stage 2b (Bird Det):    YOLO26x (768px, TTA)
+  - Stage 3a (Bird Recog):  ResNet-12 from scratch — TWO SEPARATE METHODS (crop 256px OR seg 288px, proto+classifier; NO ensembling)
+  - Stage 3b (Cat/Dog):     FineGrainedBreedNet EVA-02-Large fold 0 (448px, 6-view TTA, fp16)
+Hardware:     NVIDIA GeForce RTX 3050 Laptop GPU (4.0 GB VRAM), PyTorch 2.6.0+cu124
+Started:      2026-12-24 23:06:53
+Note:         Zero ground-truth leakage into any stage input; GT used strictly for metric reporting.
+================================================================================
+RUN_MODE   : dataset_val
+PROJECT_DIR: c:\Users\RexoL\source\repos\Fine-grained-animal-recognition-project
+MODELS_DIR : c:\Users\RexoL\source\repos\Fine-grained-animal-recognition-project\models
+TEST_DIR   : c:\Users\RexoL\source\repos\Fine-grained-animal-recognition-project\discussion\test_images
+Torch 2.6.0+cu124 | Device: cuda (NVIDIA GeForce RTX 3050 Laptop GPU, 4.3 GB, low_vram=True)
+  stage1      : c:\Users\RexoL\source\repos\Fine-grained-animal-recognition-project\models\stage 1\stage1_classifier.pt
+  unetpp      : c:\Users\RexoL\source\repos\Fine-grained-animal-recognition-project\models\stage 2 (seg)\segmentation_unetpp_effv2m.pt
+  segformer   : c:\Users\RexoL\source\repos\Fine-grained-animal-recognition-project\models\stage 2 (seg)\segmentation_segformer.pt
+  yolo        : c:\Users\RexoL\source\repos\Fine-grained-animal-recognition-project\models\stage 2 (detection)\bird_detector_yolo.pt
+  bird_crop   : c:\Users\RexoL\source\repos\Fine-grained-animal-recognition-project\models\stage 3 (bird)\bird_resnet12_crop_all.pt
+  bird_seg    : c:\Users\RexoL\source\repos\Fine-grained-animal-recognition-project\models\stage 3 (bird)\bird_resnet12_seg_all.pt
+  catdog_seg  : 1 file(s) -> ['catdog_seg_eva02_large_f0.pt']
+  catdog_orig : 1 file(s) -> ['catdog_orig_eva02_large_f0.pt']
+Dataset root: c:\Users\RexoL\source\repos\Fine-grained-animal-recognition-project\Dataset
+Evaluating on 3466 held-out validation images (birds=2302, cats=345, dogs=819) | saving first 30 outputs...
+  [Stage 1] 640/3466 | 11.2s | ETA 49s
+  [Stage 1] 1280/3466 | 21.0s | ETA 36s
+  [Stage 1] 1920/3466 | 30.7s | ETA 25s
+  [Stage 1] 2560/3466 | 40.4s | ETA 14s
+  [Stage 1] 3200/3466 | 50.1s | ETA 4s
+  [Stage 1] 3466/3466 | 54.2s | ETA 0s
+[Stage 1] ConvNeXt-Tiny (3466 imgs) | 55.0s | peak VRAM 470 MB
+  [Stage 2a] chunk 5/109 (160/3466 imgs) | mIoU 0.4803 pixAcc 0.9909 | 80.3s | ETA 27.6m
+  [Stage 2a] chunk 10/109 (320/3466 imgs) | mIoU 0.4807 pixAcc 0.9913 | 158.2s | ETA 25.9m
+  [Stage 2a] chunk 15/109 (480/3466 imgs) | mIoU 0.4812 pixAcc 0.9909 | 236.5s | ETA 24.5m
+  [Stage 2a] chunk 20/109 (640/3466 imgs) | mIoU 0.4806 pixAcc 0.9905 | 315.1s | ETA 23.2m
+  [Stage 2a] chunk 25/109 (800/3466 imgs) | mIoU 0.4804 pixAcc 0.9904 | 392.8s | ETA 21.8m
+  [Stage 2a] chunk 30/109 (960/3466 imgs) | mIoU 0.4806 pixAcc 0.9906 | 470.4s | ETA 20.5m
+  [Stage 2a] chunk 35/109 (1120/3466 imgs) | mIoU 0.4808 pixAcc 0.9907 | 550.9s | ETA 19.2m
+  [Stage 2a] chunk 40/109 (1280/3466 imgs) | mIoU 0.4809 pixAcc 0.9908 | 629.3s | ETA 17.9m
+  [Stage 2a] chunk 45/109 (1440/3466 imgs) | mIoU 0.4810 pixAcc 0.9908 | 706.9s | ETA 16.6m
+  [Stage 2a] chunk 50/109 (1600/3466 imgs) | mIoU 0.4811 pixAcc 0.9910 | 785.6s | ETA 15.3m
+  [Stage 2a] chunk 55/109 (1760/3466 imgs) | mIoU 0.4812 pixAcc 0.9910 | 863.9s | ETA 14.0m
+  [Stage 2a] chunk 60/109 (1920/3466 imgs) | mIoU 0.4811 pixAcc 0.9911 | 942.0s | ETA 12.6m
+  [Stage 2a] chunk 65/109 (2080/3466 imgs) | mIoU 0.4812 pixAcc 0.9911 | 1020.4s | ETA 11.3m
+  [Stage 2a] chunk 70/109 (2240/3466 imgs) | mIoU 0.4810 pixAcc 0.9910 | 1102.1s | ETA 10.1m
+  [Stage 2a] chunk 75/109 (2400/3466 imgs) | mIoU 0.7186 pixAcc 0.9903 | 1182.1s | ETA 8.8m
+  [Stage 2a] chunk 80/109 (2560/3466 imgs) | mIoU 0.7163 pixAcc 0.9890 | 1261.1s | ETA 7.4m
+  [Stage 2a] chunk 85/109 (2720/3466 imgs) | mIoU 0.9498 pixAcc 0.9883 | 1339.2s | ETA 6.1m
+  [Stage 2a] chunk 90/109 (2880/3466 imgs) | mIoU 0.9507 pixAcc 0.9877 | 1417.4s | ETA 4.8m
+  [Stage 2a] chunk 95/109 (3040/3466 imgs) | mIoU 0.9502 pixAcc 0.9868 | 1495.8s | ETA 3.5m
+  [Stage 2a] chunk 100/109 (3200/3466 imgs) | mIoU 0.9503 pixAcc 0.9863 | 1573.5s | ETA 2.2m
+  [Stage 2a] chunk 105/109 (3360/3466 imgs) | mIoU 0.9499 pixAcc 0.9857 | 1652.4s | ETA 52s
+  [Stage 2a] chunk 109/109 (3466/3466 imgs) | mIoU 0.9499 pixAcc 0.9855 | 1705.7s | ETA 0s
+[Stage 2a] UNet++ + SegFormer-B2 (3466 imgs) | 1707.5s | peak VRAM 1813 MB
+  [Stage 2b] YOLO26x 200/2303 | 27.9s | ETA 4.9m
+  [Stage 2b] YOLO26x 400/2303 | 54.6s | ETA 4.3m
+  [Stage 2b] YOLO26x 600/2303 | 81.8s | ETA 3.9m
+  [Stage 2b] YOLO26x 800/2303 | 108.6s | ETA 3.4m
+  [Stage 2b] YOLO26x 1000/2303 | 135.4s | ETA 2.9m
+  [Stage 2b] YOLO26x 1200/2303 | 162.4s | ETA 2.5m
+  [Stage 2b] YOLO26x 1400/2303 | 189.1s | ETA 2.0m
+  [Stage 2b] YOLO26x 1600/2303 | 216.2s | ETA 1.6m
+  [Stage 2b] YOLO26x 1800/2303 | 242.9s | ETA 1.1m
+  [Stage 2b] YOLO26x 2000/2303 | 275.9s | ETA 42s
+  [Stage 2b] YOLO26x 2200/2303 | 303.2s | ETA 14s
+  [Stage 2b] YOLO26x 2303/2303 | 318.2s | ETA 0s
+[Stage 2b] YOLO26x (2303 birds) | 319.1s | peak VRAM 1813 MB
+  [Stage 3a-crop] 512/2303 | 13.6s | ETA 48s
+  [Stage 3a-crop] 1024/2303 | 27.6s | ETA 34s
+  [Stage 3a-crop] 1536/2303 | 41.4s | ETA 21s
+  [Stage 3a-crop] 2048/2303 | 55.1s | ETA 7s
+  [Stage 3a-crop] 2303/2303 | 61.6s | ETA 0s
+  [Stage 3a-seg] 512/2303 | 20.0s | ETA 1.2m
+  [Stage 3a-seg] 1024/2303 | 39.5s | ETA 49s
+  [Stage 3a-seg] 1536/2303 | 59.0s | ETA 29s
+  [Stage 3a-seg] 2048/2303 | 78.2s | ETA 10s
+  [Stage 3a-seg] 2303/2303 | 88.0s | ETA 0s
+[Stage 3a] ResNet-12 crop+seg (2303 birds) | 150.5s | peak VRAM 1813 MB
+  [Stage 3b-seg] catdog_seg_eva02_large_f0.pt 200/1163 | 163.7s | ETA 13.1m
+  [Stage 3b-seg] catdog_seg_eva02_large_f0.pt 400/1163 | 327.5s | ETA 10.4m
+  [Stage 3b-seg] catdog_seg_eva02_large_f0.pt 600/1163 | 490.9s | ETA 7.7m
+  [Stage 3b-seg] catdog_seg_eva02_large_f0.pt 800/1163 | 654.7s | ETA 5.0m
+  [Stage 3b-seg] catdog_seg_eva02_large_f0.pt 1000/1163 | 819.1s | ETA 2.2m
+  [Stage 3b-seg] catdog_seg_eva02_large_f0.pt 1163/1163 | 952.6s | ETA 0s
+[Stage 3b] FineGrainedBreedNet seg x1 (1163 pets) | 976.7s | peak VRAM 1813 MB
+Done: 3466 images in 3225.2s (930 ms/img) | peak VRAM 1813 MB
+
+========================================================================
+END-TO-END & PER-STAGE VALIDATION SUMMARY (SEPARATE METHODS, NO ENSEMBLE)
+========================================================================
+Stage 1 (ConvNeXt-Tiny)          : 99.9711% (3465/3466) | 55.0s
+  Confusion matrix ['bird', 'cat', 'dog']: [[2302, 0, 0], [1, 344, 0], [0, 0, 819]]
+Stage 2a (Segmentation MS-TTA)   : pixAcc 98.5480% | mIoU 94.9922% | mDice 97.4226% | 1707.5s
+  Per-class IoU: {'background': '0.9813', 'bird': '0.9341', 'cat': '0.9444', 'dog': '0.9398'}
+Stage 2b (YOLO26x 768px TTA)     : mean IoU 94.9586% | IoU>=0.50 99.6525% | IoU>=0.75 97.9583% | miss@0.25 3 | 319.1s
+Stage 3a - Detection branch      : 84.9696% (top5 97.0026%) | standalone crop 256px
+Stage 3a - Segmentation branch   : 86.4466% (top5 97.0895%) | standalone seg 288px
+Stage 3b (Cat/Dog EVA02-L pred.) : all 98.7113% (cat 98.5507%, dog 98.7790%) | 976.7s
+------------------------------------------------------------------------
+FULL PIPELINE (Bird=Det, Pet=Seg): 89.5845% (3105/3466) | bird 84.9696%, cat 98.5507%, dog 98.7790%
+FULL PIPELINE (Bird=Seg, Pet=Seg): 90.5655% (3139/3466) | bird 86.4466%, cat 98.5507%, dog 98.7790%
+Total time: 3225.2s (53.8 min, 930 ms/img) | Peak VRAM: 1813 MB
+========================================================================
+Saved: c:\Users\RexoL\source\repos\Fine-grained-animal-recognition-project\outputs\results\pipeline_validation_summary.json
+
+Completed:    2026-12-25 00:00:57 (runtime 54.08 min)
+Status:       SUCCESS

@@ -1,0 +1,690 @@
+Kernel:       minagergessamaan/vision-4-v4-crop
+Stage:        Stage 3 - Part D: Bird few-shot recognition (crop input)
+Architecture: ResNet-12 from scratch (16-way episodes + cosine-margin classifier, self-distillation)
+
+[     6.9s][stderr] 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+[     6.9s][stderr] 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+[     6.9s][stderr] 0.00s - to python to disable frozen modules.
+[     6.9s][stderr] 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+[     7.5s][stderr] 0.00s - Debugger warning: It seems that frozen modules are being used, which may
+[     7.5s][stderr] 0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off
+[     7.5s][stderr] 0.00s - to python to disable frozen modules.
+[     7.5s][stderr] 0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.
+[    15.3s][stdout] Kaggle=True  Colab=False  smoke_test=False
+[    15.3s][stdout] Dataset root : /kaggle/input/datasets/minagergessamaan/vision-dataset
+[    15.3s][stdout] Outputs      : /kaggle/working
+[    15.3s][stdout] Torch 2.11.0+cu130 | device: cuda | GPU: Tesla T4 x2
+[    42.7s][stdout] split    train   val
+[    42.7s][stdout] species             
+[    42.7s][stdout] bird      9129  2302
+[    42.7s][stdout] cat       1369   345
+[    42.7s][stdout] dog       3300   819
+[    51.8s][stdout] 195 bird classes: 147 base (127 trained + 20 for epoch selection), 48 novel | 11431 images
+[    51.9s][stdout] ResNet-12 from scratch: 12.8 M parameters, all randomly initialised
+[    52.3s][stdout] ==================================================================================================== 
+[    52.3s][stdout] Experiment: crop
+[    52.3s][stdout] ====================================================================================================
+[    65.9s][stdout] [crop-base] teacher: /kaggle/input/notebooks/minagergessamaan/vision-4/models/bird_fewshot_crop_base.pt
+[    79.0s][stdout] [crop-all] teacher: /kaggle/input/notebooks/minagergessamaan/vision-4/models/bird_fewshot_crop_all.pt
+[   177.9s][stdout] [crop-base] epoch 0 (random weights): novel 5-way 1-shot 0.2622 | 5-shot 0.3122
+[   202.2s][stdout]   [crop-base] epoch 1 step 0/93 loss 23.820 episode-acc 0.062
+[   303.3s][stdout]   [crop-base] epoch 1 step 50/93 loss 19.490 episode-acc 0.125
+[   368.5s][stdout] [crop-base] epoch 1/90 | loss 21.0414 (proto 3.150, cls 5.697, rot 1.604, kd 11.392) | train episode acc 0.1169 | train cls acc 0.0242 | 190s
+[   375.5s][stdout]   [crop-base] epoch 2 step 0/93 loss 19.935 episode-acc 0.094
+[   441.3s][stdout]   [crop-base] epoch 2 step 50/93 loss 19.606 episode-acc 0.062
+[   496.6s][stdout] [crop-base] epoch 2/90 | loss 20.1282 (proto 2.696, cls 5.675, rot 1.824, kd 10.846) | train episode acc 0.1274 | train cls acc 0.0324 | 128s
+[   501.4s][stdout]   [crop-base] epoch 3 step 0/93 loss 21.543 episode-acc 0.094
+[   566.9s][stdout]   [crop-base] epoch 3 step 50/93 loss 19.046 episode-acc 0.062
+[   621.9s][stdout] [crop-base] epoch 3/90 | loss 19.7486 (proto 2.667, cls 5.745, rot 1.713, kd 10.479) | train episode acc 0.1371 | train cls acc 0.0413 | 125s
+[   624.8s][stdout]   [crop-base] epoch 4 step 0/93 loss 20.573 episode-acc 0.031
+[   690.6s][stdout]   [crop-base] epoch 4 step 50/93 loss 19.020 episode-acc 0.094
+[   746.0s][stdout] [crop-base] epoch 4/90 | loss 19.3654 (proto 2.620, cls 5.800, rot 1.536, kd 10.178) | train episode acc 0.1599 | train cls acc 0.0497 | 124s
+[   749.0s][stdout]   [crop-base] epoch 5 step 0/93 loss 20.940 episode-acc 0.094
+[   814.7s][stdout]   [crop-base] epoch 5 step 50/93 loss 19.320 episode-acc 0.281
+[   930.4s][stdout] [crop-base] epoch 5/90 | loss 18.9900 (proto 2.566, cls 5.845, rot 1.458, kd 9.850) | train episode acc 0.1798 | train cls acc 0.0598 | held-out base 5w1s 0.4155 5w5s 0.5327 | novel 5w1s 0.4528 5w5s 0.5608 | 124s
+[   933.7s][stdout]   [crop-base] epoch 6 step 0/93 loss 20.139 episode-acc 0.125
+[  1000.1s][stdout]   [crop-base] epoch 6 step 50/93 loss 19.447 episode-acc 0.219
+[  1055.4s][stdout] [crop-base] epoch 6/90 | loss 18.4885 (proto 2.465, cls 5.862, rot 1.418, kd 9.452) | train episode acc 0.2030 | train cls acc 0.0801 | 125s
+[  1058.4s][stdout]   [crop-base] epoch 7 step 0/93 loss 17.608 episode-acc 0.250
+[  1123.8s][stdout]   [crop-base] epoch 7 step 50/93 loss 18.126 episode-acc 0.219
+[  1178.9s][stdout] [crop-base] epoch 7/90 | loss 18.1983 (proto 2.408, cls 5.987, rot 1.418, kd 9.095) | train episode acc 0.2137 | train cls acc 0.0865 | 124s
+[  1182.4s][stdout]   [crop-base] epoch 8 step 0/93 loss 17.616 episode-acc 0.156
+[  1248.2s][stdout]   [crop-base] epoch 8 step 50/93 loss 20.373 episode-acc 0.188
+[  1303.2s][stdout] [crop-base] epoch 8/90 | loss 18.0469 (proto 2.342, cls 6.084, rot 1.380, kd 8.930) | train episode acc 0.2534 | train cls acc 0.0996 | 124s
+[  1306.2s][stdout]   [crop-base] epoch 9 step 0/93 loss 18.897 episode-acc 0.188
+[  1371.8s][stdout]   [crop-base] epoch 9 step 50/93 loss 17.530 episode-acc 0.281
+[  1426.8s][stdout] [crop-base] epoch 9/90 | loss 17.7842 (proto 2.286, cls 6.179, rot 1.350, kd 8.644) | train episode acc 0.2685 | train cls acc 0.1094 | 124s
+[  1429.9s][stdout]   [crop-base] epoch 10 step 0/93 loss 18.855 episode-acc 0.219
+[  1495.6s][stdout]   [crop-base] epoch 10 step 50/93 loss 17.127 episode-acc 0.312
+[  1573.6s][stdout] [crop-base] epoch 10/90 | loss 17.5417 (proto 2.237, cls 6.295, rot 1.347, kd 8.336) | train episode acc 0.2755 | train cls acc 0.1253 | held-out base 5w1s 0.5240 5w5s 0.6593 | novel 5w1s 0.5840 5w5s 0.7196 | 124s
+[  1576.8s][stdout]   [crop-base] epoch 11 step 0/93 loss 16.759 episode-acc 0.281
+[  1642.5s][stdout]   [crop-base] epoch 11 step 50/93 loss 16.829 episode-acc 0.312
+[  1697.9s][stdout] [crop-base] epoch 11/90 | loss 16.9701 (proto 2.139, cls 6.172, rot 1.343, kd 7.988) | train episode acc 0.3162 | train cls acc 0.1453 | 124s
+[  1700.7s][stdout]   [crop-base] epoch 12 step 0/93 loss 16.453 episode-acc 0.281
+[  1766.4s][stdout]   [crop-base] epoch 12 step 50/93 loss 16.998 episode-acc 0.438
+[  1821.9s][stdout] [crop-base] epoch 12/90 | loss 16.8024 (proto 2.110, cls 6.092, rot 1.323, kd 7.939) | train episode acc 0.3269 | train cls acc 0.1514 | 124s
+[  1824.9s][stdout]   [crop-base] epoch 13 step 0/93 loss 17.264 episode-acc 0.281
+[  1890.8s][stdout]   [crop-base] epoch 13 step 50/93 loss 17.245 episode-acc 0.250
+[  1946.1s][stdout] [crop-base] epoch 13/90 | loss 16.5650 (proto 2.119, cls 6.053, rot 1.318, kd 7.734) | train episode acc 0.3239 | train cls acc 0.1623 | 124s
+[  1949.0s][stdout]   [crop-base] epoch 14 step 0/93 loss 15.038 episode-acc 0.406
+[  2014.6s][stdout]   [crop-base] epoch 14 step 50/93 loss 14.695 episode-acc 0.469
+[  2069.6s][stdout] [crop-base] epoch 14/90 | loss 16.0449 (proto 2.018, cls 5.908, rot 1.294, kd 7.472) | train episode acc 0.3451 | train cls acc 0.1811 | 124s
+[  2072.8s][stdout]   [crop-base] epoch 15 step 0/93 loss 15.581 episode-acc 0.375
+[  2138.5s][stdout]   [crop-base] epoch 15 step 50/93 loss 14.608 episode-acc 0.375
+[  2216.7s][stdout] [crop-base] epoch 15/90 | loss 15.6418 (proto 1.981, cls 5.827, rot 1.301, kd 7.184) | train episode acc 0.3686 | train cls acc 0.1977 | held-out base 5w1s 0.6041 5w5s 0.7501 | novel 5w1s 0.6655 5w5s 0.7975 | 124s
+[  2219.4s][stdout]   [crop-base] epoch 16 step 0/93 loss 14.960 episode-acc 0.281
+[  2285.0s][stdout]   [crop-base] epoch 16 step 50/93 loss 14.688 episode-acc 0.344
+[  2340.2s][stdout] [crop-base] epoch 16/90 | loss 15.1344 (proto 1.903, cls 5.668, rot 1.302, kd 6.913) | train episode acc 0.3878 | train cls acc 0.2149 | 123s
+[  2343.2s][stdout]   [crop-base] epoch 17 step 0/93 loss 12.933 episode-acc 0.531
+[  2409.0s][stdout]   [crop-base] epoch 17 step 50/93 loss 16.635 episode-acc 0.250
+[  2464.1s][stdout] [crop-base] epoch 17/90 | loss 14.7181 (proto 1.848, cls 5.532, rot 1.273, kd 6.701) | train episode acc 0.4093 | train cls acc 0.2367 | 124s
+[  2466.9s][stdout]   [crop-base] epoch 18 step 0/93 loss 13.688 episode-acc 0.469
+[  2532.6s][stdout]   [crop-base] epoch 18 step 50/93 loss 14.642 episode-acc 0.344
+[  2588.0s][stdout] [crop-base] epoch 18/90 | loss 14.3664 (proto 1.796, cls 5.441, rot 1.269, kd 6.495) | train episode acc 0.4187 | train cls acc 0.2616 | 124s
+[  2590.8s][stdout]   [crop-base] epoch 19 step 0/93 loss 14.456 episode-acc 0.344
+[  2656.4s][stdout]   [crop-base] epoch 19 step 50/93 loss 14.909 episode-acc 0.344
+[  2711.9s][stdout] [crop-base] epoch 19/90 | loss 13.9275 (proto 1.735, cls 5.300, rot 1.270, kd 6.257) | train episode acc 0.4351 | train cls acc 0.2712 | 124s
+[  2715.1s][stdout]   [crop-base] epoch 20 step 0/93 loss 15.899 episode-acc 0.406
+[  2780.8s][stdout]   [crop-base] epoch 20 step 50/93 loss 14.367 episode-acc 0.406
+[  2858.6s][stdout] [crop-base] epoch 20/90 | loss 13.5965 (proto 1.682, cls 5.215, rot 1.296, kd 6.051) | train episode acc 0.4469 | train cls acc 0.2947 | held-out base 5w1s 0.6655 5w5s 0.8059 | novel 5w1s 0.7207 5w5s 0.8400 | 124s
+[  2861.5s][stdout]   [crop-base] epoch 21 step 0/93 loss 13.435 episode-acc 0.438
+[  2927.2s][stdout]   [crop-base] epoch 21 step 50/93 loss 13.637 episode-acc 0.375
+[  2982.7s][stdout] [crop-base] epoch 21/90 | loss 13.3318 (proto 1.672, cls 5.126, rot 1.271, kd 5.898) | train episode acc 0.4651 | train cls acc 0.3162 | 124s
+[  2985.6s][stdout]   [crop-base] epoch 22 step 0/93 loss 12.471 episode-acc 0.500
+[  3051.5s][stdout]   [crop-base] epoch 22 step 50/93 loss 12.132 episode-acc 0.469
+[  3106.9s][stdout] [crop-base] epoch 22/90 | loss 12.8878 (proto 1.594, cls 4.990, rot 1.248, kd 5.679) | train episode acc 0.4845 | train cls acc 0.3327 | 124s
+[  3110.0s][stdout]   [crop-base] epoch 23 step 0/93 loss 14.841 episode-acc 0.344
+[  3175.8s][stdout]   [crop-base] epoch 23 step 50/93 loss 12.470 episode-acc 0.562
+[  3231.2s][stdout] [crop-base] epoch 23/90 | loss 12.7386 (proto 1.594, cls 4.944, rot 1.237, kd 5.582) | train episode acc 0.4808 | train cls acc 0.3473 | 124s
+[  3234.3s][stdout]   [crop-base] epoch 24 step 0/93 loss 12.938 episode-acc 0.406
+[  3300.1s][stdout]   [crop-base] epoch 24 step 50/93 loss 11.484 episode-acc 0.500
+[  3355.6s][stdout] [crop-base] epoch 24/90 | loss 12.1491 (proto 1.496, cls 4.770, rot 1.234, kd 5.266) | train episode acc 0.5232 | train cls acc 0.3748 | 124s
+[  3358.3s][stdout]   [crop-base] epoch 25 step 0/93 loss 12.141 episode-acc 0.594
+[  3424.1s][stdout]   [crop-base] epoch 25 step 50/93 loss 12.206 episode-acc 0.688
+[  3502.0s][stdout] [crop-base] epoch 25/90 | loss 11.8048 (proto 1.455, cls 4.654, rot 1.232, kd 5.079) | train episode acc 0.5346 | train cls acc 0.4029 | held-out base 5w1s 0.7157 5w5s 0.8519 | novel 5w1s 0.7605 5w5s 0.8738 | 124s
+[  3505.0s][stdout]   [crop-base] epoch 26 step 0/93 loss 14.469 episode-acc 0.344
+[  3570.8s][stdout]   [crop-base] epoch 26 step 50/93 loss 11.558 episode-acc 0.531
+[  3626.0s][stdout] [crop-base] epoch 26/90 | loss 11.7535 (proto 1.462, cls 4.666, rot 1.224, kd 5.014) | train episode acc 0.5333 | train cls acc 0.3869 | 124s
+[  3629.0s][stdout]   [crop-base] epoch 27 step 0/93 loss 12.078 episode-acc 0.562
+[  3694.7s][stdout]   [crop-base] epoch 27 step 50/93 loss 11.921 episode-acc 0.594
+[  3749.8s][stdout] [crop-base] epoch 27/90 | loss 11.2888 (proto 1.411, cls 4.525, rot 1.218, kd 4.744) | train episode acc 0.5477 | train cls acc 0.4135 | 124s
+[  3752.5s][stdout]   [crop-base] epoch 28 step 0/93 loss 12.422 episode-acc 0.406
+[  3818.3s][stdout]   [crop-base] epoch 28 step 50/93 loss 11.566 episode-acc 0.375
+[  3873.3s][stdout] [crop-base] epoch 28/90 | loss 11.0585 (proto 1.361, cls 4.482, rot 1.207, kd 4.612) | train episode acc 0.5507 | train cls acc 0.4236 | 123s
+[  3876.2s][stdout]   [crop-base] epoch 29 step 0/93 loss 11.947 episode-acc 0.344
+[  3941.9s][stdout]   [crop-base] epoch 29 step 50/93 loss 11.977 episode-acc 0.531
+[  3997.0s][stdout] [crop-base] epoch 29/90 | loss 11.0427 (proto 1.379, cls 4.481, rot 1.176, kd 4.595) | train episode acc 0.5588 | train cls acc 0.4288 | 124s
+[  3999.8s][stdout]   [crop-base] epoch 30 step 0/93 loss 10.750 episode-acc 0.531
+[  4065.4s][stdout]   [crop-base] epoch 30 step 50/93 loss 9.567 episode-acc 0.594
+[  4143.4s][stdout] [crop-base] epoch 30/90 | loss 10.5011 (proto 1.272, cls 4.306, rot 1.163, kd 4.342) | train episode acc 0.5921 | train cls acc 0.4533 | held-out base 5w1s 0.7565 5w5s 0.8819 | novel 5w1s 0.7840 5w5s 0.8933 | 123s
+[  4146.2s][stdout]   [crop-base] epoch 31 step 0/93 loss 10.478 episode-acc 0.562
+[  4212.1s][stdout]   [crop-base] epoch 31 step 50/93 loss 10.396 episode-acc 0.594
+[  4267.5s][stdout] [crop-base] epoch 31/90 | loss 10.4078 (proto 1.272, cls 4.273, rot 1.186, kd 4.269) | train episode acc 0.5954 | train cls acc 0.4656 | 124s
+[  4270.3s][stdout]   [crop-base] epoch 32 step 0/93 loss 11.664 episode-acc 0.531
+[  4336.1s][stdout]   [crop-base] epoch 32 step 50/93 loss 10.225 episode-acc 0.531
+[  4391.2s][stdout] [crop-base] epoch 32/90 | loss 9.9783 (proto 1.221, cls 4.136, rot 1.157, kd 4.043) | train episode acc 0.6106 | train cls acc 0.4854 | 124s
+[  4394.2s][stdout]   [crop-base] epoch 33 step 0/93 loss 9.666 episode-acc 0.656
+[  4460.0s][stdout]   [crop-base] epoch 33 step 50/93 loss 12.140 episode-acc 0.469
+[  4515.5s][stdout] [crop-base] epoch 33/90 | loss 9.8556 (proto 1.201, cls 4.126, rot 1.138, kd 3.959) | train episode acc 0.6210 | train cls acc 0.4955 | 124s
+[  4518.4s][stdout]   [crop-base] epoch 34 step 0/93 loss 9.247 episode-acc 0.844
+[  4584.2s][stdout]   [crop-base] epoch 34 step 50/93 loss 9.632 episode-acc 0.594
+[  4639.3s][stdout] [crop-base] epoch 34/90 | loss 9.5394 (proto 1.105, cls 4.037, rot 1.128, kd 3.833) | train episode acc 0.6435 | train cls acc 0.5079 | 124s
+[  4642.3s][stdout]   [crop-base] epoch 35 step 0/93 loss 8.829 episode-acc 0.719
+[  4708.1s][stdout]   [crop-base] epoch 35 step 50/93 loss 8.784 episode-acc 0.656
+[  4786.2s][stdout] [crop-base] epoch 35/90 | loss 9.3328 (proto 1.072, cls 3.984, rot 1.158, kd 3.697) | train episode acc 0.6431 | train cls acc 0.5102 | held-out base 5w1s 0.7925 5w5s 0.9041 | novel 5w1s 0.8031 5w5s 0.9074 | 124s
+[  4789.2s][stdout]   [crop-base] epoch 36 step 0/93 loss 9.229 episode-acc 0.562
+[  4855.1s][stdout]   [crop-base] epoch 36 step 50/93 loss 8.985 episode-acc 0.719
+[  4910.2s][stdout] [crop-base] epoch 36/90 | loss 9.1443 (proto 1.047, cls 3.914, rot 1.118, kd 3.624) | train episode acc 0.6687 | train cls acc 0.5269 | 124s
+[  4913.2s][stdout]   [crop-base] epoch 37 step 0/93 loss 8.773 episode-acc 0.750
+[  4979.0s][stdout]   [crop-base] epoch 37 step 50/93 loss 7.657 episode-acc 0.719
+[  5034.3s][stdout] [crop-base] epoch 37/90 | loss 8.7547 (proto 0.975, cls 3.809, rot 1.109, kd 3.416) | train episode acc 0.6784 | train cls acc 0.5504 | 124s
+[  5037.4s][stdout]   [crop-base] epoch 38 step 0/93 loss 8.830 episode-acc 0.656
+[  5103.1s][stdout]   [crop-base] epoch 38 step 50/93 loss 10.255 episode-acc 0.594
+[  5158.2s][stdout] [crop-base] epoch 38/90 | loss 8.8496 (proto 1.010, cls 3.838, rot 1.111, kd 3.446) | train episode acc 0.6663 | train cls acc 0.5402 | 124s
+[  5161.1s][stdout]   [crop-base] epoch 39 step 0/93 loss 9.279 episode-acc 0.562
+[  5227.0s][stdout]   [crop-base] epoch 39 step 50/93 loss 10.509 episode-acc 0.562
+[  5282.4s][stdout] [crop-base] epoch 39/90 | loss 8.6513 (proto 1.025, cls 3.760, rot 1.115, kd 3.309) | train episode acc 0.6714 | train cls acc 0.5591 | 124s
+[  5285.5s][stdout]   [crop-base] epoch 40 step 0/93 loss 9.049 episode-acc 0.594
+[  5351.3s][stdout]   [crop-base] epoch 40 step 50/93 loss 7.948 episode-acc 0.719
+[  5429.7s][stdout] [crop-base] epoch 40/90 | loss 8.3373 (proto 0.964, cls 3.677, rot 1.090, kd 3.151) | train episode acc 0.6949 | train cls acc 0.5769 | held-out base 5w1s 0.8197 5w5s 0.9189 | novel 5w1s 0.8179 5w5s 0.9177 | 124s
+[  5432.8s][stdout]   [crop-base] epoch 41 step 0/93 loss 8.403 episode-acc 0.562
+[  5498.8s][stdout]   [crop-base] epoch 41 step 50/93 loss 6.432 episode-acc 0.969
+[  5554.0s][stdout] [crop-base] epoch 41/90 | loss 8.0513 (proto 0.883, cls 3.596, rot 1.057, kd 3.044) | train episode acc 0.7167 | train cls acc 0.5825 | 124s
+[  5556.7s][stdout]   [crop-base] epoch 42 step 0/93 loss 8.405 episode-acc 0.719
+[  5622.4s][stdout]   [crop-base] epoch 42 step 50/93 loss 8.887 episode-acc 0.531
+[  5677.7s][stdout] [crop-base] epoch 42/90 | loss 8.0533 (proto 0.890, cls 3.608, rot 1.089, kd 3.010) | train episode acc 0.7144 | train cls acc 0.5890 | 124s
+[  5680.8s][stdout]   [crop-base] epoch 43 step 0/93 loss 9.294 episode-acc 0.656
+[  5746.6s][stdout]   [crop-base] epoch 43 step 50/93 loss 6.556 episode-acc 0.906
+[  5802.1s][stdout] [crop-base] epoch 43/90 | loss 7.8544 (proto 0.858, cls 3.549, rot 1.049, kd 2.923) | train episode acc 0.7231 | train cls acc 0.5941 | 124s
+[  5804.7s][stdout]   [crop-base] epoch 44 step 0/93 loss 7.604 episode-acc 0.812
+[  5870.5s][stdout]   [crop-base] epoch 44 step 50/93 loss 7.544 episode-acc 0.750
+[  5925.9s][stdout] [crop-base] epoch 44/90 | loss 7.6468 (proto 0.798, cls 3.485, rot 1.063, kd 2.832) | train episode acc 0.7312 | train cls acc 0.6107 | 124s
+[  5929.0s][stdout]   [crop-base] epoch 45 step 0/93 loss 7.020 episode-acc 0.750
+[  5994.6s][stdout]   [crop-base] epoch 45 step 50/93 loss 6.965 episode-acc 0.750
+[  6072.4s][stdout] [crop-base] epoch 45/90 | loss 7.4997 (proto 0.859, cls 3.444, rot 1.026, kd 2.684) | train episode acc 0.7325 | train cls acc 0.6136 | held-out base 5w1s 0.8401 5w5s 0.9299 | novel 5w1s 0.8310 5w5s 0.9250 | 124s
+[  6075.4s][stdout]   [crop-base] epoch 46 step 0/93 loss 6.075 episode-acc 0.875
+[  6141.3s][stdout]   [crop-base] epoch 46 step 50/93 loss 5.768 episode-acc 0.875
+[  6196.5s][stdout] [crop-base] epoch 46/90 | loss 7.2317 (proto 0.767, cls 3.345, rot 1.013, kd 2.613) | train episode acc 0.7547 | train cls acc 0.6294 | 124s
+[  6199.4s][stdout]   [crop-base] epoch 47 step 0/93 loss 7.259 episode-acc 0.750
+[  6265.0s][stdout]   [crop-base] epoch 47 step 50/93 loss 7.013 episode-acc 0.781
+[  6320.5s][stdout] [crop-base] epoch 47/90 | loss 7.1571 (proto 0.742, cls 3.330, rot 0.993, kd 2.589) | train episode acc 0.7591 | train cls acc 0.6381 | 124s
+[  6323.6s][stdout]   [crop-base] epoch 48 step 0/93 loss 7.295 episode-acc 0.844
+[  6389.4s][stdout]   [crop-base] epoch 48 step 50/93 loss 6.300 episode-acc 0.812
+[  6444.4s][stdout] [crop-base] epoch 48/90 | loss 6.9727 (proto 0.727, cls 3.238, rot 0.987, kd 2.513) | train episode acc 0.7658 | train cls acc 0.6531 | 124s
+[  6447.4s][stdout]   [crop-base] epoch 49 step 0/93 loss 7.053 episode-acc 0.719
+[  6513.0s][stdout]   [crop-base] epoch 49 step 50/93 loss 6.921 episode-acc 0.781
+[  6568.1s][stdout] [crop-base] epoch 49/90 | loss 6.7931 (proto 0.689, cls 3.200, rot 1.005, kd 2.402) | train episode acc 0.7685 | train cls acc 0.6594 | 124s
+[  6571.0s][stdout]   [crop-base] epoch 50 step 0/93 loss 6.804 episode-acc 0.781
+[  6636.6s][stdout]   [crop-base] epoch 50 step 50/93 loss 7.991 episode-acc 0.594
+[  6714.5s][stdout] [crop-base] epoch 50/90 | loss 6.8774 (proto 0.708, cls 3.234, rot 0.976, kd 2.448) | train episode acc 0.7678 | train cls acc 0.6566 | held-out base 5w1s 0.8561 5w5s 0.9379 | novel 5w1s 0.8409 5w5s 0.9322 | 124s
+[  6717.5s][stdout]   [crop-base] epoch 51 step 0/93 loss 5.603 episode-acc 0.812
+[  6783.2s][stdout]   [crop-base] epoch 51 step 50/93 loss 6.993 episode-acc 0.688
+[  6838.4s][stdout] [crop-base] epoch 51/90 | loss 6.6653 (proto 0.663, cls 3.158, rot 0.995, kd 2.346) | train episode acc 0.7829 | train cls acc 0.6682 | 124s
+[  6841.3s][stdout]   [crop-base] epoch 52 step 0/93 loss 6.869 episode-acc 0.719
+[  6907.0s][stdout]   [crop-base] epoch 52 step 50/93 loss 6.586 episode-acc 0.781
+[  6962.0s][stdout] [crop-base] epoch 52/90 | loss 6.4792 (proto 0.624, cls 3.126, rot 0.963, kd 2.247) | train episode acc 0.8031 | train cls acc 0.6761 | 124s
+[  6965.1s][stdout]   [crop-base] epoch 53 step 0/93 loss 6.477 episode-acc 0.812
+[  7030.6s][stdout]   [crop-base] epoch 53 step 50/93 loss 6.873 episode-acc 0.719
+[  7085.6s][stdout] [crop-base] epoch 53/90 | loss 6.4281 (proto 0.620, cls 3.078, rot 0.974, kd 2.243) | train episode acc 0.8044 | train cls acc 0.6804 | 124s
+[  7088.4s][stdout]   [crop-base] epoch 54 step 0/93 loss 6.437 episode-acc 0.844
+[  7153.9s][stdout]   [crop-base] epoch 54 step 50/93 loss 6.442 episode-acc 0.812
+[  7209.0s][stdout] [crop-base] epoch 54/90 | loss 6.3111 (proto 0.618, cls 3.029, rot 0.956, kd 2.186) | train episode acc 0.7997 | train cls acc 0.6895 | 123s
+[  7211.8s][stdout]   [crop-base] epoch 55 step 0/93 loss 5.795 episode-acc 0.688
+[  7277.5s][stdout]   [crop-base] epoch 55 step 50/93 loss 5.554 episode-acc 0.656
+[  7355.5s][stdout] [crop-base] epoch 55/90 | loss 6.1719 (proto 0.603, cls 2.999, rot 0.958, kd 2.091) | train episode acc 0.7960 | train cls acc 0.6966 | held-out base 5w1s 0.8658 5w5s 0.9427 | novel 5w1s 0.8467 5w5s 0.9378 | 124s
+[  7358.2s][stdout]   [crop-base] epoch 56 step 0/93 loss 6.031 episode-acc 0.844
+[  7424.0s][stdout]   [crop-base] epoch 56 step 50/93 loss 5.254 episode-acc 0.938
+[  7479.1s][stdout] [crop-base] epoch 56/90 | loss 5.9524 (proto 0.565, cls 2.919, rot 0.934, kd 2.001) | train episode acc 0.8155 | train cls acc 0.7090 | 124s
+[  7482.0s][stdout]   [crop-base] epoch 57 step 0/93 loss 5.531 episode-acc 0.875
+[  7547.7s][stdout]   [crop-base] epoch 57 step 50/93 loss 6.160 episode-acc 0.781
+[  7603.1s][stdout] [crop-base] epoch 57/90 | loss 5.9363 (proto 0.551, cls 2.940, rot 0.904, kd 1.993) | train episode acc 0.8145 | train cls acc 0.7040 | 124s
+[  7605.9s][stdout]   [crop-base] epoch 58 step 0/93 loss 7.533 episode-acc 0.688
+[  7671.6s][stdout]   [crop-base] epoch 58 step 50/93 loss 6.844 episode-acc 0.750
+[  7727.0s][stdout] [crop-base] epoch 58/90 | loss 5.7590 (proto 0.550, cls 2.864, rot 0.899, kd 1.896) | train episode acc 0.8216 | train cls acc 0.7164 | 124s
+[  7729.9s][stdout]   [crop-base] epoch 59 step 0/93 loss 5.023 episode-acc 0.844
+[  7795.7s][stdout]   [crop-base] epoch 59 step 50/93 loss 5.895 episode-acc 0.875
+[  7851.2s][stdout] [crop-base] epoch 59/90 | loss 5.5939 (proto 0.478, cls 2.827, rot 0.893, kd 1.843) | train episode acc 0.8441 | train cls acc 0.7176 | 124s
+[  7854.2s][stdout]   [crop-base] epoch 60 step 0/93 loss 5.680 episode-acc 0.906
+[  7920.0s][stdout]   [crop-base] epoch 60 step 50/93 loss 6.398 episode-acc 0.719
+[  7997.9s][stdout] [crop-base] epoch 60/90 | loss 5.5834 (proto 0.496, cls 2.831, rot 0.862, kd 1.825) | train episode acc 0.8421 | train cls acc 0.7235 | held-out base 5w1s 0.8731 5w5s 0.9459 | novel 5w1s 0.8512 5w5s 0.9400 | 124s
+[  8000.7s][stdout]   [crop-base] epoch 61 step 0/93 loss 5.269 episode-acc 0.906
+[  8066.6s][stdout]   [crop-base] epoch 61 step 50/93 loss 5.374 episode-acc 0.875
+[  8121.7s][stdout] [crop-base] epoch 61/90 | loss 5.5001 (proto 0.465, cls 2.781, rot 0.890, kd 1.808) | train episode acc 0.8421 | train cls acc 0.7332 | 124s
+[  8124.3s][stdout]   [crop-base] epoch 62 step 0/93 loss 4.166 episode-acc 0.938
+[  8190.1s][stdout]   [crop-base] epoch 62 step 50/93 loss 4.975 episode-acc 0.938
+[  8245.2s][stdout] [crop-base] epoch 62/90 | loss 5.3338 (proto 0.462, cls 2.746, rot 0.834, kd 1.709) | train episode acc 0.8498 | train cls acc 0.7411 | 124s
+[  8248.1s][stdout]   [crop-base] epoch 63 step 0/93 loss 5.285 episode-acc 0.844
+[  8313.8s][stdout]   [crop-base] epoch 63 step 50/93 loss 4.855 episode-acc 0.906
+[  8369.2s][stdout] [crop-base] epoch 63/90 | loss 5.2784 (proto 0.479, cls 2.711, rot 0.837, kd 1.671) | train episode acc 0.8501 | train cls acc 0.7418 | 124s
+[  8372.0s][stdout]   [crop-base] epoch 64 step 0/93 loss 5.019 episode-acc 0.875
+[  8437.8s][stdout]   [crop-base] epoch 64 step 50/93 loss 5.419 episode-acc 0.812
+[  8492.9s][stdout] [crop-base] epoch 64/90 | loss 5.1522 (proto 0.413, cls 2.645, rot 0.861, kd 1.664) | train episode acc 0.8612 | train cls acc 0.7574 | 124s
+[  8495.9s][stdout]   [crop-base] epoch 65 step 0/93 loss 5.001 episode-acc 0.844
+[  8561.5s][stdout]   [crop-base] epoch 65 step 50/93 loss 5.297 episode-acc 0.844
+[  8639.4s][stdout] [crop-base] epoch 65/90 | loss 5.0286 (proto 0.418, cls 2.608, rot 0.846, kd 1.580) | train episode acc 0.8592 | train cls acc 0.7644 | held-out base 5w1s 0.8780 5w5s 0.9483 | novel 5w1s 0.8528 5w5s 0.9426 | 124s
+[  8642.4s][stdout]   [crop-base] epoch 66 step 0/93 loss 5.443 episode-acc 0.844
+[  8708.2s][stdout]   [crop-base] epoch 66 step 50/93 loss 4.190 episode-acc 0.906
+[  8763.6s][stdout] [crop-base] epoch 66/90 | loss 4.8735 (proto 0.380, cls 2.559, rot 0.815, kd 1.527) | train episode acc 0.8743 | train cls acc 0.7752 | 124s
+[  8766.4s][stdout]   [crop-base] epoch 67 step 0/93 loss 5.027 episode-acc 0.844
+[  8832.1s][stdout]   [crop-base] epoch 67 step 50/93 loss 5.018 episode-acc 0.812
+[  8887.6s][stdout] [crop-base] epoch 67/90 | loss 4.9445 (proto 0.393, cls 2.605, rot 0.812, kd 1.541) | train episode acc 0.8767 | train cls acc 0.7683 | 124s
+[  8890.4s][stdout]   [crop-base] epoch 68 step 0/93 loss 4.060 episode-acc 0.938
+[  8956.0s][stdout]   [crop-base] epoch 68 step 50/93 loss 4.640 episode-acc 0.906
+[  9011.5s][stdout] [crop-base] epoch 68/90 | loss 4.8728 (proto 0.381, cls 2.575, rot 0.813, kd 1.511) | train episode acc 0.8710 | train cls acc 0.7681 | 124s
+[  9014.6s][stdout]   [crop-base] epoch 69 step 0/93 loss 4.801 episode-acc 0.844
+[  9080.3s][stdout]   [crop-base] epoch 69 step 50/93 loss 5.212 episode-acc 0.875
+[  9135.7s][stdout] [crop-base] epoch 69/90 | loss 4.8542 (proto 0.401, cls 2.582, rot 0.747, kd 1.498) | train episode acc 0.8690 | train cls acc 0.7681 | 124s
+[  9138.4s][stdout]   [crop-base] epoch 70 step 0/93 loss 3.953 episode-acc 0.969
+[  9204.1s][stdout]   [crop-base] epoch 70 step 50/93 loss 4.289 episode-acc 0.875
+[  9282.4s][stdout] [crop-base] epoch 70/90 | loss 4.6684 (proto 0.367, cls 2.505, rot 0.774, kd 1.409) | train episode acc 0.8763 | train cls acc 0.7846 | held-out base 5w1s 0.8823 5w5s 0.9497 | novel 5w1s 0.8526 5w5s 0.9424 | 124s
+[  9285.5s][stdout]   [crop-base] epoch 71 step 0/93 loss 4.441 episode-acc 0.906
+[  9351.3s][stdout]   [crop-base] epoch 71 step 50/93 loss 3.693 episode-acc 0.969
+[  9406.5s][stdout] [crop-base] epoch 71/90 | loss 4.6010 (proto 0.313, cls 2.488, rot 0.748, kd 1.425) | train episode acc 0.9015 | train cls acc 0.7834 | 124s
+[  9409.6s][stdout]   [crop-base] epoch 72 step 0/93 loss 5.369 episode-acc 0.844
+[  9475.4s][stdout]   [crop-base] epoch 72 step 50/93 loss 3.885 episode-acc 0.906
+[  9530.5s][stdout] [crop-base] epoch 72/90 | loss 4.4886 (proto 0.346, cls 2.430, rot 0.735, kd 1.346) | train episode acc 0.8844 | train cls acc 0.7962 | 124s
+[  9533.4s][stdout]   [crop-base] epoch 73 step 0/93 loss 4.177 episode-acc 0.844
+[  9599.0s][stdout]   [crop-base] epoch 73 step 50/93 loss 5.186 episode-acc 0.750
+[  9654.1s][stdout] [crop-base] epoch 73/90 | loss 4.4501 (proto 0.318, cls 2.422, rot 0.726, kd 1.347) | train episode acc 0.8911 | train cls acc 0.8001 | 124s
+[  9656.7s][stdout]   [crop-base] epoch 74 step 0/93 loss 5.118 episode-acc 0.812
+[  9722.5s][stdout]   [crop-base] epoch 74 step 50/93 loss 4.217 episode-acc 0.938
+[  9777.9s][stdout] [crop-base] epoch 74/90 | loss 4.3866 (proto 0.274, cls 2.430, rot 0.745, kd 1.310) | train episode acc 0.9079 | train cls acc 0.7997 | 124s
+[  9780.8s][stdout]   [crop-base] epoch 75 step 0/93 loss 3.862 episode-acc 0.938
+[  9846.4s][stdout]   [crop-base] epoch 75 step 50/93 loss 3.517 episode-acc 1.000
+[  9924.8s][stdout] [crop-base] epoch 75/90 | loss 4.2593 (proto 0.296, cls 2.341, rot 0.718, kd 1.264) | train episode acc 0.9022 | train cls acc 0.8112 | held-out base 5w1s 0.8845 5w5s 0.9500 | novel 5w1s 0.8520 5w5s 0.9440 | 124s
+[  9927.7s][stdout]   [crop-base] epoch 76 step 0/93 loss 4.475 episode-acc 0.875
+[  9993.5s][stdout]   [crop-base] epoch 76 step 50/93 loss 4.315 episode-acc 0.844
+[ 10048.7s][stdout] [crop-base] epoch 76/90 | loss 4.3118 (proto 0.318, cls 2.378, rot 0.714, kd 1.260) | train episode acc 0.8901 | train cls acc 0.8071 | 124s
+[ 10051.9s][stdout]   [crop-base] epoch 77 step 0/93 loss 3.564 episode-acc 0.969
+[ 10117.6s][stdout]   [crop-base] epoch 77 step 50/93 loss 3.848 episode-acc 0.969
+[ 10172.5s][stdout] [crop-base] epoch 77/90 | loss 4.1791 (proto 0.295, cls 2.321, rot 0.705, kd 1.211) | train episode acc 0.9052 | train cls acc 0.8172 | 124s
+[ 10175.2s][stdout]   [crop-base] epoch 78 step 0/93 loss 4.215 episode-acc 0.906
+[ 10240.9s][stdout]   [crop-base] epoch 78 step 50/93 loss 4.027 episode-acc 0.969
+[ 10295.8s][stdout] [crop-base] epoch 78/90 | loss 4.1979 (proto 0.278, cls 2.343, rot 0.692, kd 1.230) | train episode acc 0.9056 | train cls acc 0.8127 | 123s
+[ 10298.9s][stdout]   [crop-base] epoch 79 step 0/93 loss 4.127 episode-acc 0.875
+[ 10364.6s][stdout]   [crop-base] epoch 79 step 50/93 loss 4.024 episode-acc 1.000
+[ 10419.7s][stdout] [crop-base] epoch 79/90 | loss 4.0603 (proto 0.255, cls 2.279, rot 0.714, kd 1.170) | train episode acc 0.9153 | train cls acc 0.8209 | 124s
+[ 10422.5s][stdout]   [crop-base] epoch 80 step 0/93 loss 4.967 episode-acc 0.938
+[ 10488.2s][stdout]   [crop-base] epoch 80 step 50/93 loss 3.225 episode-acc 1.000
+[ 10566.0s][stdout] [crop-base] epoch 80/90 | loss 4.0627 (proto 0.242, cls 2.294, rot 0.714, kd 1.170) | train episode acc 0.9210 | train cls acc 0.8216 | held-out base 5w1s 0.8855 5w5s 0.9501 | novel 5w1s 0.8527 5w5s 0.9439 | 124s
+[ 10568.9s][stdout]   [crop-base] epoch 81 step 0/93 loss 4.538 episode-acc 0.812
+[ 10634.5s][stdout]   [crop-base] epoch 81 step 50/93 loss 4.063 episode-acc 0.969
+[ 10689.7s][stdout] [crop-base] epoch 81/90 | loss 4.0799 (proto 0.272, cls 2.294, rot 0.688, kd 1.170) | train episode acc 0.9062 | train cls acc 0.8280 | 124s
+[ 10692.6s][stdout]   [crop-base] epoch 82 step 0/93 loss 3.627 episode-acc 0.969
+[ 10758.4s][stdout]   [crop-base] epoch 82 step 50/93 loss 3.923 episode-acc 0.969
+[ 10813.5s][stdout] [crop-base] epoch 82/90 | loss 4.0225 (proto 0.249, cls 2.275, rot 0.669, kd 1.164) | train episode acc 0.9220 | train cls acc 0.8239 | 124s
+[ 10816.3s][stdout]   [crop-base] epoch 83 step 0/93 loss 3.670 episode-acc 0.969
+[ 10882.0s][stdout]   [crop-base] epoch 83 step 50/93 loss 4.429 episode-acc 0.844
+[ 10937.1s][stdout] [crop-base] epoch 83/90 | loss 4.0334 (proto 0.259, cls 2.310, rot 0.678, kd 1.126) | train episode acc 0.9140 | train cls acc 0.8174 | 124s
+[ 10939.9s][stdout]   [crop-base] epoch 84 step 0/93 loss 4.250 episode-acc 0.969
+[ 11005.7s][stdout]   [crop-base] epoch 84 step 50/93 loss 4.112 episode-acc 0.844
+[ 11060.7s][stdout] [crop-base] epoch 84/90 | loss 4.0421 (proto 0.249, cls 2.274, rot 0.734, kd 1.151) | train episode acc 0.9177 | train cls acc 0.8273 | 124s
+[ 11063.9s][stdout]   [crop-base] epoch 85 step 0/93 loss 3.478 episode-acc 0.969
+[ 11129.7s][stdout]   [crop-base] epoch 85 step 50/93 loss 3.901 episode-acc 0.938
+[ 11207.6s][stdout] [crop-base] epoch 85/90 | loss 3.9172 (proto 0.234, cls 2.237, rot 0.667, kd 1.113) | train episode acc 0.9214 | train cls acc 0.8306 | held-out base 5w1s 0.8858 5w5s 0.9504 | novel 5w1s 0.8507 5w5s 0.9445 | 124s
+[ 11210.4s][stdout]   [crop-base] epoch 86 step 0/93 loss 3.703 episode-acc 0.875
+[ 11276.4s][stdout]   [crop-base] epoch 86 step 50/93 loss 4.565 episode-acc 0.844
+[ 11331.5s][stdout] [crop-base] epoch 86/90 | loss 3.9998 (proto 0.265, cls 2.283, rot 0.653, kd 1.125) | train episode acc 0.9099 | train cls acc 0.8268 | 124s
+[ 11334.4s][stdout]   [crop-base] epoch 87 step 0/93 loss 4.339 episode-acc 0.906
+[ 11400.2s][stdout]   [crop-base] epoch 87 step 50/93 loss 3.558 episode-acc 0.969
+[ 11455.3s][stdout] [crop-base] epoch 87/90 | loss 4.0126 (proto 0.259, cls 2.264, rot 0.692, kd 1.144) | train episode acc 0.9204 | train cls acc 0.8264 | 124s
+[ 11458.2s][stdout]   [crop-base] epoch 88 step 0/93 loss 5.666 episode-acc 0.781
+[ 11524.0s][stdout]   [crop-base] epoch 88 step 50/93 loss 3.129 episode-acc 0.906
+[ 11579.0s][stdout] [crop-base] epoch 88/90 | loss 3.9842 (proto 0.258, cls 2.250, rot 0.691, kd 1.131) | train episode acc 0.9140 | train cls acc 0.8306 | 124s
+[ 11581.7s][stdout]   [crop-base] epoch 89 step 0/93 loss 3.353 episode-acc 1.000
+[ 11647.4s][stdout]   [crop-base] epoch 89 step 50/93 loss 4.198 episode-acc 0.875
+[ 11702.4s][stdout] [crop-base] epoch 89/90 | loss 3.8859 (proto 0.210, cls 2.215, rot 0.694, kd 1.114) | train episode acc 0.9267 | train cls acc 0.8338 | 123s
+[ 11705.3s][stdout]   [crop-base] epoch 90 step 0/93 loss 3.994 episode-acc 0.938
+[ 11771.1s][stdout]   [crop-base] epoch 90 step 50/93 loss 3.715 episode-acc 0.938
+[ 11849.3s][stdout] [crop-base] epoch 90/90 | loss 3.9821 (proto 0.247, cls 2.269, rot 0.669, kd 1.132) | train episode acc 0.9177 | train cls acc 0.8249 | held-out base 5w1s 0.8857 5w5s 0.9503 | novel 5w1s 0.8499 5w5s 0.9447 | 124s
+[ 11849.3s][stdout] [crop-base] keeping the weights of epoch 85 (best on the held-out base species)
+[ 11991.1s][stdout] [crop] held-out score per test size: 224px 0.9185, 256px 0.9237, 288px 0.9228 -> testing at 256px
+[ 12066.4s][stdout] [crop] BatchNorm re-estimated: held-out 0.9237 -> 0.9223 -> keep the EMA statistics
+[ 12293.5s][stdout] saved /kaggle/working/models/bird_fewshot_crop_base.pt
+[ 12293.5s][stdout] [crop-base] base val acc 0.8648 | novel 5w1s 0.8606±0.0067 5w5s 0.9467±0.0031 | novel 48-way 0.8375
+[ 12297.9s][stdout]   [crop-all] epoch 1 step 0/142 loss 23.599 episode-acc 0.156
+[ 12363.8s][stdout]   [crop-all] epoch 1 step 50/142 loss 21.026 episode-acc 0.219
+[ 12429.3s][stdout]   [crop-all] epoch 1 step 100/142 loss 20.216 episode-acc 0.156
+[ 12483.4s][stdout] [crop-all] epoch 1/90 | loss 20.6495 (proto 3.089, cls 6.032, rot 1.529, kd 10.765) | train episode acc 0.1281 | train cls acc 0.0149 | 190s
+[ 12486.6s][stdout]   [crop-all] epoch 2 step 0/142 loss 20.906 episode-acc 0.156
+[ 12552.2s][stdout]   [crop-all] epoch 2 step 50/142 loss 21.280 episode-acc 0.125
+[ 12617.4s][stdout]   [crop-all] epoch 2 step 100/142 loss 20.255 episode-acc 0.094
+[ 12671.3s][stdout] [crop-all] epoch 2/90 | loss 19.9456 (proto 2.692, cls 6.060, rot 1.735, kd 10.326) | train episode acc 0.1389 | train cls acc 0.0228 | 188s
+[ 12674.5s][stdout]   [crop-all] epoch 3 step 0/142 loss 19.371 episode-acc 0.125
+[ 12740.0s][stdout]   [crop-all] epoch 3 step 50/142 loss 20.084 episode-acc 0.219
+[ 12805.0s][stdout]   [crop-all] epoch 3 step 100/142 loss 20.274 episode-acc 0.094
+[ 12858.7s][stdout] [crop-all] epoch 3/90 | loss 19.5064 (proto 2.631, cls 6.092, rot 1.602, kd 9.982) | train episode acc 0.1600 | train cls acc 0.0303 | 187s
+[ 12861.6s][stdout]   [crop-all] epoch 4 step 0/142 loss 19.693 episode-acc 0.219
+[ 12927.2s][stdout]   [crop-all] epoch 4 step 50/142 loss 18.464 episode-acc 0.281
+[ 12992.3s][stdout]   [crop-all] epoch 4 step 100/142 loss 18.218 episode-acc 0.156
+[ 13046.2s][stdout] [crop-all] epoch 4/90 | loss 19.0016 (proto 2.557, cls 6.097, rot 1.507, kd 9.594) | train episode acc 0.1884 | train cls acc 0.0382 | 188s
+[ 13049.0s][stdout]   [crop-all] epoch 5 step 0/142 loss 19.365 episode-acc 0.219
+[ 13114.5s][stdout]   [crop-all] epoch 5 step 50/142 loss 19.584 episode-acc 0.188
+[ 13180.0s][stdout]   [crop-all] epoch 5 step 100/142 loss 20.361 episode-acc 0.156
+[ 13233.7s][stdout] [crop-all] epoch 5/90 | loss 18.5138 (proto 2.470, cls 6.090, rot 1.430, kd 9.238) | train episode acc 0.2080 | train cls acc 0.0533 | 188s
+[ 13236.7s][stdout]   [crop-all] epoch 6 step 0/142 loss 18.255 episode-acc 0.188
+[ 13302.3s][stdout]   [crop-all] epoch 6 step 50/142 loss 16.730 episode-acc 0.281
+[ 13367.4s][stdout]   [crop-all] epoch 6 step 100/142 loss 17.437 episode-acc 0.281
+[ 13421.2s][stdout] [crop-all] epoch 6/90 | loss 18.0201 (proto 2.375, cls 6.146, rot 1.379, kd 8.809) | train episode acc 0.2335 | train cls acc 0.0656 | 187s
+[ 13424.2s][stdout]   [crop-all] epoch 7 step 0/142 loss 18.889 episode-acc 0.188
+[ 13489.9s][stdout]   [crop-all] epoch 7 step 50/142 loss 16.908 episode-acc 0.281
+[ 13555.3s][stdout]   [crop-all] epoch 7 step 100/142 loss 16.883 episode-acc 0.469
+[ 13609.0s][stdout] [crop-all] epoch 7/90 | loss 17.6163 (proto 2.279, cls 6.204, rot 1.362, kd 8.451) | train episode acc 0.2753 | train cls acc 0.0835 | 188s
+[ 13612.0s][stdout]   [crop-all] epoch 8 step 0/142 loss 16.639 episode-acc 0.406
+[ 13677.6s][stdout]   [crop-all] epoch 8 step 50/142 loss 17.091 episode-acc 0.375
+[ 13743.0s][stdout]   [crop-all] epoch 8 step 100/142 loss 19.138 episode-acc 0.250
+[ 13796.8s][stdout] [crop-all] epoch 8/90 | loss 17.2440 (proto 2.178, cls 6.261, rot 1.314, kd 8.148) | train episode acc 0.3039 | train cls acc 0.0938 | 188s
+[ 13799.7s][stdout]   [crop-all] epoch 9 step 0/142 loss 16.665 episode-acc 0.281
+[ 13865.4s][stdout]   [crop-all] epoch 9 step 50/142 loss 16.655 episode-acc 0.219
+[ 13930.9s][stdout]   [crop-all] epoch 9 step 100/142 loss 18.418 episode-acc 0.188
+[ 13984.8s][stdout] [crop-all] epoch 9/90 | loss 16.9598 (proto 2.137, cls 6.347, rot 1.321, kd 7.815) | train episode acc 0.3209 | train cls acc 0.1119 | 188s
+[ 13987.7s][stdout]   [crop-all] epoch 10 step 0/142 loss 17.484 episode-acc 0.312
+[ 14053.1s][stdout]   [crop-all] epoch 10 step 50/142 loss 17.238 episode-acc 0.375
+[ 14118.1s][stdout]   [crop-all] epoch 10 step 100/142 loss 17.830 episode-acc 0.156
+[ 14172.2s][stdout] [crop-all] epoch 10/90 | loss 16.7889 (proto 2.074, cls 6.453, rot 1.308, kd 7.608) | train episode acc 0.3244 | train cls acc 0.1316 | 187s
+[ 14175.1s][stdout]   [crop-all] epoch 11 step 0/142 loss 16.840 episode-acc 0.438
+[ 14240.7s][stdout]   [crop-all] epoch 11 step 50/142 loss 15.734 episode-acc 0.531
+[ 14306.1s][stdout]   [crop-all] epoch 11 step 100/142 loss 15.825 episode-acc 0.438
+[ 14359.6s][stdout] [crop-all] epoch 11/90 | loss 16.1659 (proto 1.979, cls 6.248, rot 1.307, kd 7.286) | train episode acc 0.3673 | train cls acc 0.1560 | 187s
+[ 14362.4s][stdout]   [crop-all] epoch 12 step 0/142 loss 15.871 episode-acc 0.500
+[ 14428.0s][stdout]   [crop-all] epoch 12 step 50/142 loss 15.208 episode-acc 0.375
+[ 14493.4s][stdout]   [crop-all] epoch 12 step 100/142 loss 16.478 episode-acc 0.375
+[ 14547.4s][stdout] [crop-all] epoch 12/90 | loss 15.6885 (proto 1.903, cls 6.121, rot 1.307, kd 7.011) | train episode acc 0.3873 | train cls acc 0.1729 | 188s
+[ 14550.5s][stdout]   [crop-all] epoch 13 step 0/142 loss 15.785 episode-acc 0.375
+[ 14616.1s][stdout]   [crop-all] epoch 13 step 50/142 loss 16.114 episode-acc 0.312
+[ 14681.7s][stdout]   [crop-all] epoch 13 step 100/142 loss 13.480 episode-acc 0.344
+[ 14735.5s][stdout] [crop-all] epoch 13/90 | loss 15.3579 (proto 1.859, cls 6.038, rot 1.288, kd 6.816) | train episode acc 0.3897 | train cls acc 0.1835 | 188s
+[ 14738.6s][stdout]   [crop-all] epoch 14 step 0/142 loss 14.532 episode-acc 0.438
+[ 14804.2s][stdout]   [crop-all] epoch 14 step 50/142 loss 16.408 episode-acc 0.281
+[ 14869.7s][stdout]   [crop-all] epoch 14 step 100/142 loss 15.161 episode-acc 0.438
+[ 14923.5s][stdout] [crop-all] epoch 14/90 | loss 14.8841 (proto 1.818, cls 5.886, rot 1.278, kd 6.542) | train episode acc 0.4184 | train cls acc 0.2054 | 188s
+[ 14926.5s][stdout]   [crop-all] epoch 15 step 0/142 loss 14.288 episode-acc 0.438
+[ 14992.1s][stdout]   [crop-all] epoch 15 step 50/142 loss 15.321 episode-acc 0.406
+[ 15057.3s][stdout]   [crop-all] epoch 15 step 100/142 loss 14.972 episode-acc 0.438
+[ 15111.3s][stdout] [crop-all] epoch 15/90 | loss 14.4585 (proto 1.736, cls 5.748, rot 1.274, kd 6.337) | train episode acc 0.4461 | train cls acc 0.2277 | 188s
+[ 15114.7s][stdout]   [crop-all] epoch 16 step 0/142 loss 14.574 episode-acc 0.469
+[ 15180.5s][stdout]   [crop-all] epoch 16 step 50/142 loss 14.555 episode-acc 0.469
+[ 15246.2s][stdout]   [crop-all] epoch 16 step 100/142 loss 14.597 episode-acc 0.531
+[ 15300.1s][stdout] [crop-all] epoch 16/90 | loss 13.9866 (proto 1.695, cls 5.603, rot 1.247, kd 6.065) | train episode acc 0.4613 | train cls acc 0.2551 | 189s
+[ 15303.1s][stdout]   [crop-all] epoch 17 step 0/142 loss 13.239 episode-acc 0.562
+[ 15368.9s][stdout]   [crop-all] epoch 17 step 50/142 loss 12.283 episode-acc 0.594
+[ 15434.3s][stdout]   [crop-all] epoch 17 step 100/142 loss 12.515 episode-acc 0.531
+[ 15488.1s][stdout] [crop-all] epoch 17/90 | loss 13.6820 (proto 1.620, cls 5.534, rot 1.236, kd 5.910) | train episode acc 0.4736 | train cls acc 0.2618 | 188s
+[ 15490.9s][stdout]   [crop-all] epoch 18 step 0/142 loss 12.880 episode-acc 0.406
+[ 15556.6s][stdout]   [crop-all] epoch 18 step 50/142 loss 13.484 episode-acc 0.469
+[ 15622.1s][stdout]   [crop-all] epoch 18 step 100/142 loss 13.642 episode-acc 0.438
+[ 15675.9s][stdout] [crop-all] epoch 18/90 | loss 13.2917 (proto 1.572, cls 5.401, rot 1.230, kd 5.703) | train episode acc 0.4912 | train cls acc 0.2795 | 188s
+[ 15678.8s][stdout]   [crop-all] epoch 19 step 0/142 loss 13.537 episode-acc 0.500
+[ 15744.5s][stdout]   [crop-all] epoch 19 step 50/142 loss 14.679 episode-acc 0.438
+[ 15809.8s][stdout]   [crop-all] epoch 19 step 100/142 loss 11.647 episode-acc 0.688
+[ 15863.8s][stdout] [crop-all] epoch 19/90 | loss 12.9004 (proto 1.548, cls 5.285, rot 1.209, kd 5.463) | train episode acc 0.5000 | train cls acc 0.3040 | 188s
+[ 15867.0s][stdout]   [crop-all] epoch 20 step 0/142 loss 11.371 episode-acc 0.562
+[ 15932.7s][stdout]   [crop-all] epoch 20 step 50/142 loss 12.024 episode-acc 0.531
+[ 15998.0s][stdout]   [crop-all] epoch 20 step 100/142 loss 14.323 episode-acc 0.406
+[ 16052.1s][stdout] [crop-all] epoch 20/90 | loss 12.5728 (proto 1.489, cls 5.184, rot 1.198, kd 5.301) | train episode acc 0.5136 | train cls acc 0.3159 | 188s
+[ 16055.1s][stdout]   [crop-all] epoch 21 step 0/142 loss 11.756 episode-acc 0.688
+[ 16121.0s][stdout]   [crop-all] epoch 21 step 50/142 loss 14.590 episode-acc 0.469
+[ 16186.3s][stdout]   [crop-all] epoch 21 step 100/142 loss 13.949 episode-acc 0.375
+[ 16240.2s][stdout] [crop-all] epoch 21/90 | loss 12.2111 (proto 1.424, cls 5.088, rot 1.193, kd 5.103) | train episode acc 0.5337 | train cls acc 0.3334 | 188s
+[ 16243.4s][stdout]   [crop-all] epoch 22 step 0/142 loss 11.452 episode-acc 0.562
+[ 16309.0s][stdout]   [crop-all] epoch 22 step 50/142 loss 10.991 episode-acc 0.531
+[ 16374.3s][stdout]   [crop-all] epoch 22 step 100/142 loss 10.501 episode-acc 0.688
+[ 16428.2s][stdout] [crop-all] epoch 22/90 | loss 11.8969 (proto 1.404, cls 4.989, rot 1.170, kd 4.919) | train episode acc 0.5451 | train cls acc 0.3566 | 188s
+[ 16431.2s][stdout]   [crop-all] epoch 23 step 0/142 loss 13.526 episode-acc 0.469
+[ 16497.0s][stdout]   [crop-all] epoch 23 step 50/142 loss 11.427 episode-acc 0.594
+[ 16562.2s][stdout]   [crop-all] epoch 23 step 100/142 loss 11.652 episode-acc 0.531
+[ 16616.0s][stdout] [crop-all] epoch 23/90 | loss 11.6961 (proto 1.389, cls 4.911, rot 1.148, kd 4.822) | train episode acc 0.5482 | train cls acc 0.3717 | 188s
+[ 16619.0s][stdout]   [crop-all] epoch 24 step 0/142 loss 10.824 episode-acc 0.500
+[ 16684.8s][stdout]   [crop-all] epoch 24 step 50/142 loss 13.533 episode-acc 0.375
+[ 16750.3s][stdout]   [crop-all] epoch 24 step 100/142 loss 11.101 episode-acc 0.594
+[ 16804.1s][stdout] [crop-all] epoch 24/90 | loss 11.2668 (proto 1.332, cls 4.795, rot 1.127, kd 4.577) | train episode acc 0.5673 | train cls acc 0.3836 | 188s
+[ 16807.0s][stdout]   [crop-all] epoch 25 step 0/142 loss 10.749 episode-acc 0.594
+[ 16872.8s][stdout]   [crop-all] epoch 25 step 50/142 loss 12.797 episode-acc 0.500
+[ 16938.5s][stdout]   [crop-all] epoch 25 step 100/142 loss 10.798 episode-acc 0.500
+[ 16992.6s][stdout] [crop-all] epoch 25/90 | loss 11.0093 (proto 1.271, cls 4.717, rot 1.146, kd 4.449) | train episode acc 0.5887 | train cls acc 0.4055 | 188s
+[ 16995.8s][stdout]   [crop-all] epoch 26 step 0/142 loss 11.425 episode-acc 0.594
+[ 17061.4s][stdout]   [crop-all] epoch 26 step 50/142 loss 11.623 episode-acc 0.500
+[ 17126.7s][stdout]   [crop-all] epoch 26 step 100/142 loss 9.815 episode-acc 0.625
+[ 17180.6s][stdout] [crop-all] epoch 26/90 | loss 10.7729 (proto 1.230, cls 4.647, rot 1.120, kd 4.335) | train episode acc 0.6010 | train cls acc 0.4162 | 188s
+[ 17183.7s][stdout]   [crop-all] epoch 27 step 0/142 loss 12.730 episode-acc 0.469
+[ 17249.5s][stdout]   [crop-all] epoch 27 step 50/142 loss 9.796 episode-acc 0.781
+[ 17314.7s][stdout]   [crop-all] epoch 27 step 100/142 loss 10.274 episode-acc 0.625
+[ 17368.6s][stdout] [crop-all] epoch 27/90 | loss 10.4546 (proto 1.185, cls 4.561, rot 1.085, kd 4.166) | train episode acc 0.6228 | train cls acc 0.4366 | 188s
+[ 17371.6s][stdout]   [crop-all] epoch 28 step 0/142 loss 10.533 episode-acc 0.531
+[ 17437.3s][stdout]   [crop-all] epoch 28 step 50/142 loss 9.875 episode-acc 0.625
+[ 17503.0s][stdout]   [crop-all] epoch 28 step 100/142 loss 10.627 episode-acc 0.625
+[ 17557.0s][stdout] [crop-all] epoch 28/90 | loss 10.1895 (proto 1.166, cls 4.466, rot 1.080, kd 4.017) | train episode acc 0.6279 | train cls acc 0.4496 | 188s
+[ 17559.8s][stdout]   [crop-all] epoch 29 step 0/142 loss 9.992 episode-acc 0.625
+[ 17625.3s][stdout]   [crop-all] epoch 29 step 50/142 loss 10.745 episode-acc 0.625
+[ 17691.1s][stdout]   [crop-all] epoch 29 step 100/142 loss 10.621 episode-acc 0.531
+[ 17745.3s][stdout] [crop-all] epoch 29/90 | loss 9.8238 (proto 1.081, cls 4.345, rot 1.053, kd 3.871) | train episode acc 0.6452 | train cls acc 0.4684 | 188s
+[ 17748.0s][stdout]   [crop-all] epoch 30 step 0/142 loss 9.959 episode-acc 0.688
+[ 17813.8s][stdout]   [crop-all] epoch 30 step 50/142 loss 8.844 episode-acc 0.781
+[ 17879.5s][stdout]   [crop-all] epoch 30 step 100/142 loss 10.693 episode-acc 0.531
+[ 17933.3s][stdout] [crop-all] epoch 30/90 | loss 9.6389 (proto 1.075, cls 4.293, rot 1.066, kd 3.738) | train episode acc 0.6578 | train cls acc 0.4774 | 188s
+[ 17936.5s][stdout]   [crop-all] epoch 31 step 0/142 loss 9.990 episode-acc 0.469
+[ 18002.2s][stdout]   [crop-all] epoch 31 step 50/142 loss 9.269 episode-acc 0.719
+[ 18067.5s][stdout]   [crop-all] epoch 31 step 100/142 loss 8.532 episode-acc 0.875
+[ 18121.7s][stdout] [crop-all] epoch 31/90 | loss 9.4604 (proto 1.047, cls 4.262, rot 1.040, kd 3.632) | train episode acc 0.6717 | train cls acc 0.4884 | 188s
+[ 18124.7s][stdout]   [crop-all] epoch 32 step 0/142 loss 10.120 episode-acc 0.594
+[ 18190.5s][stdout]   [crop-all] epoch 32 step 50/142 loss 8.817 episode-acc 0.781
+[ 18255.9s][stdout]   [crop-all] epoch 32 step 100/142 loss 9.867 episode-acc 0.625
+[ 18310.1s][stdout] [crop-all] epoch 32/90 | loss 9.2023 (proto 1.013, cls 4.190, rot 1.007, kd 3.496) | train episode acc 0.6787 | train cls acc 0.5032 | 188s
+[ 18312.8s][stdout]   [crop-all] epoch 33 step 0/142 loss 10.138 episode-acc 0.625
+[ 18378.6s][stdout]   [crop-all] epoch 33 step 50/142 loss 8.160 episode-acc 0.719
+[ 18444.5s][stdout]   [crop-all] epoch 33 step 100/142 loss 9.867 episode-acc 0.562
+[ 18498.5s][stdout] [crop-all] epoch 33/90 | loss 8.9685 (proto 0.967, cls 4.108, rot 1.008, kd 3.390) | train episode acc 0.6934 | train cls acc 0.5116 | 188s
+[ 18501.3s][stdout]   [crop-all] epoch 34 step 0/142 loss 8.140 episode-acc 0.781
+[ 18567.1s][stdout]   [crop-all] epoch 34 step 50/142 loss 9.523 episode-acc 0.594
+[ 18632.5s][stdout]   [crop-all] epoch 34 step 100/142 loss 9.015 episode-acc 0.719
+[ 18686.3s][stdout] [crop-all] epoch 34/90 | loss 8.7516 (proto 0.956, cls 4.055, rot 0.969, kd 3.256) | train episode acc 0.6948 | train cls acc 0.5208 | 188s
+[ 18688.9s][stdout]   [crop-all] epoch 35 step 0/142 loss 7.606 episode-acc 0.781
+[ 18754.6s][stdout]   [crop-all] epoch 35 step 50/142 loss 8.475 episode-acc 0.719
+[ 18820.0s][stdout]   [crop-all] epoch 35 step 100/142 loss 8.562 episode-acc 0.750
+[ 18874.2s][stdout] [crop-all] epoch 35/90 | loss 8.4576 (proto 0.881, cls 3.929, rot 0.998, kd 3.148) | train episode acc 0.7183 | train cls acc 0.5473 | 188s
+[ 18877.0s][stdout]   [crop-all] epoch 36 step 0/142 loss 8.943 episode-acc 0.719
+[ 18942.8s][stdout]   [crop-all] epoch 36 step 50/142 loss 8.557 episode-acc 0.688
+[ 19008.5s][stdout]   [crop-all] epoch 36 step 100/142 loss 9.786 episode-acc 0.531
+[ 19062.8s][stdout] [crop-all] epoch 36/90 | loss 8.4749 (proto 0.914, cls 3.932, rot 0.971, kd 3.143) | train episode acc 0.7014 | train cls acc 0.5492 | 189s
+[ 19065.7s][stdout]   [crop-all] epoch 37 step 0/142 loss 9.780 episode-acc 0.500
+[ 19131.5s][stdout]   [crop-all] epoch 37 step 50/142 loss 8.435 episode-acc 0.750
+[ 19197.3s][stdout]   [crop-all] epoch 37 step 100/142 loss 8.754 episode-acc 0.750
+[ 19251.0s][stdout] [crop-all] epoch 37/90 | loss 8.1761 (proto 0.849, cls 3.855, rot 0.974, kd 2.985) | train episode acc 0.7293 | train cls acc 0.5634 | 188s
+[ 19254.1s][stdout]   [crop-all] epoch 38 step 0/142 loss 8.572 episode-acc 0.844
+[ 19319.9s][stdout]   [crop-all] epoch 38 step 50/142 loss 8.355 episode-acc 0.781
+[ 19385.3s][stdout]   [crop-all] epoch 38 step 100/142 loss 7.513 episode-acc 0.812
+[ 19439.4s][stdout] [crop-all] epoch 38/90 | loss 8.0498 (proto 0.825, cls 3.833, rot 0.925, kd 2.929) | train episode acc 0.7408 | train cls acc 0.5631 | 188s
+[ 19442.5s][stdout]   [crop-all] epoch 39 step 0/142 loss 7.648 episode-acc 0.656
+[ 19508.2s][stdout]   [crop-all] epoch 39 step 50/142 loss 7.263 episode-acc 0.844
+[ 19573.7s][stdout]   [crop-all] epoch 39 step 100/142 loss 7.036 episode-acc 0.844
+[ 19627.4s][stdout] [crop-all] epoch 39/90 | loss 7.8184 (proto 0.780, cls 3.749, rot 0.899, kd 2.840) | train episode acc 0.7520 | train cls acc 0.5753 | 188s
+[ 19629.9s][stdout]   [crop-all] epoch 40 step 0/142 loss 8.955 episode-acc 0.750
+[ 19695.7s][stdout]   [crop-all] epoch 40 step 50/142 loss 7.870 episode-acc 0.688
+[ 19761.0s][stdout]   [crop-all] epoch 40 step 100/142 loss 7.670 episode-acc 0.812
+[ 19815.1s][stdout] [crop-all] epoch 40/90 | loss 7.7717 (proto 0.785, cls 3.750, rot 0.915, kd 2.779) | train episode acc 0.7460 | train cls acc 0.5800 | 188s
+[ 19817.9s][stdout]   [crop-all] epoch 41 step 0/142 loss 10.118 episode-acc 0.594
+[ 19883.8s][stdout]   [crop-all] epoch 41 step 50/142 loss 7.353 episode-acc 0.781
+[ 19949.6s][stdout]   [crop-all] epoch 41 step 100/142 loss 6.676 episode-acc 0.812
+[ 20003.8s][stdout] [crop-all] epoch 41/90 | loss 7.6228 (proto 0.776, cls 3.698, rot 0.880, kd 2.709) | train episode acc 0.7511 | train cls acc 0.5848 | 189s
+[ 20006.5s][stdout]   [crop-all] epoch 42 step 0/142 loss 8.427 episode-acc 0.688
+[ 20072.3s][stdout]   [crop-all] epoch 42 step 50/142 loss 7.448 episode-acc 0.719
+[ 20138.0s][stdout]   [crop-all] epoch 42 step 100/142 loss 7.336 episode-acc 0.781
+[ 20192.2s][stdout] [crop-all] epoch 42/90 | loss 7.4333 (proto 0.737, cls 3.615, rot 0.884, kd 2.640) | train episode acc 0.7608 | train cls acc 0.6015 | 188s
+[ 20194.9s][stdout]   [crop-all] epoch 43 step 0/142 loss 8.909 episode-acc 0.656
+[ 20260.6s][stdout]   [crop-all] epoch 43 step 50/142 loss 7.076 episode-acc 0.844
+[ 20326.4s][stdout]   [crop-all] epoch 43 step 100/142 loss 7.321 episode-acc 0.750
+[ 20380.6s][stdout] [crop-all] epoch 43/90 | loss 7.3027 (proto 0.715, cls 3.578, rot 0.856, kd 2.582) | train episode acc 0.7698 | train cls acc 0.6096 | 188s
+[ 20383.7s][stdout]   [crop-all] epoch 44 step 0/142 loss 7.004 episode-acc 0.812
+[ 20449.5s][stdout]   [crop-all] epoch 44 step 50/142 loss 7.988 episode-acc 0.750
+[ 20514.8s][stdout]   [crop-all] epoch 44 step 100/142 loss 7.924 episode-acc 0.625
+[ 20568.5s][stdout] [crop-all] epoch 44/90 | loss 7.0923 (proto 0.667, cls 3.506, rot 0.823, kd 2.508) | train episode acc 0.7872 | train cls acc 0.6208 | 188s
+[ 20571.6s][stdout]   [crop-all] epoch 45 step 0/142 loss 7.106 episode-acc 0.719
+[ 20637.3s][stdout]   [crop-all] epoch 45 step 50/142 loss 6.582 episode-acc 0.875
+[ 20703.1s][stdout]   [crop-all] epoch 45 step 100/142 loss 7.400 episode-acc 0.781
+[ 20757.2s][stdout] [crop-all] epoch 45/90 | loss 6.9456 (proto 0.665, cls 3.459, rot 0.801, kd 2.421) | train episode acc 0.7852 | train cls acc 0.6253 | 189s
+[ 20759.9s][stdout]   [crop-all] epoch 46 step 0/142 loss 7.716 episode-acc 0.688
+[ 20825.7s][stdout]   [crop-all] epoch 46 step 50/142 loss 6.387 episode-acc 0.656
+[ 20891.3s][stdout]   [crop-all] epoch 46 step 100/142 loss 6.310 episode-acc 0.844
+[ 20945.3s][stdout] [crop-all] epoch 46/90 | loss 6.8476 (proto 0.635, cls 3.439, rot 0.807, kd 2.370) | train episode acc 0.7980 | train cls acc 0.6322 | 188s
+[ 20948.2s][stdout]   [crop-all] epoch 47 step 0/142 loss 6.347 episode-acc 0.844
+[ 21013.9s][stdout]   [crop-all] epoch 47 step 50/142 loss 6.943 episode-acc 0.844
+[ 21079.3s][stdout]   [crop-all] epoch 47 step 100/142 loss 7.413 episode-acc 0.719
+[ 21133.2s][stdout] [crop-all] epoch 47/90 | loss 6.8799 (proto 0.653, cls 3.475, rot 0.788, kd 2.359) | train episode acc 0.7863 | train cls acc 0.6272 | 188s
+[ 21136.2s][stdout]   [crop-all] epoch 48 step 0/142 loss 6.811 episode-acc 0.812
+[ 21201.9s][stdout]   [crop-all] epoch 48 step 50/142 loss 5.762 episode-acc 0.875
+[ 21267.3s][stdout]   [crop-all] epoch 48 step 100/142 loss 7.378 episode-acc 0.688
+[ 21321.4s][stdout] [crop-all] epoch 48/90 | loss 6.6710 (proto 0.622, cls 3.390, rot 0.736, kd 2.290) | train episode acc 0.7962 | train cls acc 0.6466 | 188s
+[ 21324.2s][stdout]   [crop-all] epoch 49 step 0/142 loss 6.463 episode-acc 0.781
+[ 21389.9s][stdout]   [crop-all] epoch 49 step 50/142 loss 7.585 episode-acc 0.812
+[ 21455.4s][stdout]   [crop-all] epoch 49 step 100/142 loss 5.474 episode-acc 0.844
+[ 21509.5s][stdout] [crop-all] epoch 49/90 | loss 6.5654 (proto 0.603, cls 3.346, rot 0.758, kd 2.237) | train episode acc 0.7991 | train cls acc 0.6433 | 188s
+[ 21512.5s][stdout]   [crop-all] epoch 50 step 0/142 loss 6.065 episode-acc 0.938
+[ 21578.2s][stdout]   [crop-all] epoch 50 step 50/142 loss 6.257 episode-acc 0.750
+[ 21643.4s][stdout]   [crop-all] epoch 50 step 100/142 loss 4.769 episode-acc 0.844
+[ 21697.2s][stdout] [crop-all] epoch 50/90 | loss 6.3838 (proto 0.599, cls 3.291, rot 0.732, kd 2.128) | train episode acc 0.8044 | train cls acc 0.6618 | 188s
+[ 21700.2s][stdout]   [crop-all] epoch 51 step 0/142 loss 6.385 episode-acc 0.781
+[ 21766.0s][stdout]   [crop-all] epoch 51 step 50/142 loss 6.191 episode-acc 0.781
+[ 21831.3s][stdout]   [crop-all] epoch 51 step 100/142 loss 5.985 episode-acc 0.781
+[ 21885.2s][stdout] [crop-all] epoch 51/90 | loss 6.2674 (proto 0.569, cls 3.246, rot 0.711, kd 2.097) | train episode acc 0.8140 | train cls acc 0.6701 | 188s
+[ 21888.1s][stdout]   [crop-all] epoch 52 step 0/142 loss 6.016 episode-acc 0.844
+[ 21953.9s][stdout]   [crop-all] epoch 52 step 50/142 loss 5.600 episode-acc 0.906
+[ 22019.2s][stdout]   [crop-all] epoch 52 step 100/142 loss 5.108 episode-acc 0.844
+[ 22073.2s][stdout] [crop-all] epoch 52/90 | loss 6.0834 (proto 0.515, cls 3.183, rot 0.735, kd 2.018) | train episode acc 0.8325 | train cls acc 0.6752 | 188s
+[ 22076.2s][stdout]   [crop-all] epoch 53 step 0/142 loss 5.245 episode-acc 0.938
+[ 22141.9s][stdout]   [crop-all] epoch 53 step 50/142 loss 5.579 episode-acc 0.875
+[ 22207.3s][stdout]   [crop-all] epoch 53 step 100/142 loss 5.836 episode-acc 0.750
+[ 22261.1s][stdout] [crop-all] epoch 53/90 | loss 6.1628 (proto 0.564, cls 3.196, rot 0.726, kd 2.040) | train episode acc 0.8171 | train cls acc 0.6757 | 188s
+[ 22264.1s][stdout]   [crop-all] epoch 54 step 0/142 loss 5.940 episode-acc 0.781
+[ 22329.9s][stdout]   [crop-all] epoch 54 step 50/142 loss 5.304 episode-acc 0.875
+[ 22395.4s][stdout]   [crop-all] epoch 54 step 100/142 loss 5.726 episode-acc 0.906
+[ 22449.5s][stdout] [crop-all] epoch 54/90 | loss 5.9754 (proto 0.500, cls 3.153, rot 0.720, kd 1.962) | train episode acc 0.8438 | train cls acc 0.6864 | 188s
+[ 22452.6s][stdout]   [crop-all] epoch 55 step 0/142 loss 6.188 episode-acc 0.812
+[ 22518.2s][stdout]   [crop-all] epoch 55 step 50/142 loss 5.153 episode-acc 0.969
+[ 22583.7s][stdout]   [crop-all] epoch 55 step 100/142 loss 6.583 episode-acc 0.812
+[ 22637.9s][stdout] [crop-all] epoch 55/90 | loss 5.8662 (proto 0.482, cls 3.104, rot 0.710, kd 1.925) | train episode acc 0.8424 | train cls acc 0.6903 | 188s
+[ 22640.8s][stdout]   [crop-all] epoch 56 step 0/142 loss 5.310 episode-acc 0.938
+[ 22706.7s][stdout]   [crop-all] epoch 56 step 50/142 loss 6.203 episode-acc 0.812
+[ 22772.0s][stdout]   [crop-all] epoch 56 step 100/142 loss 4.884 episode-acc 0.906
+[ 22826.2s][stdout] [crop-all] epoch 56/90 | loss 5.6541 (proto 0.459, cls 3.002, rot 0.680, kd 1.854) | train episode acc 0.8537 | train cls acc 0.7069 | 188s
+[ 22829.1s][stdout]   [crop-all] epoch 57 step 0/142 loss 5.981 episode-acc 0.719
+[ 22894.8s][stdout]   [crop-all] epoch 57 step 50/142 loss 5.654 episode-acc 0.875
+[ 22960.3s][stdout]   [crop-all] epoch 57 step 100/142 loss 6.031 episode-acc 0.750
+[ 23014.1s][stdout] [crop-all] epoch 57/90 | loss 5.6517 (proto 0.468, cls 3.042, rot 0.635, kd 1.824) | train episode acc 0.8482 | train cls acc 0.7017 | 188s
+[ 23016.9s][stdout]   [crop-all] epoch 58 step 0/142 loss 5.329 episode-acc 0.906
+[ 23082.6s][stdout]   [crop-all] epoch 58 step 50/142 loss 5.210 episode-acc 0.875
+[ 23148.0s][stdout]   [crop-all] epoch 58 step 100/142 loss 5.968 episode-acc 0.812
+[ 23202.2s][stdout] [crop-all] epoch 58/90 | loss 5.4977 (proto 0.425, cls 2.962, rot 0.651, kd 1.786) | train episode acc 0.8607 | train cls acc 0.7129 | 188s
+[ 23204.9s][stdout]   [crop-all] epoch 59 step 0/142 loss 5.713 episode-acc 0.812
+[ 23270.4s][stdout]   [crop-all] epoch 59 step 50/142 loss 4.938 episode-acc 0.812
+[ 23336.0s][stdout]   [crop-all] epoch 59 step 100/142 loss 5.140 episode-acc 0.844
+[ 23390.1s][stdout] [crop-all] epoch 59/90 | loss 5.3620 (proto 0.417, cls 2.904, rot 0.641, kd 1.720) | train episode acc 0.8691 | train cls acc 0.7288 | 188s
+[ 23393.0s][stdout]   [crop-all] epoch 60 step 0/142 loss 4.381 episode-acc 0.969
+[ 23458.7s][stdout]   [crop-all] epoch 60 step 50/142 loss 4.691 episode-acc 0.906
+[ 23524.1s][stdout]   [crop-all] epoch 60 step 100/142 loss 5.471 episode-acc 0.812
+[ 23578.3s][stdout] [crop-all] epoch 60/90 | loss 5.3267 (proto 0.407, cls 2.926, rot 0.623, kd 1.682) | train episode acc 0.8680 | train cls acc 0.7274 | 188s
+[ 23581.5s][stdout]   [crop-all] epoch 61 step 0/142 loss 6.127 episode-acc 0.875
+[ 23647.2s][stdout]   [crop-all] epoch 61 step 50/142 loss 4.775 episode-acc 0.875
+[ 23712.7s][stdout]   [crop-all] epoch 61 step 100/142 loss 5.778 episode-acc 0.719
+[ 23766.4s][stdout] [crop-all] epoch 61/90 | loss 5.1737 (proto 0.393, cls 2.816, rot 0.619, kd 1.655) | train episode acc 0.8721 | train cls acc 0.7403 | 188s
+[ 23769.5s][stdout]   [crop-all] epoch 62 step 0/142 loss 5.363 episode-acc 0.938
+[ 23835.2s][stdout]   [crop-all] epoch 62 step 50/142 loss 5.439 episode-acc 0.750
+[ 23901.0s][stdout]   [crop-all] epoch 62 step 100/142 loss 4.836 episode-acc 0.906
+[ 23954.9s][stdout] [crop-all] epoch 62/90 | loss 5.0981 (proto 0.358, cls 2.821, rot 0.629, kd 1.604) | train episode acc 0.8820 | train cls acc 0.7406 | 188s
+[ 23958.1s][stdout]   [crop-all] epoch 63 step 0/142 loss 4.416 episode-acc 0.875
+[ 24023.8s][stdout]   [crop-all] epoch 63 step 50/142 loss 4.906 episode-acc 0.875
+[ 24089.5s][stdout]   [crop-all] epoch 63 step 100/142 loss 3.864 episode-acc 0.938
+[ 24143.3s][stdout] [crop-all] epoch 63/90 | loss 5.0073 (proto 0.365, cls 2.788, rot 0.613, kd 1.549) | train episode acc 0.8853 | train cls acc 0.7502 | 188s
+[ 24146.4s][stdout]   [crop-all] epoch 64 step 0/142 loss 5.259 episode-acc 0.844
+[ 24212.1s][stdout]   [crop-all] epoch 64 step 50/142 loss 5.210 episode-acc 0.844
+[ 24277.5s][stdout]   [crop-all] epoch 64 step 100/142 loss 5.065 episode-acc 0.875
+[ 24331.8s][stdout] [crop-all] epoch 64/90 | loss 4.9306 (proto 0.367, cls 2.757, rot 0.578, kd 1.517) | train episode acc 0.8807 | train cls acc 0.7543 | 188s
+[ 24334.6s][stdout]   [crop-all] epoch 65 step 0/142 loss 5.578 episode-acc 0.812
+[ 24400.3s][stdout]   [crop-all] epoch 65 step 50/142 loss 5.257 episode-acc 0.938
+[ 24466.1s][stdout]   [crop-all] epoch 65 step 100/142 loss 5.353 episode-acc 0.875
+[ 24520.2s][stdout] [crop-all] epoch 65/90 | loss 4.8159 (proto 0.323, cls 2.710, rot 0.579, kd 1.494) | train episode acc 0.8966 | train cls acc 0.7592 | 188s
+[ 24523.4s][stdout]   [crop-all] epoch 66 step 0/142 loss 3.897 episode-acc 0.906
+[ 24589.3s][stdout]   [crop-all] epoch 66 step 50/142 loss 5.287 episode-acc 0.938
+[ 24654.7s][stdout]   [crop-all] epoch 66 step 100/142 loss 4.271 episode-acc 0.969
+[ 24708.5s][stdout] [crop-all] epoch 66/90 | loss 4.7743 (proto 0.324, cls 2.706, rot 0.574, kd 1.457) | train episode acc 0.8966 | train cls acc 0.7634 | 188s
+[ 24711.4s][stdout]   [crop-all] epoch 67 step 0/142 loss 5.494 episode-acc 0.812
+[ 24777.2s][stdout]   [crop-all] epoch 67 step 50/142 loss 5.529 episode-acc 0.844
+[ 24842.8s][stdout]   [crop-all] epoch 67 step 100/142 loss 4.907 episode-acc 0.844
+[ 24896.6s][stdout] [crop-all] epoch 67/90 | loss 4.6800 (proto 0.322, cls 2.645, rot 0.557, kd 1.435) | train episode acc 0.8917 | train cls acc 0.7740 | 188s
+[ 24899.4s][stdout]   [crop-all] epoch 68 step 0/142 loss 4.971 episode-acc 0.938
+[ 24965.1s][stdout]   [crop-all] epoch 68 step 50/142 loss 4.276 episode-acc 0.875
+[ 25030.4s][stdout]   [crop-all] epoch 68 step 100/142 loss 4.100 episode-acc 0.969
+[ 25084.6s][stdout] [crop-all] epoch 68/90 | loss 4.5914 (proto 0.296, cls 2.632, rot 0.531, kd 1.398) | train episode acc 0.9016 | train cls acc 0.7806 | 188s
+[ 25087.7s][stdout]   [crop-all] epoch 69 step 0/142 loss 4.468 episode-acc 0.938
+[ 25153.4s][stdout]   [crop-all] epoch 69 step 50/142 loss 5.283 episode-acc 0.812
+[ 25219.2s][stdout]   [crop-all] epoch 69 step 100/142 loss 4.775 episode-acc 0.906
+[ 25273.3s][stdout] [crop-all] epoch 69/90 | loss 4.5568 (proto 0.299, cls 2.629, rot 0.542, kd 1.358) | train episode acc 0.9027 | train cls acc 0.7744 | 189s
+[ 25275.9s][stdout]   [crop-all] epoch 70 step 0/142 loss 3.965 episode-acc 0.969
+[ 25341.7s][stdout]   [crop-all] epoch 70 step 50/142 loss 4.318 episode-acc 0.875
+[ 25407.4s][stdout]   [crop-all] epoch 70 step 100/142 loss 4.396 episode-acc 0.906
+[ 25461.5s][stdout] [crop-all] epoch 70/90 | loss 4.4313 (proto 0.275, cls 2.577, rot 0.527, kd 1.316) | train episode acc 0.9080 | train cls acc 0.7858 | 188s
+[ 25464.9s][stdout]   [crop-all] epoch 71 step 0/142 loss 5.299 episode-acc 0.844
+[ 25530.5s][stdout]   [crop-all] epoch 71 step 50/142 loss 3.556 episode-acc 1.000
+[ 25595.8s][stdout]   [crop-all] epoch 71 step 100/142 loss 4.687 episode-acc 0.875
+[ 25649.7s][stdout] [crop-all] epoch 71/90 | loss 4.4196 (proto 0.276, cls 2.573, rot 0.499, kd 1.321) | train episode acc 0.9109 | train cls acc 0.7850 | 188s
+[ 25652.9s][stdout]   [crop-all] epoch 72 step 0/142 loss 4.332 episode-acc 0.875
+[ 25718.5s][stdout]   [crop-all] epoch 72 step 50/142 loss 4.215 episode-acc 0.938
+[ 25783.8s][stdout]   [crop-all] epoch 72 step 100/142 loss 3.969 episode-acc 0.938
+[ 25837.7s][stdout] [crop-all] epoch 72/90 | loss 4.3363 (proto 0.271, cls 2.546, rot 0.528, kd 1.255) | train episode acc 0.9120 | train cls acc 0.7927 | 188s
+[ 25840.6s][stdout]   [crop-all] epoch 73 step 0/142 loss 4.376 episode-acc 0.812
+[ 25906.4s][stdout]   [crop-all] epoch 73 step 50/142 loss 3.740 episode-acc 0.938
+[ 25971.9s][stdout]   [crop-all] epoch 73 step 100/142 loss 4.622 episode-acc 0.938
+[ 26025.7s][stdout] [crop-all] epoch 73/90 | loss 4.3072 (proto 0.273, cls 2.505, rot 0.525, kd 1.266) | train episode acc 0.9087 | train cls acc 0.7979 | 188s
+[ 26028.8s][stdout]   [crop-all] epoch 74 step 0/142 loss 4.081 episode-acc 0.969
+[ 26094.5s][stdout]   [crop-all] epoch 74 step 50/142 loss 4.981 episode-acc 0.844
+[ 26160.0s][stdout]   [crop-all] epoch 74 step 100/142 loss 3.934 episode-acc 0.969
+[ 26213.8s][stdout] [crop-all] epoch 74/90 | loss 4.1965 (proto 0.241, cls 2.469, rot 0.519, kd 1.228) | train episode acc 0.9239 | train cls acc 0.8005 | 188s
+[ 26216.8s][stdout]   [crop-all] epoch 75 step 0/142 loss 4.277 episode-acc 0.906
+[ 26282.5s][stdout]   [crop-all] epoch 75 step 50/142 loss 4.566 episode-acc 0.969
+[ 26347.7s][stdout]   [crop-all] epoch 75 step 100/142 loss 3.874 episode-acc 0.969
+[ 26401.8s][stdout] [crop-all] epoch 75/90 | loss 4.1173 (proto 0.239, cls 2.439, rot 0.479, kd 1.200) | train episode acc 0.9223 | train cls acc 0.8070 | 188s
+[ 26405.1s][stdout]   [crop-all] epoch 76 step 0/142 loss 4.485 episode-acc 0.938
+[ 26470.7s][stdout]   [crop-all] epoch 76 step 50/142 loss 4.793 episode-acc 0.906
+[ 26536.1s][stdout]   [crop-all] epoch 76 step 100/142 loss 3.654 episode-acc 0.906
+[ 26590.2s][stdout] [crop-all] epoch 76/90 | loss 4.1709 (proto 0.248, cls 2.455, rot 0.527, kd 1.205) | train episode acc 0.9181 | train cls acc 0.8059 | 188s
+[ 26593.0s][stdout]   [crop-all] epoch 77 step 0/142 loss 3.617 episode-acc 0.938
+[ 26658.3s][stdout]   [crop-all] epoch 77 step 50/142 loss 3.726 episode-acc 0.875
+[ 26723.8s][stdout]   [crop-all] epoch 77 step 100/142 loss 3.489 episode-acc 0.938
+[ 26777.6s][stdout] [crop-all] epoch 77/90 | loss 4.0183 (proto 0.224, cls 2.411, rot 0.479, kd 1.144) | train episode acc 0.9283 | train cls acc 0.8200 | 187s
+[ 26780.6s][stdout]   [crop-all] epoch 78 step 0/142 loss 4.737 episode-acc 0.906
+[ 26846.3s][stdout]   [crop-all] epoch 78 step 50/142 loss 4.951 episode-acc 0.812
+[ 26911.8s][stdout]   [crop-all] epoch 78 step 100/142 loss 3.148 episode-acc 0.969
+[ 26965.6s][stdout] [crop-all] epoch 78/90 | loss 4.0233 (proto 0.215, cls 2.405, rot 0.504, kd 1.151) | train episode acc 0.9278 | train cls acc 0.8167 | 188s
+[ 26968.5s][stdout]   [crop-all] epoch 79 step 0/142 loss 3.537 episode-acc 1.000
+[ 27034.2s][stdout]   [crop-all] epoch 79 step 50/142 loss 3.118 episode-acc 1.000
+[ 27099.7s][stdout]   [crop-all] epoch 79 step 100/142 loss 3.235 episode-acc 1.000
+[ 27153.6s][stdout] [crop-all] epoch 79/90 | loss 4.0120 (proto 0.231, cls 2.413, rot 0.496, kd 1.120) | train episode acc 0.9236 | train cls acc 0.8131 | 188s
+[ 27156.8s][stdout]   [crop-all] epoch 80 step 0/142 loss 3.603 episode-acc 0.969
+[ 27222.5s][stdout]   [crop-all] epoch 80 step 50/142 loss 3.757 episode-acc 0.969
+[ 27287.9s][stdout]   [crop-all] epoch 80 step 100/142 loss 3.646 episode-acc 0.938
+[ 27341.7s][stdout] [crop-all] epoch 80/90 | loss 3.8743 (proto 0.199, cls 2.342, rot 0.473, kd 1.097) | train episode acc 0.9333 | train cls acc 0.8271 | 188s
+[ 27344.9s][stdout]   [crop-all] epoch 81 step 0/142 loss 3.905 episode-acc 0.938
+[ 27410.6s][stdout]   [crop-all] epoch 81 step 50/142 loss 4.816 episode-acc 0.969
+[ 27476.2s][stdout]   [crop-all] epoch 81 step 100/142 loss 3.834 episode-acc 0.938
+[ 27530.0s][stdout] [crop-all] epoch 81/90 | loss 3.8415 (proto 0.197, cls 2.332, rot 0.478, kd 1.073) | train episode acc 0.9329 | train cls acc 0.8318 | 188s
+[ 27532.8s][stdout]   [crop-all] epoch 82 step 0/142 loss 3.551 episode-acc 0.844
+[ 27598.6s][stdout]   [crop-all] epoch 82 step 50/142 loss 3.992 episode-acc 0.906
+[ 27663.9s][stdout]   [crop-all] epoch 82 step 100/142 loss 3.969 episode-acc 0.938
+[ 27718.1s][stdout] [crop-all] epoch 82/90 | loss 3.8216 (proto 0.212, cls 2.316, rot 0.440, kd 1.073) | train episode acc 0.9280 | train cls acc 0.8332 | 188s
+[ 27720.7s][stdout]   [crop-all] epoch 83 step 0/142 loss 3.838 episode-acc 0.938
+[ 27786.4s][stdout]   [crop-all] epoch 83 step 50/142 loss 3.517 episode-acc 0.938
+[ 27851.7s][stdout]   [crop-all] epoch 83 step 100/142 loss 2.971 episode-acc 0.938
+[ 27905.5s][stdout] [crop-all] epoch 83/90 | loss 3.7579 (proto 0.198, cls 2.282, rot 0.451, kd 1.052) | train episode acc 0.9333 | train cls acc 0.8389 | 187s
+[ 27908.6s][stdout]   [crop-all] epoch 84 step 0/142 loss 3.274 episode-acc 0.969
+[ 27974.1s][stdout]   [crop-all] epoch 84 step 50/142 loss 3.378 episode-acc 0.969
+[ 28039.6s][stdout]   [crop-all] epoch 84 step 100/142 loss 3.944 episode-acc 1.000
+[ 28093.5s][stdout] [crop-all] epoch 84/90 | loss 3.7274 (proto 0.175, cls 2.301, rot 0.428, kd 1.037) | train episode acc 0.9404 | train cls acc 0.8342 | 188s
+[ 28096.2s][stdout]   [crop-all] epoch 85 step 0/142 loss 3.742 episode-acc 0.969
+[ 28161.9s][stdout]   [crop-all] epoch 85 step 50/142 loss 3.971 episode-acc 0.969
+[ 28227.2s][stdout]   [crop-all] epoch 85 step 100/142 loss 3.817 episode-acc 0.969
+[ 28281.1s][stdout] [crop-all] epoch 85/90 | loss 3.8383 (proto 0.198, cls 2.346, rot 0.442, kd 1.074) | train episode acc 0.9327 | train cls acc 0.8235 | 188s
+[ 28283.7s][stdout]   [crop-all] epoch 86 step 0/142 loss 3.484 episode-acc 0.969
+[ 28349.3s][stdout]   [crop-all] epoch 86 step 50/142 loss 5.315 episode-acc 0.750
+[ 28414.6s][stdout]   [crop-all] epoch 86 step 100/142 loss 2.894 episode-acc 1.000
+[ 28468.8s][stdout] [crop-all] epoch 86/90 | loss 3.7817 (proto 0.209, cls 2.307, rot 0.434, kd 1.048) | train episode acc 0.9305 | train cls acc 0.8294 | 188s
+[ 28471.9s][stdout]   [crop-all] epoch 87 step 0/142 loss 3.756 episode-acc 1.000
+[ 28537.6s][stdout]   [crop-all] epoch 87 step 50/142 loss 3.539 episode-acc 0.969
+[ 28603.0s][stdout]   [crop-all] epoch 87 step 100/142 loss 3.891 episode-acc 0.844
+[ 28656.6s][stdout] [crop-all] epoch 87/90 | loss 3.7540 (proto 0.182, cls 2.310, rot 0.459, kd 1.033) | train episode acc 0.9364 | train cls acc 0.8307 | 188s
+[ 28659.8s][stdout]   [crop-all] epoch 88 step 0/142 loss 3.538 episode-acc 1.000
+[ 28725.5s][stdout]   [crop-all] epoch 88 step 50/142 loss 3.109 episode-acc 0.969
+[ 28790.7s][stdout]   [crop-all] epoch 88 step 100/142 loss 4.201 episode-acc 0.812
+[ 28844.6s][stdout] [crop-all] epoch 88/90 | loss 3.7525 (proto 0.184, cls 2.289, rot 0.455, kd 1.053) | train episode acc 0.9362 | train cls acc 0.8335 | 188s
+[ 28847.3s][stdout]   [crop-all] epoch 89 step 0/142 loss 2.747 episode-acc 1.000
+[ 28912.9s][stdout]   [crop-all] epoch 89 step 50/142 loss 3.745 episode-acc 0.938
+[ 28978.2s][stdout]   [crop-all] epoch 89 step 100/142 loss 3.295 episode-acc 1.000
+[ 29032.3s][stdout] [crop-all] epoch 89/90 | loss 3.7055 (proto 0.176, cls 2.261, rot 0.472, kd 1.032) | train episode acc 0.9399 | train cls acc 0.8439 | 188s
+[ 29035.4s][stdout]   [crop-all] epoch 90 step 0/142 loss 3.391 episode-acc 0.969
+[ 29101.2s][stdout]   [crop-all] epoch 90 step 50/142 loss 3.119 episode-acc 0.969
+[ 29166.9s][stdout]   [crop-all] epoch 90 step 100/142 loss 3.334 episode-acc 0.938
+[ 29220.5s][stdout] [crop-all] epoch 90/90 | loss 3.6839 (proto 0.171, cls 2.269, rot 0.440, kd 1.024) | train episode acc 0.9408 | train cls acc 0.8413 | 188s
+[ 29412.0s][stdout] [crop] prototypes 0.8445 | prototypes+classifier 0.8488 -> using 'proto+classifier'
+[ 29412.0s][stdout] saved /kaggle/working/models/bird_fewshot_crop_all.pt
+[ 29412.0s][stdout] [crop] 195-way validation accuracy: top-1 0.8488 top-5 0.9700
+[ 29412.3s][stdout] saved /kaggle/working/models/bird_fewshot_thresholds.json
+[ 29435.5s][stdout] detector: /kaggle/input/notebooks/minagergessamaan/vision-3/models/bird_detector_yolo.pt | segmenter: /kaggle/input/notebooks/minagergessamaan/vision-2/models/segmentation_segformer.pt
+[ 29435.8s][stdout] Installing ultralytics ...
+[ 29440.4s][stdout] Creating new Ultralytics Settings v0.0.8 file ✅ 
+[ 29440.4s][stdout] View Ultralytics Settings with 'yolo settings' or at '/root/.config/Ultralytics/settings.json'
+[ 29440.4s][stdout] Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/usage/settings
+[ 29613.9s][stdout] [crop] accuracy with predicted boxes: 0.8501
+[ 29618.8s][stdout] Installing grad-cam ...
+[ 29635.1s][stdout] saved /kaggle/working/results/bird_fewshot.json
+[ 29641.1s][stderr] /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+[ 29641.1s][stderr]   cells[i][c] = re.sub('\\\\\|', '|', cell)
+[ 29641.3s][stderr] /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+[ 29641.3s][stderr]   text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[ 29642.1s][stderr] [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[ 29642.3s][stderr] [NbConvertApp] Writing 5492787 bytes to __notebook__.ipynb
+[ 29644.8s][stderr] [NbConvertApp] Converting notebook __notebook__.ipynb to html
+[ 29645.7s][stderr] [NbConvertApp] Support files will be in __results___files/
+[ 29645.7s][stderr] [NbConvertApp] Making directory __results___files
+[ 29645.7s][stderr] [NbConvertApp] Making directory __results___files
+[ 29645.7s][stderr] [NbConvertApp] Making directory __results___files
+[ 29645.7s][stderr] [NbConvertApp] Making directory __results___files
+[ 29645.7s][stderr] [NbConvertApp] Making directory __results___files
+[ 29645.7s][stderr] [NbConvertApp] Writing 743132 bytes to __results__.html

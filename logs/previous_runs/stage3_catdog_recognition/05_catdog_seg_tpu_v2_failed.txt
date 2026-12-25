@@ -1,0 +1,258 @@
+Kernel:       minaboktor/05-catdog-seg-tpu (v2 failed run)
+Stage:        Stage 3 - Part E: Cat/Dog Breed Recognition (Segmentation Input - TPU)
+Architecture: eva02_large_patch14_448 + vit_large_patch14_reg4_dinov2 (3-fold, LP-FT, TPU v5e-8)
+Runtime:      22.1 min (terminated during eva02_large f0 FT epoch 1)
+Hardware:     Kaggle TPU v5e-8 (v5litepod-8, PyTorch/XLA 2.8.0)
+Summary:      8-core PJRT launch and LP succeeded (f0 LP2 oof acc 0.9794, 51s); FT epoch 1 stalled ~15.4 min and ended in SIGTERM/BrokenProcessPool due to per-step AdamW/LambdaLR XLA recompilation and fused backward+opt+EMA HLO graph.
+================================================================================
+
+[   13.4s][stderr] [IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[   18.0s][stdout] [33mWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.[0m
+[   18.2s][stdout] Initial TPU/XLA env: {'PJRT_DEVICE': 'TPU', 'TPU_ACCELERATOR_TYPE': 'v5litepod-8', 'TPU_CHIPS_PER_HOST_BOUNDS': '2,4,1', 'TPU_HOST_BOUNDS': '1,1,1', 'TPU_PROCESS_ADDRESSES': 'local', 'TPU_RUNTIME_METRICS_PORTS': '8431,8432,8433,8434,8435,8436,8437,8438', 'TPU_SKIP_MDS_QUERY': '1', 'TPU_WORKER_HOSTNAMES': 'localhost', 'TPU_WORKER_ID': '0', 'XRT_TPU_CONFIG': 'localservice;0;localhost:51011'}
+[   18.2s][stdout] Popping conflicting env var TPU_PROCESS_ADDRESSES='local'
+[   18.2s][stdout] Popping conflicting env var XRT_TPU_CONFIG='localservice;0;localhost:51011'
+[   49.9s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/experimental/gru.py:113: SyntaxWarning: invalid escape sequence '\_'
+[   49.9s][stderr]   * **h_n**: tensor of shape :math:`(D * \text{num\_layers}, H_{out})` or
+[   49.9s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/experimental/gru.py:113: SyntaxWarning: invalid escape sequence '\_'
+[   49.9s][stderr]   * **h_n**: tensor of shape :math:`(D * \text{num\_layers}, H_{out})` or
+[   51.8s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[   51.8s][stderr]   warnings.warn(
+[   51.8s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[   51.8s][stderr]   warnings.warn(
+[   53.6s][stdout] Data root: /kaggle/input/datasets/minaboktor/cvdatasetfall26 | torch: 2.8.0+cpu | timm: 1.0.32 | batch=2x2x8cores | ASAM_EVERY=0 | NUM_WORKERS=0
+[   58.0s][stdout] Saved: /kaggle/working/tpu_run_config.json
+[   58.0s][stdout] 30 breeds (9 cat, 21 dog) | train 4669 (3-fold) | held-out val 1164
+[   58.0s][stdout] Pre-fetching backbone weights on CPU: eva02_large_patch14_448.mim_m38m_ft_in22k_in1k ...
+[   61.6s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[   61.6s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[   61.6s][stderr] WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[   61.6s][stderr] WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[   77.9s][stdout] Pre-fetching backbone weights on CPU: vit_large_patch14_reg4_dinov2.lvd142m ...
+[   95.4s][stdout] All pretrained backbones cached locally.
+[   95.4s][stdout] Wrote worker module: /kaggle/working/catdog_tpu_worker.py (1115 lines)
+[   95.6s][stdout] Pre-launch TPU/XLA env: {'PJRT_DEVICE': 'TPU', 'PJRT_DYNAMIC_PLUGINS': '1', 'TPU_ACCELERATOR_TYPE': 'v5litepod-8', 'TPU_CHIPS_PER_HOST_BOUNDS': '2,4,1', 'TPU_HOST_BOUNDS': '1,1,1', 'TPU_LIBRARY_PATH': '/usr/local/lib/python3.12/site-packages/libtpu/libtpu.so', 'TPU_ML_PLATFORM': 'PyTorch/XLA', 'TPU_ML_PLATFORM_VERSION': '2.8.0', 'TPU_RUNTIME_METRICS_PORTS': '8431,8432,8433,8434,8435,8436,8437,8438', 'TPU_SKIP_MDS_QUERY': '1', 'TPU_WORKER_HOSTNAMES': 'localhost', 'TPU_WORKER_ID': '0', 'XLA_FLAGS': ' --xla_cpu_enable_fast_math=false --xla_gpu_force_compilation_parallelism=8'}
+[   95.6s][stdout] Launching workers with torch_xla.launch ...
+[   98.2s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[   98.2s][stderr]   warnings.warn(
+[   98.2s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[   98.2s][stderr]   warnings.warn(
+[   98.2s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[   98.2s][stderr]   warnings.warn(
+[   98.2s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[   98.2s][stderr]   warnings.warn(
+[   98.2s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[   98.2s][stderr]   warnings.warn(
+[   98.2s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[   98.2s][stderr]   warnings.warn(
+[   98.3s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[   98.3s][stderr]   warnings.warn(
+[   98.3s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[   98.3s][stderr]   warnings.warn(
+[   98.4s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[   98.4s][stderr]   warnings.warn(
+[   98.4s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[   98.4s][stderr]   warnings.warn(
+[   98.4s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[   98.4s][stderr]   warnings.warn(
+[   98.4s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[   98.4s][stderr]   warnings.warn(
+[   98.4s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[   98.4s][stderr]   warnings.warn(
+[   98.4s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[   98.4s][stderr]   warnings.warn(
+[   98.4s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[   98.4s][stderr]   warnings.warn(
+[   98.4s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[   98.4s][stderr]   warnings.warn(
+[   98.4s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[   98.4s][stderr]   warnings.warn(
+[   98.4s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[   98.4s][stderr]   warnings.warn(
+[   98.4s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[   98.4s][stderr]   warnings.warn(
+[   98.4s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[   98.4s][stderr]   warnings.warn(
+[   98.4s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[   98.4s][stderr]   warnings.warn(
+[   98.4s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[   98.4s][stderr]   warnings.warn(
+[   98.4s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[   98.4s][stderr]   warnings.warn(
+[   98.4s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[   98.4s][stderr]   warnings.warn(
+[  113.7s][stdout] PJRT all_reduce probe sum=8.0 (expected 8.0)
+[  113.7s][stdout] TPU worker active | world_size=8 | device=xla:0 | torch=2.8.0+cpu | timm=1.0.32
+[  113.7s][stdout] === Mode: seg ===
+[  113.9s][stdout] PJRT all_reduce probe sum=8.0 (expected 8.0)
+[  113.9s][stdout] TPU worker active | world_size=8 | device=xla:0 | torch=2.8.0+cpu | timm=1.0.32
+[  113.9s][stdout] === Mode: seg ===
+[  117.4s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.4s][stderr] WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.5s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.5s][stderr] WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.5s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.5s][stderr] WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.5s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.5s][stderr] WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.5s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.5s][stderr] WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.6s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.6s][stderr] WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.6s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.6s][stderr] WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.6s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.6s][stderr] WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.6s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.6s][stderr] WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.6s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.6s][stderr] WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.6s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.6s][stderr] WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.6s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.6s][stderr] WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.6s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.6s][stderr] WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.6s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.6s][stderr] WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.6s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.6s][stderr] WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.6s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.6s][stderr] WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.6s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.6s][stderr] WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.6s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  117.6s][stderr] WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[  306.7s][stdout] [seg:eva02_large:f0] LP 1/2 | tr loss 1.3682 | oof acc 0.9705 | 188s
+[  307.0s][stdout] [seg:eva02_large:f0] LP 1/2 | tr loss 1.3682 | oof acc 0.9705 | 188s
+[  357.5s][stdout] [seg:eva02_large:f0] LP 2/2 | tr loss 0.5932 | oof acc 0.9794 | 51s
+[  357.7s][stdout] [seg:eva02_large:f0] LP 2/2 | tr loss 0.5932 | oof acc 0.9794 | 51s
+[ 1282.9s][stderr] https://symbolize.stripped_domain/r/?trace=796c3e9ae72e,796c3e953d6f&map= 
+[ 1288.0s][stderr] *** SIGTERM received by PID 187 (TID 187) on cpu 164 from PID 73; stack trace: ***
+[ 1288.0s][stderr] PC: @     0x796c3e9ae72e  (unknown)  (unknown)
+[ 1288.0s][stderr]     @     0x79680adb47e5       1904  (unknown)
+[ 1288.0s][stderr]     @     0x796c3e953d70  (unknown)  (unknown)
+[ 1288.0s][stderr] https://symbolize.stripped_domain/r/?trace=796c3e9ae72e,79680adb47e4,796c3e953d6f&map= 
+[ 1288.0s][stderr] E1223 05:26:14.025248     187 coredump_hook.cc:247] RAW: Remote crash gathering disabled for SIGTERM.
+[ 1288.0s][stderr] https://symbolize.stripped_domain/r/?trace=796c3e9ae72e,796c3e953d6f&map= 
+[ 1288.0s][stderr] *** SIGTERM received by PID 187 (TID 187) on cpu 164 from PID 73; stack trace: ***
+[ 1288.0s][stderr] https://symbolize.stripped_domain/r/?trace=796c3e9ae72e,796c3e953d6f&map= 
+[ 1288.0s][stderr] *** SIGTERM received by PID 187 (TID 187) on cpu 164 from PID 73; stack trace: ***
+[ 1288.0s][stderr] PC: @     0x796c3e9ae72e  (unknown)  (unknown)
+[ 1288.0s][stderr]     @     0x79680adb47e5       1904  (unknown)
+[ 1288.0s][stderr]     @     0x796c3e953d70  (unknown)  (unknown)
+[ 1288.0s][stderr] https://symbolize.stripped_domain/r/?trace=796c3e9ae72e,79680adb47e4,796c3e953d6f&map= 
+[ 1288.0s][stderr] E1223 05:26:14.025248     187 coredump_hook.cc:247] RAW: Remote crash gathering disabled for SIGTERM.
+[ 1288.0s][stderr] PC: @     0x796c3e9ae72e  (unknown)  (unknown)
+[ 1288.0s][stderr]     @     0x79680adb47e5       1904  (unknown)
+[ 1288.0s][stderr]     @     0x796c3e953d70  (unknown)  (unknown)
+[ 1288.0s][stderr] https://symbolize.stripped_domain/r/?trace=796c3e9ae72e,79680adb47e4,796c3e953d6f&map= 
+[ 1288.0s][stderr] E1223 05:26:14.025248     187 coredump_hook.cc:247] RAW: Remote crash gathering disabled for SIGTERM.
+[ 1288.1s][stderr] E1223 05:26:18.975307     187 process_state.cc:808] RAW: Raising signal 15 with default behavior
+[ 1289.1s][stderr] E1223 05:26:18.975307     187 process_state.cc:808] RAW: Raising signal 15 with default behavior
+[ 1289.1s][stderr] E1223 05:26:18.975307     187 process_state.cc:808] RAW: Raising signal 15 with default behavior
+[ 1305.7s][stderr] Traceback (most recent call last):
+[ 1305.7s][stderr]   File "<string>", line 1, in <module>
+[ 1305.7s][stderr]   File "/usr/local/lib/python3.12/site-packages/papermill/execute.py", line 131, in execute_notebook
+[ 1305.8s][stderr]     raise_for_execution_errors(nb, output_path)
+[ 1305.8s][stderr]   File "/usr/local/lib/python3.12/site-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+[ 1305.8s][stderr]     raise error
+[ 1305.8s][stderr] papermill.exceptions.PapermillExecutionError: 
+[ 1305.8s][stderr] ---------------------------------------------------------------------------
+[ 1305.8s][stderr] Exception encountered at "In [4]":
+[ 1305.8s][stderr] ---------------------------------------------------------------------------
+[ 1305.8s][stderr] BrokenProcessPool                         Traceback (most recent call last)
+[ 1305.8s][stderr] Cell In[4], line 21
+[ 1305.8s][stderr]      17 
+[ 1305.8s][stderr]      18 # Launch 8 PJRT TPU workers via torch_xla.launch (PyTorch/XLA 2.8+) with xmp.spawn fallback
+[ 1305.8s][stderr]      19 if hasattr(torch_xla, "launch"):
+[ 1305.8s][stderr]      20     print("Launching workers with torch_xla.launch ...", flush=True)
+[ 1305.8s][stderr] ---> 21     torch_xla.launch(catdog_tpu_worker.tpu_worker, args=(str(CFG_PATH.resolve()),))
+[ 1305.8s][stderr]      22 else:
+[ 1305.8s][stderr]      23     print("Launching workers with xmp.spawn ...", flush=True)
+[ 1305.8s][stderr]      24     xmp.spawn(catdog_tpu_worker.tpu_worker, args=(str(CFG_PATH.resolve()),), nprocs=None)
+[ 1305.8s][stderr] File /usr/local/lib/python3.12/site-packages/torch_xla/torch_xla.py:266, in launch(fn, args, start_method, debug_single_process)
+[ 1305.8s][stderr]     264   fn(xu.getenv_as(xenv.LOCAL_RANK, int), *args)
+[ 1305.8s][stderr]     265 else:
+[ 1305.8s][stderr] --> 266   xmp.spawn(fn, args=args, nprocs=nprocs, start_method=start_method)
+[ 1305.8s][stderr] File /usr/local/lib/python3.12/site-packages/torch_xla/distributed/xla_multiprocessing.py:43, in spawn(fn, args, nprocs, join, daemon, start_method)
+[ 1305.8s][stderr]      10 def spawn(fn,
+[ 1305.8s][stderr]      11           args=(),
+[ 1305.8s][stderr]      12           nprocs=None,
+[ 1305.8s][stderr]      13           join=True,
+[ 1305.8s][stderr]      14           daemon=False,
+[ 1305.8s][stderr]      15           start_method='spawn'):
+[ 1305.8s][stderr]      16   """Enables multi processing based replication.
+[ 1305.8s][stderr]      17 
+[ 1305.8s][stderr]      18   Args:
+[ 1305.8s][stderr]    (...)     41     return None.
+[ 1305.8s][stderr]      42   """
+[ 1305.8s][stderr] ---> 43   return pjrt.spawn(fn, nprocs, start_method, args)
+[ 1305.8s][stderr] File /usr/local/lib/python3.12/site-packages/torch_xla/_internal/pjrt.py:213, in spawn(fn, nprocs, start_method, args)
+[ 1305.8s][stderr]     208 elif nprocs is not None:
+[ 1305.8s][stderr]     209   raise ValueError(
+[ 1305.8s][stderr]     210       'Unsupported nprocs (%d). Please use nprocs=1 or None (default). If None, spawn will use all available devices. Use the environment variable X_NUM_DEVICES (where X is CPU, GPU, TPU, NEURONCORE, etc) to limit the number of devices used.'
+[ 1305.8s][stderr]     211       % nprocs)
+[ 1305.8s][stderr] --> 213 run_multiprocess(spawn_fn, start_method=start_method)
+[ 1305.8s][stderr] File /usr/local/lib/python3.12/site-packages/torch_xla/_internal/pjrt.py:169, in run_multiprocess(fn, start_method, *args, **kwargs)
+[ 1305.8s][stderr]     163   mp_fn = functools.partial(
+[ 1305.8s][stderr]     164       _run_thread_per_device,
+[ 1305.8s][stderr]     165       local_world_size=num_processes,
+[ 1305.8s][stderr]     166       fn=functools.partial(fn, *args, **kwargs),
+[ 1305.8s][stderr]     167       initializer_fn=initialize_multiprocess)
+[ 1305.8s][stderr]     168   process_results = executor.map(mp_fn, range(num_processes))
+[ 1305.8s][stderr] --> 169   replica_results = list(
+[ 1305.8s][stderr]     170       itertools.chain.from_iterable(
+[ 1305.8s][stderr]     171           result.items() for result in process_results))
+[ 1305.8s][stderr]     173 return _merge_replica_results(replica_results)
+[ 1305.8s][stderr] File /usr/local/lib/python3.12/site-packages/torch_xla/_internal/pjrt.py:171, in <genexpr>(.0)
+[ 1305.8s][stderr]     163   mp_fn = functools.partial(
+[ 1305.8s][stderr]     164       _run_thread_per_device,
+[ 1305.8s][stderr]     165       local_world_size=num_processes,
+[ 1305.8s][stderr]     166       fn=functools.partial(fn, *args, **kwargs),
+[ 1305.8s][stderr]     167       initializer_fn=initialize_multiprocess)
+[ 1305.8s][stderr]     168   process_results = executor.map(mp_fn, range(num_processes))
+[ 1305.8s][stderr]     169   replica_results = list(
+[ 1305.8s][stderr]     170       itertools.chain.from_iterable(
+[ 1305.8s][stderr] --> 171           result.items() for result in process_results))
+[ 1305.8s][stderr]     173 return _merge_replica_results(replica_results)
+[ 1305.8s][stderr] File /usr/local/lib/python3.12/concurrent/futures/process.py:636, in _chain_from_iterable_of_lists(iterable)
+[ 1305.8s][stderr]     630 def _chain_from_iterable_of_lists(iterable):
+[ 1305.8s][stderr]     631     """
+[ 1305.8s][stderr]     632     Specialized implementation of itertools.chain.from_iterable.
+[ 1305.8s][stderr]     633     Each item in *iterable* should be a list.  This function is
+[ 1305.8s][stderr]     634     careful not to keep references to yielded objects.
+[ 1305.8s][stderr]     635     """
+[ 1305.8s][stderr] --> 636     for element in iterable:
+[ 1305.8s][stderr]     637         element.reverse()
+[ 1305.8s][stderr]     638         while element:
+[ 1305.8s][stderr] File /usr/local/lib/python3.12/concurrent/futures/_base.py:619, in Executor.map.<locals>.result_iterator()
+[ 1305.8s][stderr]     616 while fs:
+[ 1305.8s][stderr]     617     # Careful not to keep a reference to the popped future
+[ 1305.8s][stderr]     618     if timeout is None:
+[ 1305.8s][stderr] --> 619         yield _result_or_cancel(fs.pop())
+[ 1305.8s][stderr]     620     else:
+[ 1305.8s][stderr]     621         yield _result_or_cancel(fs.pop(), end_time - time.monotonic())
+[ 1305.8s][stderr] File /usr/local/lib/python3.12/concurrent/futures/_base.py:317, in _result_or_cancel(***failed resolving arguments***)
+[ 1305.8s][stderr]     315 try:
+[ 1305.8s][stderr]     316     try:
+[ 1305.8s][stderr] --> 317         return fut.result(timeout)
+[ 1305.8s][stderr]     318     finally:
+[ 1305.8s][stderr]     319         fut.cancel()
+[ 1305.8s][stderr] File /usr/local/lib/python3.12/concurrent/futures/_base.py:456, in Future.result(self, timeout)
+[ 1305.8s][stderr]     454     raise CancelledError()
+[ 1305.8s][stderr]     455 elif self._state == FINISHED:
+[ 1305.8s][stderr] --> 456     return self.__get_result()
+[ 1305.8s][stderr]     457 else:
+[ 1305.8s][stderr]     458     raise TimeoutError()
+[ 1305.8s][stderr] File /usr/local/lib/python3.12/concurrent/futures/_base.py:401, in Future.__get_result(self)
+[ 1305.8s][stderr]     399 if self._exception:
+[ 1305.8s][stderr]     400     try:
+[ 1305.8s][stderr] --> 401         raise self._exception
+[ 1305.8s][stderr]     402     finally:
+[ 1305.8s][stderr]     403         # Break a reference cycle with the exception in self._exception
+[ 1305.8s][stderr]     404         self = None
+[ 1305.8s][stderr] BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.
+[ 1319.4s][stderr] [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[ 1319.5s][stderr] [NbConvertApp] Writing 158008 bytes to __notebook__.ipynb
+[ 1321.9s][stderr] [NbConvertApp] Converting notebook __notebook__.ipynb to html
+[ 1324.0s][stderr] [NbConvertApp] Writing 583981 bytes to __results__.html
