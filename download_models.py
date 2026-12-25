@@ -165,7 +165,10 @@ def main() -> int:
     args = parse_args()
     models_dir: Path = args.models_dir.resolve()
     token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-    use_gh = shutil.which("gh") is not None
+    # use the GitHub CLI only if it is installed AND logged in, otherwise fall back to the normal download link
+    use_gh = shutil.which("gh") is not None and subprocess.run(
+        ["gh", "auth", "status"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False
+    ).returncode == 0
 
     print(f"Repository : {args.repo}")
     print(f"Release tag: {args.tag}")
@@ -200,9 +203,13 @@ def main() -> int:
 
         print(f"[GET ] {asset_name} -> {rel_path}", flush=True)
         try:
+            done = False
             if use_gh:
-                download_with_gh(args.repo, args.tag, asset_name, dst.parent)
-            else:
+                try:
+                    done = download_with_gh(args.repo, args.tag, asset_name, dst.parent)
+                except RuntimeError as exc:
+                    print(f"  {exc} Trying the direct link instead.", flush=True)
+            if not done:
                 download_with_urllib(args.repo, args.tag, asset_name, dst, assets, token)
         except Exception as exc:
             print(f"Error downloading {asset_name}: {exc}", file=sys.stderr)

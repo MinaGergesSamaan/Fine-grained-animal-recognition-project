@@ -32,3 +32,6 @@ test/outputs/pipeline/*
 !test/outputs/unseen_birds/
 test/outputs/unseen_birds/*
 !test/outputs/unseen_birds/.gitkeep
+
+# matching rule of the unseen-bird test (small file, needed by run_tests.py and notebook 07)
+!assets/unseen_matcher.pt
