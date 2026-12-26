@@ -10,17 +10,21 @@ Engineered for BOTH small batches and thousands of images on local GPUs
 - Strictly separate parallel bird methods (detection vs segmentation; NO ensembling)
 
 Usage:
-  python run_tests.py                         # runs Part 1 (pipeline) and Part 2 (unseen birds)
+  python run_tests.py                         # auto-uses Vision_data_thrus/ when present
+  python run_tests.py --data-dir Vision_data_thrus
   python run_tests.py --part 1                # integrated pipeline only
-  python run_tests.py --part 2                # unseen-bird anchor matching + automatic numbers
+  python run_tests.py --part 2                # individual anchor sets / unseen birds
+  python run_tests.py --part 2 --individual-dir Vision_data_thrus/IndividualTest
   python run_tests.py --fast                  # faster single-scale 512px seg + 2-view cat/dog TTA
   python run_tests.py --part 2 --threshold 0.38
+  python run_tests.py --no-eval               # skip GT accuracy evaluation in Part 1
 """
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import gc
 import json
+import logging
 import math
 import os
 import random
@@ -32,6 +36,11 @@ import warnings
 from pathlib import Path
 
 warnings.filterwarnings("ignore")
+os.environ.setdefault("YOLO_VERBOSE", "False")
+os.environ.setdefault("TRANSFORMERS_VERBOSITY", "error")
+os.environ.setdefault("HF_HUB_VERBOSITY", "error")
+for _lg in ("ultralytics", "transformers", "timm", "huggingface_hub"):
+    logging.getLogger(_lg).setLevel(logging.ERROR)
 
 import cv2
 import matplotlib
@@ -85,6 +94,12 @@ USE_AMP = DEVICE.type == "cuda"
 LOW_VRAM = (
     USE_AMP and torch.cuda.get_device_properties(0).total_memory <= 6.5 * (1024 ** 3)
 )
+VERBOSE = False
+
+
+def log(*args, **kwargs):
+    if VERBOSE:
+        print(*args, **kwargs)
 
 
 def seed_everything(seed=SEED):
@@ -144,7 +159,7 @@ def run_with_oom_backoff(fn, start_batch_size, label="stage"):
             if not _is_oom_error(e) or bs <= 1:
                 raise
             next_bs = max(1, bs // 2)
-            print(f"  [{label}] CUDA OOM at batch_size={bs} -> clearing cache and retrying with batch_size={next_bs}", flush=True)
+            log(f"  [{label}] CUDA OOM at batch_size={bs} -> clearing cache and retrying with batch_size={next_bs}", flush=True)
             free_gpu()
             bs = next_bs
 
@@ -195,18 +210,23 @@ def decode_pil_png(buf):
     return Image.fromarray(cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB))
 
 
+def natural_sort_key(val):
+    return [int(t) if t.isdigit() else t.lower() for t in re.split(r"(\d+)", str(val))]
+
+
 def list_images(folder):
     p = Path(folder)
     if not p.is_dir():
         return []
     out = []
-    for f in sorted(p.rglob("*")):
+    for f in p.rglob("*"):
         if not f.is_file() or f.suffix.lower() not in IMG_EXTS:
             continue
         rel_dirs = f.relative_to(p).parts[:-1]
         if any(d.lower() in SKIP_SUBDIRS for d in rel_dirs):
             continue
         out.append(f)
+    out.sort(key=lambda f: natural_sort_key(f.relative_to(p)))
     return out
 
 
@@ -504,13 +524,13 @@ def ensure_segformer(models_dir):
     dst_dir = Path(models_dir) / "stage 2 (seg)"
     dst_dir.mkdir(parents=True, exist_ok=True)
     dst = dst_dir / "segmentation_segformer.pt"
-    print(f"Downloading segmentation_segformer.pt -> {dst} ...", flush=True)
+    log(f"Downloading segmentation_segformer.pt -> {dst} ...", flush=True)
     try:
         urllib.request.urlretrieve(SEGFORMER_RELEASE_URL, dst)
-        print(f"Downloaded {dst.stat().st_size / 1e6:.1f} MB", flush=True)
+        log(f"Downloaded {dst.stat().st_size / 1e6:.1f} MB", flush=True)
         return dst
     except Exception as e:
-        print(f"WARNING: could not download segmentation_segformer.pt ({e}); falling back to UNet++ only.", flush=True)
+        log(f"WARNING: could not download segmentation_segformer.pt ({e}); falling back to UNet++ only.", flush=True)
         if dst.exists():
             dst.unlink()
         return None
@@ -553,7 +573,7 @@ def run_stage1_from_paths(model_path, image_paths, batch_size=64, workers=4):
             done = min(i + bs, total)
             if total >= 256 and (done % 256 == 0 or done == total):
                 el = time.time() - t0
-                print(f"  [Stage 1] {done}/{total} | {el:.1f}s | ETA {fmt_eta(el, done, total)}", flush=True)
+                log(f"  [Stage 1] {done}/{total} | {el:.1f}s | ETA {fmt_eta(el, done, total)}", flush=True)
         return species_out, conf_out
 
     try:
@@ -746,7 +766,7 @@ def run_segmentation_chunked(
             if gt_evaluated > 0:
                 m_now = metrics_from_cm(cm_seg)
                 extra = f" | mIoU {m_now['mIoU']:.4f} pixAcc {m_now['pixel_acc']:.4f}"
-            print(f"  [Stage 2a] chunk {c_idx}/{n_chunks} ({end}/{total} imgs){extra} | {el:.1f}s | ETA {fmt_eta(el, end, total)} | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
+            log(f"  [Stage 2a] chunk {c_idx}/{n_chunks} ({end}/{total} imgs){extra} | {el:.1f}s | ETA {fmt_eta(el, end, total)} | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
 
     del unet_model, sf_model
     free_gpu()
@@ -763,6 +783,11 @@ def run_segmentation_chunked(
 # ==========================================================================
 def run_bird_detection_from_paths(yolo_path, bird_paths, imgsz=768, conf=0.01, augment=True, batch_size=4, workers=4):
     from ultralytics import YOLO
+    try:
+        from ultralytics.utils import LOGGER as _YOLO_LOGGER
+        _YOLO_LOGGER.setLevel(logging.ERROR)
+    except Exception:
+        pass
     yolo = YOLO(str(yolo_path))
     device_arg = 0 if DEVICE.type == "cuda" else "cpu"
     total = len(bird_paths)
@@ -783,7 +808,7 @@ def run_bird_detection_from_paths(yolo_path, bird_paths, imgsz=768, conf=0.01, a
             if not _is_oom_error(e) or bs <= 1:
                 raise
             next_bs = max(1, bs // 2)
-            print(f"  [Stage 2b] CUDA OOM at batch_size={bs} -> retrying with batch_size={next_bs}", flush=True)
+            log(f"  [Stage 2b] CUDA OOM at batch_size={bs} -> retrying with batch_size={next_bs}", flush=True)
             free_gpu()
             bs = next_bs
             continue
@@ -797,7 +822,7 @@ def run_bird_detection_from_paths(yolo_path, bird_paths, imgsz=768, conf=0.01, a
         idx = end
         if total >= 100 and (idx % 100 == 0 or idx == total or (idx // 100 != (idx - bs) // 100)):
             el = time.time() - t0
-            print(f"  [Stage 2b] YOLO26x {idx}/{total} | {el:.1f}s | ETA {fmt_eta(el, idx, total)} | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
+            log(f"  [Stage 2b] YOLO26x {idx}/{total} | {el:.1f}s | ETA {fmt_eta(el, idx, total)} | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
     del yolo
     free_gpu()
     return detections
@@ -914,7 +939,7 @@ def embed_birds_from_paths(
             embs.append(F.normalize(e, dim=-1).cpu())
             if total >= 256 and (end % 256 == 0 or end == total):
                 el = time.time() - t0
-                print(f"  [Stage 3a-{mode}] {end}/{total} | {el:.1f}s | ETA {fmt_eta(el, end, total)}", flush=True)
+                log(f"  [Stage 3a-{mode}] {end}/{total} | {el:.1f}s | ETA {fmt_eta(el, end, total)}", flush=True)
         return (torch.cat(embs) if embs else torch.zeros(0, ck["emb_dim"])), vis_pngs
 
     try:
@@ -1081,7 +1106,7 @@ def run_catdog_ensemble_from_paths(
                     rest_sum[i:end] += rest_lg
                 if total >= 100 and (end % 100 == 0 or end == total or (end // 100 != i // 100)):
                     el = time.time() - t0
-                    print(f"  [Stage 3b] {Path(ckpt_path).name} {end}/{total} | {el:.1f}s | ETA {fmt_eta(el, end, total)} | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
+                    log(f"  [Stage 3b] {Path(ckpt_path).name} {end}/{total} | {el:.1f}s | ETA {fmt_eta(el, end, total)} | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
             return rest_sum
 
         try:
@@ -1475,7 +1500,7 @@ def part1_pipeline(
     yolo_imgsz=768, yolo_tta=True, yolo_batch_size=4, det_min_conf=0.25,
     bird_batch_size=64,
     catdog_views=CATDOG_DEFAULT_VIEWS, catdog_batch_size=4,
-    bird_method="seg", workers=4,
+    bird_method="seg", workers=4, evaluate_gt=True,
 ):
     out_dir = Path(out_dir) / "pipeline"
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -1510,20 +1535,20 @@ def part1_pipeline(
         df_in, layout_mode = discover_test_inputs(test_dir, known_birds=known_birds, known_pets=known_pets)
 
     image_paths = df_in["path"].tolist()
-    print(f"Part 1: {len(image_paths)} images in {test_dir}", flush=True)
-    gt_sp = int(df_in["has_species_gt"].sum())
-    gt_sub = int(df_in["has_subclass_gt"].sum())
-    gt_mask = int(df_in["has_mask_gt"].sum())
-    gt_bbox = int(df_in["has_bbox_gt"].sum())
-    if gt_sp or gt_sub or gt_mask or gt_bbox:
-        print(
+    log(f"Part 1: {len(image_paths)} images in {test_dir}", flush=True)
+    gt_sp = int(df_in["has_species_gt"].sum()) if evaluate_gt else 0
+    gt_sub = int(df_in["has_subclass_gt"].sum()) if evaluate_gt else 0
+    gt_mask = int(df_in["has_mask_gt"].sum()) if evaluate_gt else 0
+    gt_bbox = int(df_in["has_bbox_gt"].sum()) if evaluate_gt else 0
+    if evaluate_gt and (gt_sp or gt_sub or gt_mask or gt_bbox):
+        log(
             f"  Ground truth found: species={gt_sp}, subclasses={gt_sub}, "
             f"masks={gt_mask}, bboxes={gt_bbox}",
             flush=True,
         )
-    print(f"  Settings: seg_batch={seg_batch_size}, chunk={seg_chunk_size}, yolo_batch={yolo_batch_size}, catdog_batch={catdog_batch_size}, workers={workers}, bird_method={bird_method}", flush=True)
+    log(f"  Settings: seg_batch={seg_batch_size}, chunk={seg_chunk_size}, yolo_batch={yolo_batch_size}, catdog_batch={catdog_batch_size}, workers={workers}, bird_method={bird_method}", flush=True)
     if not image_paths:
-        print(f"  No images found. Place test images in: {test_dir}", flush=True)
+        log(f"  No images found. Place test images in: {test_dir}", flush=True)
         return []
 
     reset_peak_vram()
@@ -1532,7 +1557,7 @@ def part1_pipeline(
     # Stage 1: bird / cat / dog
     t0 = time.time()
     species_list, sp_confs = run_stage1_from_paths(stage1_path, image_paths, batch_size=64, workers=workers)
-    print(f"  [Stage 1] ConvNeXt-Tiny done in {time.time() - t0:.1f}s | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
+    log(f"  [Stage 1] ConvNeXt-Tiny done in {time.time() - t0:.1f}s | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
 
     # Stage 2a: 4-class segmentation (streams chunks + saves masks immediately + lossless PNG bytes)
     t0 = time.time()
@@ -1544,7 +1569,7 @@ def part1_pipeline(
         scales=seg_scales, batch_size=seg_batch_size, chunk_size=seg_chunk_size, workers=workers,
     )
     seg_label = "UNet++ + SegFormer-B2" if segformer_path else "UNet++ only"
-    print(f"  [Stage 2a] {seg_label} done in {time.time() - t0:.1f}s | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
+    log(f"  [Stage 2a] {seg_label} done in {time.time() - t0:.1f}s | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
 
     bird_idx = [i for i, s in enumerate(species_list) if s == "bird"]
     pet_idx = [i for i, s in enumerate(species_list) if s != "bird"]
@@ -1568,7 +1593,7 @@ def part1_pipeline(
             augment=yolo_tta, batch_size=yolo_batch_size, workers=workers,
         )
         dets_by_idx = {idx: dets[k] for k, idx in enumerate(bird_idx)}
-        print(f"  [Stage 2b] YOLO26x ({len(bird_idx)} birds) done in {time.time() - t0:.1f}s | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
+        log(f"  [Stage 2b] YOLO26x ({len(bird_idx)} birds) done in {time.time() - t0:.1f}s | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
 
         t0 = time.time()
         e_crop, ck_crop = embed_birds_from_paths(
@@ -1585,7 +1610,7 @@ def part1_pipeline(
         bird_classes_lower = [c.lower() for c in bird_classes]
         t5_det = s_det.topk(min(5, len(bird_classes)), dim=1).indices.numpy()
         t5_seg = s_seg.topk(min(5, len(bird_classes)), dim=1).indices.numpy()
-        print(f"  [Stage 3a] ResNet-12 crop & seg (separate, not ensembled; {len(bird_idx)} birds) done in {time.time() - t0:.1f}s | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
+        log(f"  [Stage 3a] ResNet-12 crop & seg (separate, not ensembled; {len(bird_idx)} birds) done in {time.time() - t0:.1f}s | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
 
         for k, idx in enumerate(bird_idx):
             p = Path(image_paths[idx])
@@ -1601,7 +1626,7 @@ def part1_pipeline(
                 sim_segmentation=round(float(s_seg[k].max()), 4),
                 det_conf=round(det[4], 4) if det is not None else 0.0,
             )
-            if df_in.iloc[idx]["has_subclass_gt"] and df_in.iloc[idx]["species"] == "bird":
+            if evaluate_gt and df_in.iloc[idx]["has_subclass_gt"] and df_in.iloc[idx]["species"] == "bird":
                 t_sub_l = df_in.iloc[idx]["subclass"].lower()
                 bird_top5_by_idx[idx] = (
                     t_sub_l in [bird_classes_lower[j] for j in t5_det[k]],
@@ -1629,7 +1654,7 @@ def part1_pipeline(
             catdog_seg_paths, pet_paths, pet_species, pet_enc_maps,
             views=catdog_views, batch_size=catdog_batch_size, workers=workers,
         )
-        print(
+        log(
             f"  [Stage 3b] FineGrainedBreedNet x{len(catdog_seg_paths)} ({len(pet_idx)} pets) "
             f"done in {time.time() - t0:.1f}s | peak VRAM {peak_vram_mb():.0f} MB",
             flush=True,
@@ -1645,29 +1670,52 @@ def part1_pipeline(
     gc.collect()
 
     # Ensure known class lists are available for GT evaluation even if one branch had 0 routed images
-    if bird_classes is None and ((df_in["species"] == "bird") & df_in["has_subclass_gt"]).any():
-        ck_tmp = torch.load(bird_crop_path, map_location="cpu", weights_only=False)
-        bird_classes = list(ck_tmp.get("proto_classes", [])) or None
-        del ck_tmp
-    if catdog_classes is None and (df_in["species"].isin(["cat", "dog"]) & df_in["has_subclass_gt"]).any():
-        catdog_classes, _ = _load_catdog_classes(catdog_seg_paths[0] if catdog_seg_paths else None)
+    if evaluate_gt:
+        if bird_classes is None and ((df_in["species"] == "bird") & df_in["has_subclass_gt"]).any():
+            ck_tmp = torch.load(bird_crop_path, map_location="cpu", weights_only=False)
+            bird_classes = list(ck_tmp.get("proto_classes", [])) or None
+            del ck_tmp
+        if catdog_classes is None and (df_in["species"].isin(["cat", "dog"]) & df_in["has_subclass_gt"]).any():
+            catdog_classes, _ = _load_catdog_classes(catdog_seg_paths[0] if catdog_seg_paths else None)
 
-    _, report_text, banner_text = evaluate_part1_outputs(
-        df_in, layout_mode, records, seg_metrics, per_img_seg,
-        dets_by_idx, bird_top5_by_idx, bird_classes, catdog_classes,
-        det_min_conf, out_dir, bird_method,
-    )
+        _, report_text, banner_text = evaluate_part1_outputs(
+            df_in, layout_mode, records, seg_metrics, per_img_seg,
+            dets_by_idx, bird_top5_by_idx, bird_classes, catdog_classes,
+            det_min_conf, out_dir, bird_method,
+        )
+    else:
+        report_text, banner_text = "", ""
 
     elapsed = time.time() - t_total
-    pd.DataFrame(records).to_csv(out_dir / "predictions.csv", index=False)
-    for i, r in enumerate(records[:20], 1):
-        extra = (
-            f"  [det: {r['subclass_detection']} | seg: {r['subclass_segmentation']}]"
-            if r["species"] == "bird" else ""
-        )
-        print(f"  [{i}/{len(records)}] {r['image']}: {r['species']} -> {r['subclass']}{extra}", flush=True)
-    if len(records) > 20:
-        print(f"  ... ({len(records) - 20} more rows written to {out_dir / 'predictions.csv'})", flush=True)
+    df_out = pd.DataFrame(records).rename(columns={
+        "species": "parent",
+        "species_conf": "parent_conf",
+        "subclass": "species",
+        "subclass_conf": "species_conf",
+        "subclass_detection": "species_detection",
+        "subclass_segmentation": "species_segmentation",
+    })
+    df_out.to_csv(out_dir / "predictions.csv", index=False)
+
+    pred_lines = []
+    for i, r in enumerate(records, 1):
+        if r["species"] == "bird":
+            line = (
+                f"  [{i}/{len(records)}] {r['image']} -> parent: bird (conf={r['species_conf']:.4f}) | "
+                f"species: {r['subclass']}  "
+                f"[det: {r['subclass_detection']} (sim={r['sim_detection']:.4f}) | "
+                f"seg: {r['subclass_segmentation']} (sim={r['sim_segmentation']:.4f})]"
+            )
+        else:
+            line = (
+                f"  [{i}/{len(records)}] {r['image']} -> parent: {r['species']} (conf={r['species_conf']:.4f}) | "
+                f"species: {r['subclass']} (conf={r['subclass_conf']:.4f})"
+            )
+        pred_lines.append(line)
+
+    (out_dir / "predictions.txt").write_text("\n".join(line.strip() for line in pred_lines) + "\n", encoding="utf-8")
+    for r in records:
+        print(f"{r['image']}: {r['species']} - {r['subclass']}", flush=True)
 
     # Save summary grid (up to 12 images)
     n = min(len(records), 12)
@@ -1697,8 +1745,8 @@ def part1_pipeline(
     plt.close()
 
     if report_text:
-        print("\n" + report_text + "\n", flush=True)
-    print(f"  Total: {elapsed:.1f}s ({1000 * elapsed / len(records):.0f} ms/img) | peak VRAM {peak_vram_mb():.0f} MB | outputs -> {out_dir}", flush=True)
+        log("\n" + report_text + "\n", flush=True)
+    log(f"  Total: {elapsed:.1f}s ({1000 * elapsed / len(records):.0f} ms/img) | peak VRAM {peak_vram_mb():.0f} MB | outputs -> {out_dir}", flush=True)
     return records
 
 
@@ -1724,7 +1772,10 @@ def resolve_unseen_thresholds(models_dir, override=None):
     return {"crop": 0.365, "seg": 0.380}, "default"
 
 
-def _save_unseen_result(method_label, anchor, vis_a_png, e_a, items, vis_g_pngs, e_g, threshold, out_dir, name_override=None, quiet=False):
+def _save_unseen_result(
+    method_label, anchor, vis_a_png, e_a, items, vis_g_pngs, e_g, threshold, out_dir,
+    name_override=None, quiet=False, section_label="similarity per category", return_ranking=False,
+):
     sims = (e_g @ e_a).numpy()
     table = pd.DataFrame({
         "image": [Path(p).name for p, _ in items],
@@ -1742,7 +1793,7 @@ def _save_unseen_result(method_label, anchor, vis_a_png, e_a, items, vis_g_pngs,
         f"result: {decision}",
         f"best similarity: {best_sim:.4f} ('{best_cat}') | threshold {threshold:.4f}",
         "",
-        "similarity per category:",
+        f"{section_label}:",
     ] + [f"  {c}: {s:.4f}" for c, s in per_cat.items()]
     (Path(out_dir) / f"{base_name}_result.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     if not quiet:
@@ -1756,7 +1807,12 @@ def _save_unseen_result(method_label, anchor, vis_a_png, e_a, items, vis_g_pngs,
     for a in axes.ravel():
         a.axis("off")
     axes[0, 0].imshow(decode_pil_png(vis_a_png))
-    axes[0, 0].set_title(f"ANCHOR [{method_label}]\n-> {decision}", fontsize=9, fontweight="bold")
+    anchor_title = (
+        f"ANCHOR [{method_label}]\n-> no match\n(closest: {best_cat})"
+        if decision == "no match"
+        else f"ANCHOR [{method_label}]\n-> {decision}"
+    )
+    axes[0, 0].set_title(anchor_title, fontsize=9, fontweight="bold")
     for k, j in enumerate(order, start=1):
         a = axes.ravel()[k]
         a.imshow(decode_pil_png(vis_g_pngs[j]))
@@ -1765,6 +1821,9 @@ def _save_unseen_result(method_label, anchor, vis_a_png, e_a, items, vis_g_pngs,
     plt.tight_layout()
     plt.savefig(Path(out_dir) / f"{base_name}_result.png", dpi=90)
     plt.close()
+    ranking = [(str(c), float(s)) for c, s in per_cat.items()]
+    if return_ranking:
+        return decision, best_cat, best_sim, margin, ranking
     return decision, best_cat, best_sim, margin
 
 
@@ -2037,7 +2096,7 @@ def part2_unseen_birds(
     can_benchmark_gal = sum(1 for v in eligible_gal_cats.values() if v >= 2) >= 2
 
     if not anchors and can_benchmark_gal:
-        print(f"Part 2: no anchors found, running gallery test on {g_root}", flush=True)
+        log(f"Part 2: no anchors found, running gallery test on {g_root}", flush=True)
         return part2_eval_unseen_folder(
             models_dir, g_root, out_base,
             include_known=True, gallery_size=gallery_size, n_trials=n_trials,
@@ -2048,11 +2107,11 @@ def part2_unseen_birds(
         )
 
     has_anchor_gt = any(gt is not None for _, gt in anchor_items)
-    print(f"Part 2: {len(anchors)} anchors, {len(items)} gallery images", flush=True)
+    log(f"Part 2: {len(anchors)} anchors, {len(items)} gallery images", flush=True)
     if has_anchor_gt:
-        print(f"  Detected anchor ground-truth subfolders for {sum(1 for _, gt in anchor_items if gt)} anchor(s)", flush=True)
+        log(f"  Detected anchor ground-truth subfolders for {sum(1 for _, gt in anchor_items if gt)} anchor(s)", flush=True)
     if not anchors or not items:
-        print(f"  Place anchor image(s) in {anchor_dir} and gallery images in {gallery_dir}", flush=True)
+        log(f"  Place anchor image(s) in {anchor_dir} and gallery images in {gallery_dir}", flush=True)
         return
 
     unetpp_path = find_model(models_dir, "segmentation_unetpp_effv2m.pt")
@@ -2072,10 +2131,10 @@ def part2_unseen_birds(
     ]:
         if p is None:
             raise FileNotFoundError(f"Missing required model '{name}' under {models_dir}")
-    print(f"  Bird embedders: det={crop_model_path.name} | seg={seg_model_path.name}", flush=True)
+    log(f"  Bird embedders: det={crop_model_path.name} | seg={seg_model_path.name}", flush=True)
 
     thresholds, thr_src = resolve_unseen_thresholds(models_dir, override=threshold_override)
-    print(f"  Thresholds (source: {thr_src}) -> det/crop: {thresholds['crop']:.4f} | seg: {thresholds['seg']:.4f}", flush=True)
+    log(f"  Thresholds (source: {thr_src}) -> det/crop: {thresholds['crop']:.4f} | seg: {thresholds['seg']:.4f}", flush=True)
 
     reset_peak_vram()
     t0 = time.time()
@@ -2097,7 +2156,7 @@ def part2_unseen_birds(
         batch_size=bird_batch_size, tta=True, workers=workers, return_vis_pngs=True,
     )
     embed_elapsed = time.time() - t0
-    print(f"  Embedded {len(all_paths)} images (det & seg separately) in {embed_elapsed:.1f}s | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
+    log(f"  Embedded {len(all_paths)} images (det & seg separately) in {embed_elapsed:.1f}s | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
 
     ng = len(items)
     gal_cats_lower = {c.lower(): c for _, c in items}
@@ -2199,7 +2258,10 @@ def part2_unseen_birds(
 
     out_lines.append("")
     out_lines.append(f"Outputs saved to: {out_dir}")
-    print("\n".join(out_lines), flush=True)
+    log("\n".join(out_lines), flush=True)
+    if not VERBOSE:
+        for rs in row_summaries:
+            print(f"{rs['anchor']}: {rs['seg'][0]}", flush=True)
 
 
 def part2_eval_unseen_folder(
@@ -2260,15 +2322,15 @@ def part2_eval_unseen_folder(
 
     thresholds, thr_src = resolve_unseen_thresholds(models_dir, override=threshold_override)
     cls_counts = {str(c): int((labels == c).sum()) for c in classes}
-    print(
+    log(
         f"Part 2 (gallery eval): {len(paths)} images, {len(classes)} {'all' if include_known else 'unseen'} species "
         f"(skipped {skipped_known} trained)",
         flush=True,
     )
-    print(f"  Source dir: {birds_root}", flush=True)
-    print(f"  Species counts: {cls_counts}", flush=True)
-    print(f"  Embedders: det={crop_model_path.name} | seg={seg_model_path.name}", flush=True)
-    print(f"  Thresholds ({thr_src}): det/crop={thresholds['crop']:.4f} | seg={thresholds['seg']:.4f}", flush=True)
+    log(f"  Source dir: {birds_root}", flush=True)
+    log(f"  Species counts: {cls_counts}", flush=True)
+    log(f"  Embedders: det={crop_model_path.name} | seg={seg_model_path.name}", flush=True)
+    log(f"  Thresholds ({thr_src}): det/crop={thresholds['crop']:.4f} | seg={thresholds['seg']:.4f}", flush=True)
 
     reset_peak_vram()
     t0 = time.time()
@@ -2276,7 +2338,7 @@ def part2_eval_unseen_folder(
         yolo_path, paths, imgsz=yolo_imgsz, conf=0.01,
         augment=yolo_tta, batch_size=yolo_batch_size, workers=workers,
     )
-    print(f"  [Stage 2b] YOLO26x ({len(paths)} birds) done in {time.time() - t0:.1f}s | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
+    log(f"  [Stage 2b] YOLO26x ({len(paths)} birds) done in {time.time() - t0:.1f}s | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
 
     t1 = time.time()
     encoded_maps, _, _ = run_segmentation_chunked(
@@ -2284,7 +2346,7 @@ def part2_eval_unseen_folder(
         scales=seg_scales, batch_size=seg_batch_size, chunk_size=seg_chunk_size, workers=workers,
     )
     seg_label = "UNet++ + SegFormer-B2" if segformer_path else "UNet++ only"
-    print(f"  [Stage 2a] {seg_label} done in {time.time() - t1:.1f}s | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
+    log(f"  [Stage 2a] {seg_label} done in {time.time() - t1:.1f}s | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
 
     t2 = time.time()
     e_crop, _ = embed_birds_from_paths(
@@ -2295,7 +2357,7 @@ def part2_eval_unseen_folder(
         seg_model_path, paths, mode="seg", encoded_maps=encoded_maps,
         batch_size=bird_batch_size, tta=True, workers=workers, return_vis_pngs=False,
     )
-    print(f"  [Stage 3a] ResNet-12 crop & seg (separate, not ensembled) done in {time.time() - t2:.1f}s | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
+    log(f"  [Stage 3a] ResNet-12 crop & seg (separate, not ensembled) done in {time.time() - t2:.1f}s | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
 
     eff_G = min(int(gallery_size), len(classes) - 1)
 
@@ -2345,21 +2407,228 @@ def part2_eval_unseen_folder(
         skipped_known=skipped_known, gallery_size=gallery_size, n_trials=n_trials,
         elapsed_s=elapsed, include_known=include_known, has_demos=True,
     )
-    print("\n" + report_text + "\n", flush=True)
+    log("\n" + report_text + "\n", flush=True)
     return summary
+
+
+def discover_individual_sets(individual_dir):
+    """Find subdirectories containing anchor image(s) alongside candidate images.
+
+    Returns list of (set_name, anchors_list, gallery_paths_list).
+    """
+    root = Path(individual_dir)
+    if not root.is_dir():
+        return []
+    candidate_dirs = [root]
+    for d in root.rglob("*"):
+        if not d.is_dir():
+            continue
+        rel_parts = d.relative_to(root).parts
+        if any(p.startswith(".") or p.lower() in SKIP_SUBDIRS for p in rel_parts):
+            continue
+        candidate_dirs.append(d)
+
+    found = []
+    for d in candidate_dirs:
+        imgs = [f for f in d.iterdir() if f.is_file() and f.suffix.lower() in IMG_EXTS]
+        if not imgs:
+            continue
+        exact_anchors = [f for f in imgs if f.stem.lower() == "anchor"]
+        prefix_anchors = [f for f in imgs if f.stem.lower().startswith("anchor")]
+        anchors = sorted(exact_anchors if exact_anchors else prefix_anchors, key=lambda p: natural_sort_key(p.name))
+        anchor_set = set(anchors)
+        gallery = sorted([f for f in imgs if f not in anchor_set], key=lambda p: natural_sort_key(p.name))
+        if anchors and gallery:
+            found.append((d, anchors, gallery))
+
+    found.sort(key=lambda item: natural_sort_key(item[0].relative_to(root)))
+    raw_names = [d.name for d, _, _ in found]
+    name_counts = {}
+    for rn in raw_names:
+        name_counts[rn] = name_counts.get(rn, 0) + 1
+
+    sets = []
+    for d, anchors, gallery in found:
+        if d == root:
+            set_name = d.name if name_counts.get(d.name, 0) == 1 else "set"
+        elif name_counts.get(d.name, 0) == 1:
+            set_name = d.name
+        else:
+            set_name = "_".join(d.relative_to(root).parts)
+        sets.append((set_name, anchors, gallery))
+    return sets
+
+
+def part2_individual_sets(
+    models_dir, individual_dir, out_dir,
+    use_seg_ensemble=True, seg_scales=(512, 640),
+    seg_batch_size=2, seg_chunk_size=32,
+    yolo_imgsz=768, yolo_tta=True, yolo_batch_size=4, det_min_conf=0.10,
+    bird_batch_size=64, threshold_override=None, use_base=False,
+    bird_method="seg", workers=4,
+):
+    """Match each set's anchor image against the candidate images in that same set (no accuracy metrics)."""
+    sets = discover_individual_sets(individual_dir)
+    out_dir = Path(out_dir) / "unseen_birds"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    if not sets:
+        log(f"Part 2: no individual anchor sets found in {individual_dir}", flush=True)
+        return []
+
+    unetpp_path = find_model(models_dir, "segmentation_unetpp_effv2m.pt")
+    segformer_path = ensure_segformer(models_dir) if use_seg_ensemble else None
+    yolo_path = find_model(models_dir, "bird_detector_yolo.pt")
+    if use_base:
+        crop_model_path = find_model(models_dir, "bird_resnet12_crop_base.pt", "bird_resnet12_crop_all.pt")
+        seg_model_path = find_model(models_dir, "bird_resnet12_seg_base.pt", "bird_resnet12_seg_all.pt")
+    else:
+        crop_model_path = find_model(models_dir, "bird_resnet12_crop_all.pt", "bird_resnet12_crop_base.pt")
+        seg_model_path = find_model(models_dir, "bird_resnet12_seg_all.pt", "bird_resnet12_seg_base.pt")
+    for name, p in [
+        ("segmentation_unetpp_effv2m.pt", unetpp_path),
+        ("bird_detector_yolo.pt", yolo_path),
+        ("bird_resnet12_crop_*.pt", crop_model_path),
+        ("bird_resnet12_seg_*.pt", seg_model_path),
+    ]:
+        if p is None:
+            raise FileNotFoundError(f"Missing required model '{name}' under {models_dir}")
+
+    thresholds, thr_src = resolve_unseen_thresholds(models_dir, override=threshold_override)
+
+    all_paths = []
+    path_to_idx = {}
+    for _, set_anchors, set_gallery in sets:
+        for p in list(set_anchors) + list(set_gallery):
+            sp = str(p)
+            if sp not in path_to_idx:
+                path_to_idx[sp] = len(all_paths)
+                all_paths.append(sp)
+
+    total_anchors = sum(len(a) for _, a, _ in sets)
+    log(f"Part 2: {len(sets)} set(s), {total_anchors} anchor(s), {len(all_paths)} unique images in {individual_dir}", flush=True)
+    log(f"  Bird embedders: det={crop_model_path.name} | seg={seg_model_path.name}", flush=True)
+    log(f"  Thresholds (source: {thr_src}) -> det/crop: {thresholds['crop']:.4f} | seg: {thresholds['seg']:.4f}", flush=True)
+
+    reset_peak_vram()
+    t0 = time.time()
+    boxes = run_bird_detection_from_paths(
+        yolo_path, all_paths, imgsz=yolo_imgsz, conf=0.01,
+        augment=yolo_tta, batch_size=yolo_batch_size, workers=workers,
+    )
+    encoded_maps, _, _ = run_segmentation_chunked(
+        unetpp_path, segformer_path, all_paths, save_dir=None,
+        scales=seg_scales, batch_size=seg_batch_size, chunk_size=seg_chunk_size, workers=workers,
+    )
+    e_crop, _, crop_pngs = embed_birds_from_paths(
+        crop_model_path, all_paths, mode="crop", boxes=boxes,
+        det_min_conf=det_min_conf, batch_size=bird_batch_size, tta=True, workers=workers, return_vis_pngs=True,
+    )
+    e_seg, _, seg_pngs = embed_birds_from_paths(
+        seg_model_path, all_paths, mode="seg", encoded_maps=encoded_maps,
+        batch_size=bird_batch_size, tta=True, workers=workers, return_vis_pngs=True,
+    )
+    del encoded_maps
+    gc.collect()
+    embed_elapsed = time.time() - t0
+    log(f"  Embedded {len(all_paths)} images (det & seg separately) in {embed_elapsed:.1f}s | peak VRAM {peak_vram_mb():.0f} MB", flush=True)
+
+    set_records = []
+    summary_lines = [f"Individual bird matching ({len(sets)} set(s), primary={bird_method}):"]
+
+    for set_name, set_anchors, set_gallery in sets:
+        set_out = out_dir / set_name
+        set_out.mkdir(parents=True, exist_ok=True)
+        items = [(g, g.name) for g in set_gallery]
+        g_idxs = [path_to_idx[str(g)] for g in set_gallery]
+        e_g_crop = e_crop[g_idxs]
+        e_g_seg = e_seg[g_idxs]
+        vis_g_crop = [crop_pngs[j] for j in g_idxs]
+        vis_g_seg = [seg_pngs[j] for j in g_idxs]
+
+        pred_txt_blocks = []
+        for anchor_path in set_anchors:
+            a_idx = path_to_idx[str(anchor_path)]
+            d_det, b_det, s_det, _, rank_det = _save_unseen_result(
+                "det", anchor_path, crop_pngs[a_idx], e_crop[a_idx], items, vis_g_crop, e_g_crop,
+                thresholds["crop"], set_out, quiet=True, section_label="similarity per image", return_ranking=True,
+            )
+            d_seg, b_seg, s_seg, _, rank_seg = _save_unseen_result(
+                "seg", anchor_path, seg_pngs[a_idx], e_seg[a_idx], items, vis_g_seg, e_g_seg,
+                thresholds["seg"], set_out, quiet=True, section_label="similarity per image", return_ranking=True,
+            )
+
+            primary = d_seg if bird_method == "seg" else d_det
+            rank_seg_str = ", ".join(f"{name}={sim:.3f}" for name, sim in rank_seg)
+            rank_det_str = ", ".join(f"{name}={sim:.3f}" for name, sim in rank_det)
+            seg_disp = (
+                f"no match (closest: {b_seg}, sim={s_seg:.4f} < thr={thresholds['seg']:.4f})"
+                if d_seg == "no match"
+                else f"{d_seg} (sim={s_seg:.4f})"
+            )
+            det_disp = (
+                f"no match (closest: {b_det}, sim={s_det:.4f} < thr={thresholds['crop']:.4f})"
+                if d_det == "no match"
+                else f"{d_det} (sim={s_det:.4f})"
+            )
+
+            block_lines = [
+                f"set: {set_name}",
+                f"anchor: {anchor_path.name}",
+                f"primary_match ({bird_method}): {primary}",
+                f"seg: {seg_disp}",
+                f"  seg ranking: {rank_seg_str}",
+                f"det: {det_disp}",
+                f"  det ranking: {rank_det_str}",
+            ]
+            pred_txt_blocks.append("\n".join(block_lines))
+
+            summary_lines.append(f"  [{set_name}] {anchor_path.name} -> {primary}")
+            summary_lines.append(f"    seg: {seg_disp} | {rank_seg_str}")
+            summary_lines.append(f"    det: {det_disp} | {rank_det_str}")
+            print(f"{set_name}/{anchor_path.name}: {primary}", flush=True)
+
+            set_records.append({
+                "set": set_name,
+                "anchor": anchor_path.name,
+                "matched_image": primary,
+                "matched_image_seg": d_seg,
+                "best_candidate_seg": b_seg,
+                "best_sim_seg": round(s_seg, 4),
+                "matched_image_det": d_det,
+                "best_candidate_det": b_det,
+                "best_sim_det": round(s_det, 4),
+                "threshold_seg": round(thresholds["seg"], 4),
+                "threshold_det": round(thresholds["crop"], 4),
+                "all_sims_seg": rank_seg_str,
+                "all_sims_det": rank_det_str,
+            })
+
+        (set_out / "prediction.txt").write_text("\n\n".join(pred_txt_blocks) + "\n", encoding="utf-8")
+
+    pd.DataFrame(set_records).to_csv(out_dir / "predictions.csv", index=False)
+    summary_lines.append(f"  Outputs saved to: {out_dir}")
+    summary_text = "\n".join(summary_lines)
+    (out_dir / "summary.txt").write_text(summary_text + "\n", encoding="utf-8")
+    log("\n" + summary_text + "\n", flush=True)
+    return set_records
 
 
 def main():
     repo_root = Path(__file__).resolve().parent
+    default_data_dir = str(repo_root / "Vision_data_thrus") if (repo_root / "Vision_data_thrus").is_dir() else None
     ap = argparse.ArgumentParser(
-        description="CLI test runner: integrated pipeline (part 1) and unseen-bird matching (part 2)"
+        description="CLI test runner: integrated pipeline (part 1) and individual/unseen-bird matching (part 2)"
     )
-    ap.add_argument("--part", choices=["1", "2", "both"], default="both", help="Run part 1 (pipeline), part 2 (unseen birds), or both")
+    ap.add_argument("--part", choices=["1", "2", "both"], default="both", help="Run part 1 (pipeline), part 2 (unseen/individual birds), or both")
     ap.add_argument("--models-dir", default=str(repo_root / "models"), help="Directory containing model checkpoints")
-    ap.add_argument("--test-dir", default=str(repo_root / "test" / "images"), help="Part 1 input folder")
-    ap.add_argument("--anchor-dir", default=str(repo_root / "test" / "anchor"), help="Part 2 anchor bird folder")
-    ap.add_argument("--gallery-dir", default=str(repo_root / "test" / "gallery"), help="Part 2 gallery bird folder")
-    ap.add_argument("--output-dir", default=str(repo_root / "test" / "outputs"), help="Output directory")
+    ap.add_argument("--data-dir", default=default_data_dir, help="Root test folder containing IntegratedTest/ and IndividualTest/")
+    ap.add_argument("--test-dir", default=None, help="Part 1 input folder")
+    ap.add_argument("--individual-dir", default=None, help="Part 2 individual sets folder (set*/anchor.* + candidate images)")
+    ap.add_argument("--anchor-dir", default=None, help="Part 2 anchor bird folder")
+    ap.add_argument("--gallery-dir", default=None, help="Part 2 gallery bird folder")
+    ap.add_argument("--output-dir", default=None, help="Output directory")
+    ap.add_argument("--no-eval", action="store_true", help="Skip ground-truth accuracy evaluation in Part 1")
+    ap.add_argument("--verbose", action="store_true", help="Print stage progress, timings, and summary logs")
     ap.add_argument("--eval-unseen-dir", default=None, help=argparse.SUPPRESS)
     ap.add_argument("--include-known", action="store_true", help=argparse.SUPPRESS)
     ap.add_argument("--gallery-size", type=int, default=5, help=argparse.SUPPRESS)
@@ -2375,13 +2644,46 @@ def main():
     ap.add_argument("--chunk-size", type=int, default=32, help=argparse.SUPPRESS)
     ap.add_argument("--workers", type=int, default=4, help=argparse.SUPPRESS)
     args = ap.parse_args()
+    global VERBOSE
+    VERBOSE = args.verbose
+
+    data_dir = Path(args.data_dir) if args.data_dir else None
+    if args.test_dir:
+        test_dir = args.test_dir
+    elif data_dir is not None and (data_dir / "IntegratedTest").is_dir():
+        test_dir = str(data_dir / "IntegratedTest")
+    elif data_dir is not None:
+        test_dir = str(data_dir)
+    else:
+        test_dir = str(repo_root / "test" / "images")
+
+    if args.individual_dir:
+        individual_dir = args.individual_dir
+    elif (
+        not args.anchor_dir
+        and not args.gallery_dir
+        and data_dir is not None
+        and (data_dir / "IndividualTest").is_dir()
+    ):
+        individual_dir = str(data_dir / "IndividualTest")
+    else:
+        individual_dir = None
+
+    anchor_dir = args.anchor_dir or str(repo_root / "test" / "anchor")
+    gallery_dir = args.gallery_dir or str(repo_root / "test" / "gallery")
+
+    if args.output_dir:
+        output_dir = args.output_dir
+    elif data_dir is not None:
+        output_dir = str(repo_root / "outputs" / data_dir.name)
+    else:
+        output_dir = str(repo_root / "test" / "outputs")
 
     seed_everything()
-    for d in (args.test_dir, args.anchor_dir, args.gallery_dir, args.output_dir):
-        os.makedirs(d, exist_ok=True)
+    os.makedirs(output_dir, exist_ok=True)
 
     gpu_info = f"{torch.cuda.get_device_name(0)} (low_vram={LOW_VRAM})" if USE_AMP else "CPU"
-    print(f"Device: {DEVICE} | {gpu_info}", flush=True)
+    log(f"Device: {DEVICE} | {gpu_info}", flush=True)
 
     seg_scales = (512,) if args.fast else (512, 640)
     catdog_views = CATDOG_FAST_VIEWS if args.fast else CATDOG_DEFAULT_VIEWS
@@ -2389,17 +2691,18 @@ def main():
 
     if args.part in ("1", "both"):
         part1_pipeline(
-            args.models_dir, args.test_dir, args.output_dir,
+            args.models_dir, test_dir, output_dir,
             use_seg_ensemble=use_seg_ens, seg_scales=seg_scales,
             seg_batch_size=args.seg_batch, seg_chunk_size=args.chunk_size,
             yolo_tta=not args.fast, yolo_batch_size=args.yolo_batch,
             catdog_views=catdog_views, catdog_batch_size=args.catdog_batch,
             bird_method=args.bird_method, workers=args.workers,
+            evaluate_gt=not args.no_eval,
         )
     if args.part in ("2", "both"):
         if args.eval_unseen_dir:
             part2_eval_unseen_folder(
-                args.models_dir, args.eval_unseen_dir, args.output_dir,
+                args.models_dir, args.eval_unseen_dir, output_dir,
                 include_known=args.include_known, gallery_size=args.gallery_size, n_trials=args.n_trials,
                 use_seg_ensemble=use_seg_ens, seg_scales=seg_scales,
                 seg_batch_size=args.seg_batch, seg_chunk_size=args.chunk_size,
@@ -2407,9 +2710,18 @@ def main():
                 threshold_override=args.threshold, use_base=args.use_base_for_unseen,
                 workers=args.workers,
             )
+        elif individual_dir is not None:
+            part2_individual_sets(
+                args.models_dir, individual_dir, output_dir,
+                use_seg_ensemble=use_seg_ens, seg_scales=seg_scales,
+                seg_batch_size=args.seg_batch, seg_chunk_size=args.chunk_size,
+                yolo_tta=not args.fast, yolo_batch_size=args.yolo_batch,
+                threshold_override=args.threshold, use_base=args.use_base_for_unseen,
+                bird_method=args.bird_method, workers=args.workers,
+            )
         else:
             part2_unseen_birds(
-                args.models_dir, args.anchor_dir, args.gallery_dir, args.output_dir,
+                args.models_dir, anchor_dir, gallery_dir, output_dir,
                 gallery_size=args.gallery_size, n_trials=args.n_trials,
                 use_seg_ensemble=use_seg_ens, seg_scales=seg_scales,
                 seg_batch_size=args.seg_batch, seg_chunk_size=args.chunk_size,
