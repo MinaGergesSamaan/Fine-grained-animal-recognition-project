@@ -1770,7 +1770,7 @@ def find_unseen_bird_models(models_dir, use_base=False):
     """The matching rule was fitted and tested on the base models (species of the test never seen), so they come first."""
     has_matcher = any(Path(d).is_dir() and find_model(d, "unseen_matcher.pt") for d in (models_dir, Path(__file__).resolve().parent / "assets"))
     kinds = ("base", "all") if (use_base or has_matcher) else ("all", "base")
-    return [find_model(models_dir, *[f"bird_resnet12_{hr}{m}_{k}.pt" for k in kinds for hr in ("hr_", "")]) for m in ("crop", "seg")]
+    return [find_model(models_dir, *[f"bird_resnet12_{m}_{k}.pt" for k in kinds]) for m in ("crop", "seg")]
 
 
 def resolve_unseen_thresholds(models_dir, override=None):
