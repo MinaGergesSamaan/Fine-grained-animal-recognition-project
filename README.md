@@ -71,7 +71,7 @@ Earlier training logs and ablations (including Kaggle TPU v5e-8 experiments) are
 
 ### Improvements on this branch
 
-**1. Known birds: second training stage at 320 px.** The same two ResNet-12 models (from scratch, no pretrained weights) continue training at 320 px instead of 224 px ([`04b`](notebooks/04b_bird_high_resolution.ipynb)). Crop and seg stay separate models. Validation birds, dataset boxes and masks:
+**1. Known birds: second training stage at 320 px.** The same two ResNet-12 models (from scratch, no pretrained weights) continue training at 320 px instead of 224 px (stage 2 in [`04`](notebooks/04_bird_fewshot_recognition.ipynb)). Crop and seg stay separate models. Validation birds, dataset boxes and masks:
 
 | Method | Before | 320 px stage |
 |---|---:|---:|
