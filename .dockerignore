@@ -1,0 +1,43 @@
+# Exclude secrets and local environment files
+.env
+.env.*
+*.pem
+*.key
+
+# Exclude large data, archives, checkpoints, and outputs (mount models/ and test/ at runtime)
+Dataset/
+Dataset.zip
+models/
+outputs/
+test/
+*.zip
+*.tar
+*.tar.gz
+*.pt
+*.pth
+*.safetensors
+*.onnx
+kaggle_outputs/
+
+# Exclude git metadata, caches, and IDE files
+.git/
+.gitignore
+.vscode/
+.idea/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Exclude non-runtime project assets (keep build context minimal)
+analysis/
+docs/
+examples/
+logs/
+notebooks/
+requirements/
+scripts/
+*.ipynb
+*.docx
+*.pdf
+*.mp4
+README.md
