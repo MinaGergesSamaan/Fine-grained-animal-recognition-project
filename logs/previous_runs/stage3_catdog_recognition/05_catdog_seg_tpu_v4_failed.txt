@@ -1,0 +1,378 @@
+Kernel:       minaboktor/05-catdog-seg-tpu (v4 failed run)
+Stage:        Stage 3 - Part E: Cat/Dog Breed Recognition (Segmentation Input - TPU)
+Architecture: eva02_large_patch14_448 + vit_large_patch14_reg4_dinov2 (3-fold, LP-FT, TPU v5e-8)
+Runtime:      16.8 min (terminated during eva02_large f0 FT epoch 3)
+Hardware:     Kaggle TPU v5e-8 (v5litepod-8, PyTorch/XLA 2.8.0)
+Summary:      XlaAdamW eliminated XLA recompilation (LP2: 36s, xla_compiles=8; FT ep1: 341s / oof acc 0.9814; FT ep2: 117s / oof acc 0.9788, xla_compiles=18, 0.91s/step). Killed in FT ep3 (t=978s) by host RAM OOM from 8-rank live_sd CPU copy (9.8 GB/epoch) + in-RAM soup_candidates.
+================================================================================
+
+[   12.9s][stderr] [IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[   19.2s][stdout] [33mWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.[0m
+[   19.3s][stdout] Initial TPU/XLA env: {'PJRT_DEVICE': 'TPU', 'TPU_ACCELERATOR_TYPE': 'v5litepod-8', 'TPU_CHIPS_PER_HOST_BOUNDS': '2,4,1', 'TPU_HOST_BOUNDS': '1,1,1', 'TPU_PROCESS_ADDRESSES': 'local', 'TPU_RUNTIME_METRICS_PORTS': '8431,8432,8433,8434,8435,8436,8437,8438', 'TPU_SKIP_MDS_QUERY': '1', 'TPU_WORKER_HOSTNAMES': 'localhost', 'TPU_WORKER_ID': '0', 'XRT_TPU_CONFIG': 'localservice;0;localhost:51011'}
+[   19.3s][stdout] Popping conflicting env var TPU_PROCESS_ADDRESSES='local'
+[   19.3s][stdout] Popping conflicting env var XRT_TPU_CONFIG='localservice;0;localhost:51011'
+[   50.8s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/experimental/gru.py:113: SyntaxWarning: invalid escape sequence '\_'
+[   50.8s][stderr]   * **h_n**: tensor of shape :math:`(D * \text{num\_layers}, H_{out})` or
+[   50.8s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/experimental/gru.py:113: SyntaxWarning: invalid escape sequence '\_'
+[   50.8s][stderr]   * **h_n**: tensor of shape :math:`(D * \text{num\_layers}, H_{out})` or
+[   52.4s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[   52.4s][stderr]   warnings.warn(
+[   52.4s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[   52.4s][stderr]   warnings.warn(
+[   54.2s][stdout] Data root: /kaggle/input/datasets/minaboktor/cvdatasetfall26 | torch: 2.8.0+cpu | timm: 1.0.32 | batch=2x2x8cores | ASAM_EVERY=0 | NUM_WORKERS=0
+[   58.1s][stdout] Saved: /kaggle/working/tpu_run_config.json
+[   58.1s][stdout] 30 breeds (9 cat, 21 dog) | train 4669 (3-fold) | held-out val 1164
+[   58.1s][stdout] Pre-fetching backbone weights on CPU: eva02_large_patch14_448.mim_m38m_ft_in22k_in1k ...
+[   61.7s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[   61.7s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[   61.7s][stderr] WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[   61.7s][stderr] WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[   76.5s][stdout] Pre-fetching backbone weights on CPU: vit_large_patch14_reg4_dinov2.lvd142m ...
+[   94.4s][stdout] All pretrained backbones cached locally.
+[   98.3s][stdout] Verified HF_HUB_OFFLINE=1 local cache reload; keeping offline mode for spawned workers.
+[   98.4s][stdout] Wrote worker module: /kaggle/working/catdog_tpu_worker.py (1220 lines)
+[   98.4s][stdout] Pre-launch TPU/XLA env: {'PJRT_DEVICE': 'TPU', 'PJRT_DYNAMIC_PLUGINS': '1', 'TPU_ACCELERATOR_TYPE': 'v5litepod-8', 'TPU_CHIPS_PER_HOST_BOUNDS': '2,4,1', 'TPU_HOST_BOUNDS': '1,1,1', 'TPU_LIBRARY_PATH': '/usr/local/lib/python3.12/site-packages/libtpu/libtpu.so', 'TPU_ML_PLATFORM': 'PyTorch/XLA', 'TPU_ML_PLATFORM_VERSION': '2.8.0', 'TPU_RUNTIME_METRICS_PORTS': '8431,8432,8433,8434,8435,8436,8437,8438', 'TPU_SKIP_MDS_QUERY': '1', 'TPU_WORKER_HOSTNAMES': 'localhost', 'TPU_WORKER_ID': '0', 'XLA_FLAGS': ' --xla_cpu_enable_fast_math=false --xla_gpu_force_compilation_parallelism=8'}
+[   98.4s][stdout] Launching workers with torch_xla.launch ...
+[  101.0s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  101.0s][stderr]   warnings.warn(
+[  101.0s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  101.0s][stderr]   warnings.warn(
+[  101.0s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  101.0s][stderr]   warnings.warn(
+[  101.0s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  101.0s][stderr]   warnings.warn(
+[  101.0s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  101.0s][stderr]   warnings.warn(
+[  101.0s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  101.0s][stderr]   warnings.warn(
+[  101.0s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  101.0s][stderr]   warnings.warn(
+[  101.2s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  101.2s][stderr]   warnings.warn(
+[  101.2s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  101.2s][stderr]   warnings.warn(
+[  101.2s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  101.2s][stderr]   warnings.warn(
+[  101.2s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  101.2s][stderr]   warnings.warn(
+[  101.2s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  101.2s][stderr]   warnings.warn(
+[  101.2s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  101.2s][stderr]   warnings.warn(
+[  101.2s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  101.2s][stderr]   warnings.warn(
+[  101.2s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  101.2s][stderr]   warnings.warn(
+[  101.2s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  101.2s][stderr]   warnings.warn(
+[  101.2s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  101.2s][stderr]   warnings.warn(
+[  101.2s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  101.2s][stderr]   warnings.warn(
+[  101.2s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  101.2s][stderr]   warnings.warn(
+[  101.2s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  101.2s][stderr]   warnings.warn(
+[  101.2s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  101.2s][stderr]   warnings.warn(
+[  101.2s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  101.2s][stderr]   warnings.warn(
+[  101.4s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  101.4s][stderr]   warnings.warn(
+[  101.4s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  101.4s][stderr]   warnings.warn(
+[  116.1s][stdout] PJRT all_reduce probe sum=8.0 (expected 8.0)
+[  116.1s][stdout] TPU worker active | world_size=8 | device=xla:0 | torch=2.8.0+cpu | timm=1.0.32
+[  116.1s][stdout] === Mode: seg ===
+[  116.3s][stdout] PJRT all_reduce probe sum=8.0 (expected 8.0)
+[  116.3s][stdout] TPU worker active | world_size=8 | device=xla:0 | torch=2.8.0+cpu | timm=1.0.32
+[  116.3s][stdout] === Mode: seg ===
+[  157.4s][stdout] [seg:eva02_large:f0] LP ep1 step 1/97 | 36.81s | xla_compiles=6
+[  157.6s][stdout] [seg:eva02_large:f0] LP ep1 step 1/97 | 36.81s | xla_compiles=6
+[  170.1s][stdout] [seg:eva02_large:f0] LP ep1 step 2/97 | 12.72s | xla_compiles=7
+[  170.3s][stdout] [seg:eva02_large:f0] LP ep1 step 3/97 | 0.19s | xla_compiles=7
+[  170.3s][stdout] [seg:eva02_large:f0] LP ep1 step 2/97 | 12.72s | xla_compiles=7
+[  170.3s][stdout] [seg:eva02_large:f0] LP ep1 step 3/97 | 0.19s | xla_compiles=7
+[  188.3s][stdout] [seg:eva02_large:f0] LP ep1 step 25/97 | 0.23s | xla_compiles=8
+[  188.5s][stdout] [seg:eva02_large:f0] LP ep1 step 25/97 | 0.23s | xla_compiles=8
+[  202.0s][stdout] [seg:eva02_large:f0] LP ep1 step 50/97 | 0.21s | xla_compiles=8
+[  202.2s][stdout] [seg:eva02_large:f0] LP ep1 step 50/97 | 0.21s | xla_compiles=8
+[  215.3s][stdout] [seg:eva02_large:f0] LP ep1 step 75/97 | 0.20s | xla_compiles=8
+[  215.5s][stdout] [seg:eva02_large:f0] LP ep1 step 75/97 | 0.20s | xla_compiles=8
+[  227.1s][stdout] [seg:eva02_large:f0] LP ep1 step 97/97 | 0.19s | xla_compiles=8
+[  227.3s][stdout] [seg:eva02_large:f0] LP ep1 step 97/97 | 0.19s | xla_compiles=8
+[  265.4s][stdout] [seg:eva02_large:f0] LP 1/2 | tr loss 1.3701 | oof acc 0.9750 | 145s
+[  265.6s][stdout] [seg:eva02_large:f0] LP 1/2 | tr loss 1.3701 | oof acc 0.9750 | 145s
+[  301.1s][stdout] [seg:eva02_large:f0] LP 2/2 | tr loss 0.5996 | oof acc 0.9782 | 36s
+[  301.3s][stdout] [seg:eva02_large:f0] LP 2/2 | tr loss 0.5996 | oof acc 0.9782 | 36s
+[  422.7s][stdout] [seg:eva02_large:f0] FT ep1 step 1/97 | 118.00s | xla_compiles=16
+[  422.9s][stdout] [seg:eva02_large:f0] FT ep1 step 1/97 | 118.00s | xla_compiles=16
+[  509.4s][stdout] [seg:eva02_large:f0] FT ep1 step 2/97 | 86.62s | xla_compiles=18
+[  509.6s][stdout] [seg:eva02_large:f0] FT ep1 step 2/97 | 86.62s | xla_compiles=18
+[  518.4s][stdout] [seg:eva02_large:f0] FT ep1 step 3/97 | 9.01s | xla_compiles=18
+[  518.6s][stdout] [seg:eva02_large:f0] FT ep1 step 3/97 | 9.01s | xla_compiles=18
+[  553.8s][stdout] [seg:eva02_large:f0] FT ep1 step 25/97 | 2.34s | xla_compiles=18
+[  554.0s][stdout] [seg:eva02_large:f0] FT ep1 step 25/97 | 2.34s | xla_compiles=18
+[  580.4s][stdout] [seg:eva02_large:f0] FT ep1 step 50/97 | 0.94s | xla_compiles=18
+[  580.6s][stdout] [seg:eva02_large:f0] FT ep1 step 50/97 | 0.94s | xla_compiles=18
+[  607.2s][stdout] [seg:eva02_large:f0] FT ep1 step 75/97 | 0.91s | xla_compiles=18
+[  607.4s][stdout] [seg:eva02_large:f0] FT ep1 step 75/97 | 0.91s | xla_compiles=18
+[  627.5s][stdout] [seg:eva02_large:f0] FT ep1 step 97/97 | 0.91s | xla_compiles=18
+[  627.7s][stdout] [seg:eva02_large:f0] FT ep1 step 97/97 | 0.91s | xla_compiles=18
+[  645.9s][stdout] [seg:eva02_large:f0] FT 01/10 | tr loss 0.6493 | oof loss 0.0843 acc 0.9814 | 341s
+[  646.1s][stdout] [seg:eva02_large:f0] FT 01/10 | tr loss 0.6493 | oof loss 0.0843 acc 0.9814 | 341s
+[  762.6s][stdout] [seg:eva02_large:f0] FT 02/10 | tr loss 0.7657 | oof loss 0.0885 acc 0.9788 | 117s
+[  762.8s][stdout] [seg:eva02_large:f0] FT 02/10 | tr loss 0.7657 | oof loss 0.0885 acc 0.9788 | 117s
+[  978.0s][stderr] https://symbolize.stripped_domain/r/?trace=https://symbolize.stripped_domain/r/?trace=https://symbolize.stripped_domain/r/?trace=https://symbolize.stripped_domain/r/?trace=78fd5fb0f72e,https://symbolize.stripped_domain/r/?trace=78fd5fab4d6f7878acf3672e,&map=7878acedbd6f 
+[  981.5s][stderr] &map=7f27bdab772e,https://symbolize.stripped_domain/r/?trace=79eab459e72e,7f27bda5cd6f 
+[  981.5s][stderr] 79eab4543d6f&map=&map= 
+[  981.5s][stderr] 78034e7a672e,78034e74bd6f&map= 
+[  981.5s][stderr] 7d21b5c1a72e,7d21b5bbfd6f&map= 
+[  981.5s][stderr] https://symbolize.stripped_domain/r/?trace=79416ad9e4a0,7945c8506d6f,7945c8506d6f&map= 
+[  981.5s][stderr] E1226 05:42:43.269538     187 process_state.cc:1175] RAW: Signal 15 raised at PC: 0x79416ad9e4a0 while already in FailureSignalHandler!
+[  981.5s][stderr] E1226 05:42:43.269561     187 process_state.cc:1210] RAW: Raising 15 signal with default behavior
+[  981.5s][stderr] *** SIGTERM received by PID 194 (TID 194) on cpu 92 from PID 73; stack trace: ***
+[  981.5s][stderr] *** SIGTERM received by PID 195 (TID 195) on cpu 36 from PID 73; stack trace: ***
+[  981.5s][stderr] *** SIGTERM received by PID 191 (TID 191) on cpu 155 from PID 73; stack trace: ***
+[  981.5s][stderr] *** SIGTERM received by PID 196 (TID 196) on cpu 183 from PID 73; stack trace: ***
+[  981.5s][stderr] *** SIGTERM received by PID 193 (TID 193) on cpu 32 from PID 73; stack trace: ***
+[  981.5s][stderr] *** SIGTERM received by PID 192 (TID 192) on cpu 105 from PID 73; stack trace: ***
+[  981.5s][stderr] PC: @     0x7f27bdab772e  (unknown)  (unknown)
+[  981.5s][stderr] PC: @     0x78034e7a672e  (unknown)  (unknown)
+[  981.5s][stderr] PC: @     0x79eab459e72e  (unknown)  (unknown)
+[  981.5s][stderr] PC: @     0x7878acf3672e  (unknown)  (unknown)
+[  981.5s][stderr] PC: @     0x7d21b5c1a72e  (unknown)  (unknown)
+[  981.5s][stderr] PC: @     0x78fd5fb0f72e  (unknown)  (unknown)
+[  981.5s][stderr]     @     0x79e65edb47e5       1904  (unknown)
+[  981.5s][stderr]     @     0x77fef6db47e5       1904  (unknown)
+[  981.5s][stderr]     @     0x7f236adb47e5       1904  (unknown)
+[  981.5s][stderr]     @     0x787456db47e5       1904  (unknown)
+[  981.5s][stderr]     @     0x7d1d62db47e5       1904  (unknown)
+[  981.5s][stderr]     @     0x78034e74bd70  (unknown)  (unknown)
+[  981.5s][stderr] https://symbolize.stripped_domain/r/?trace=    @     0x79eab4543d70  (unknown)  (unknown)
+[  981.5s][stderr]     @     0x7f27bda5cd70  (unknown)  (unknown)
+[  981.5s][stderr] https://symbolize.stripped_domain/r/?trace=78034e7a672e,https://symbolize.stripped_domain/r/?trace=77fef6db47e4,79eab459e72e,78034e74bd6f7f27bdab772e,79e65edb47e4,&map=7f236adb47e4,79eab4543d6f 
+[  981.5s][stderr] 7f27bda5cd6f&map=&map= 
+[  981.5s][stderr]     @     0x78f906db47e5       1904  (unknown)
+[  981.5s][stderr]     @     0x7878acedbd70  (unknown)  (unknown)
+[  981.5s][stderr] https://symbolize.stripped_domain/r/?trace=7878acf3672e,787456db47e4,7878acedbd6f&map= 
+[  981.5s][stderr]     @     0x7d21b5bbfd70  (unknown)  (unknown)
+[  981.5s][stderr] E1226 05:42:43.838011     194 coredump_hook.cc:247] RAW: Remote crash gathering disabled for SIGTERM.
+[  981.5s][stderr] E1226 05:42:43.838013     193 coredump_hook.cc:247] RAW: Remote crash gathering disabled for SIGTERM.
+[  981.5s][stderr] https://symbolize.stripped_domain/r/?trace=E1226 05:42:43.838034     191 coredump_hook.cc:247] RAW: Remote crash gathering disabled for SIGTERM.
+[  981.5s][stderr] 7d21b5c1a72e,E1226 05:42:43.838011     192 coredump_hook.cc:247] RAW: Remote crash gathering disabled for SIGTERM.
+[  981.5s][stderr]     @     0x78fd5fab4d70  (unknown)  (unknown)
+[  981.5s][stderr] 7d1d62db47e4,7d21b5bbfd6fhttps://symbolize.stripped_domain/r/?trace=&map= 
+[  981.5s][stderr] 78fd5fb0f72e,78f906db47e4,78fd5fab4d6f&map= 
+[  981.5s][stderr] E1226 05:42:43.838067     196 coredump_hook.cc:247] RAW: Remote crash gathering disabled for SIGTERM.
+[  981.5s][stderr] E1226 05:42:43.838078     195 coredump_hook.cc:247] RAW: Remote crash gathering disabled for SIGTERM.
+[  981.5s][stderr] https://symbolize.stripped_domain/r/?trace=https://symbolize.stripped_domain/r/?trace=https://symbolize.stripped_domain/r/?trace=https://symbolize.stripped_domain/r/?trace=78fd5fb0f72e,https://symbolize.stripped_domain/r/?trace=78fd5fab4d6f7878acf3672e,&map=7878acedbd6f 
+[  981.5s][stderr] &map=7f27bdab772e,https://symbolize.stripped_domain/r/?trace=79eab459e72e,7f27bda5cd6f 
+[  981.5s][stderr] 79eab4543d6f&map=&map= 
+[  981.5s][stderr] 78034e7a672e,78034e74bd6f&map= 
+[  981.5s][stderr] 7d21b5c1a72e,7d21b5bbfd6f&map= 
+[  981.5s][stderr] https://symbolize.stripped_domain/r/?trace=79416ad9e4a0,7945c8506d6f,7945c8506d6f&map= 
+[  981.5s][stderr] E1226 05:42:43.269538     187 process_state.cc:1175] RAW: Signal 15 raised at PC: 0x79416ad9e4a0 while already in FailureSignalHandler!
+[  981.5s][stderr] E1226 05:42:43.269561     187 process_state.cc:1210] RAW: Raising 15 signal with default behavior
+[  981.5s][stderr] *** SIGTERM received by PID 194 (TID 194) on cpu 92 from PID 73; stack trace: ***
+[  981.5s][stderr] *** SIGTERM received by PID 195 (TID 195) on cpu 36 from PID 73; stack trace: ***
+[  981.5s][stderr] *** SIGTERM received by PID 191 (TID 191) on cpu 155 from PID 73; stack trace: ***
+[  981.5s][stderr] *** SIGTERM received by PID 196 (TID 196) on cpu 183 from PID 73; stack trace: ***
+[  981.5s][stderr] *** SIGTERM received by PID 193 (TID 193) on cpu 32 from PID 73; stack trace: ***
+[  981.5s][stderr] *** SIGTERM received by PID 192 (TID 192) on cpu 105 from PID 73; stack trace: ***
+[  981.5s][stderr] https://symbolize.stripped_domain/r/?trace=https://symbolize.stripped_domain/r/?trace=https://symbolize.stripped_domain/r/?trace=https://symbolize.stripped_domain/r/?trace=78fd5fb0f72e,https://symbolize.stripped_domain/r/?trace=78fd5fab4d6f7878acf3672e,&map=7878acedbd6f 
+[  981.5s][stderr] &map=7f27bdab772e,https://symbolize.stripped_domain/r/?trace=79eab459e72e,7f27bda5cd6f 
+[  981.5s][stderr] 79eab4543d6f&map=&map= 
+[  981.5s][stderr] 78034e7a672e,78034e74bd6f&map= 
+[  981.5s][stderr] 7d21b5c1a72e,7d21b5bbfd6f&map= 
+[  981.5s][stderr] https://symbolize.stripped_domain/r/?trace=79416ad9e4a0,7945c8506d6f,7945c8506d6f&map= 
+[  981.5s][stderr] E1226 05:42:43.269538     187 process_state.cc:1175] RAW: Signal 15 raised at PC: 0x79416ad9e4a0 while already in FailureSignalHandler!
+[  981.5s][stderr] E1226 05:42:43.269561     187 process_state.cc:1210] RAW: Raising 15 signal with default behavior
+[  981.5s][stderr] *** SIGTERM received by PID 194 (TID 194) on cpu 92 from PID 73; stack trace: ***
+[  981.5s][stderr] *** SIGTERM received by PID 195 (TID 195) on cpu 36 from PID 73; stack trace: ***
+[  981.5s][stderr] *** SIGTERM received by PID 191 (TID 191) on cpu 155 from PID 73; stack trace: ***
+[  981.5s][stderr] *** SIGTERM received by PID 196 (TID 196) on cpu 183 from PID 73; stack trace: ***
+[  981.5s][stderr] *** SIGTERM received by PID 193 (TID 193) on cpu 32 from PID 73; stack trace: ***
+[  981.5s][stderr] *** SIGTERM received by PID 192 (TID 192) on cpu 105 from PID 73; stack trace: ***
+[  981.5s][stderr] PC: @     0x7f27bdab772e  (unknown)  (unknown)
+[  981.5s][stderr] PC: @     0x78034e7a672e  (unknown)  (unknown)
+[  981.5s][stderr] PC: @     0x79eab459e72e  (unknown)  (unknown)
+[  981.5s][stderr] PC: @     0x7878acf3672e  (unknown)  (unknown)
+[  981.5s][stderr] PC: @     0x7d21b5c1a72e  (unknown)  (unknown)
+[  981.5s][stderr] PC: @     0x78fd5fb0f72e  (unknown)  (unknown)
+[  981.5s][stderr]     @     0x79e65edb47e5       1904  (unknown)
+[  981.5s][stderr]     @     0x77fef6db47e5       1904  (unknown)
+[  981.5s][stderr]     @     0x7f236adb47e5       1904  (unknown)
+[  981.5s][stderr]     @     0x787456db47e5       1904  (unknown)
+[  981.5s][stderr]     @     0x7d1d62db47e5       1904  (unknown)
+[  981.5s][stderr]     @     0x78034e74bd70  (unknown)  (unknown)
+[  981.5s][stderr] https://symbolize.stripped_domain/r/?trace=    @     0x79eab4543d70  (unknown)  (unknown)
+[  981.5s][stderr]     @     0x7f27bda5cd70  (unknown)  (unknown)
+[  981.5s][stderr] https://symbolize.stripped_domain/r/?trace=78034e7a672e,https://symbolize.stripped_domain/r/?trace=77fef6db47e4,79eab459e72e,78034e74bd6f7f27bdab772e,79e65edb47e4,&map=7f236adb47e4,79eab4543d6f 
+[  981.5s][stderr] 7f27bda5cd6f&map=&map= 
+[  981.5s][stderr]     @     0x78f906db47e5       1904  (unknown)
+[  981.5s][stderr]     @     0x7878acedbd70  (unknown)  (unknown)
+[  981.5s][stderr] https://symbolize.stripped_domain/r/?trace=7878acf3672e,787456db47e4,7878acedbd6f&map= 
+[  981.5s][stderr]     @     0x7d21b5bbfd70  (unknown)  (unknown)
+[  981.5s][stderr] E1226 05:42:43.838011     194 coredump_hook.cc:247] RAW: Remote crash gathering disabled for SIGTERM.
+[  981.5s][stderr] E1226 05:42:43.838013     193 coredump_hook.cc:247] RAW: Remote crash gathering disabled for SIGTERM.
+[  981.5s][stderr] https://symbolize.stripped_domain/r/?trace=E1226 05:42:43.838034     191 coredump_hook.cc:247] RAW: Remote crash gathering disabled for SIGTERM.
+[  981.5s][stderr] 7d21b5c1a72e,E1226 05:42:43.838011     192 coredump_hook.cc:247] RAW: Remote crash gathering disabled for SIGTERM.
+[  981.5s][stderr]     @     0x78fd5fab4d70  (unknown)  (unknown)
+[  981.5s][stderr] 7d1d62db47e4,7d21b5bbfd6fhttps://symbolize.stripped_domain/r/?trace=&map= 
+[  981.5s][stderr] 78fd5fb0f72e,78f906db47e4,78fd5fab4d6f&map= 
+[  981.5s][stderr] E1226 05:42:43.838067     196 coredump_hook.cc:247] RAW: Remote crash gathering disabled for SIGTERM.
+[  981.5s][stderr] E1226 05:42:43.838078     195 coredump_hook.cc:247] RAW: Remote crash gathering disabled for SIGTERM.
+[  981.5s][stderr] PC: @     0x7f27bdab772e  (unknown)  (unknown)
+[  981.5s][stderr] PC: @     0x78034e7a672e  (unknown)  (unknown)
+[  981.5s][stderr] PC: @     0x79eab459e72e  (unknown)  (unknown)
+[  981.5s][stderr] PC: @     0x7878acf3672e  (unknown)  (unknown)
+[  981.5s][stderr] PC: @     0x7d21b5c1a72e  (unknown)  (unknown)
+[  981.5s][stderr] PC: @     0x78fd5fb0f72e  (unknown)  (unknown)
+[  981.5s][stderr]     @     0x79e65edb47e5       1904  (unknown)
+[  981.5s][stderr]     @     0x77fef6db47e5       1904  (unknown)
+[  981.5s][stderr]     @     0x7f236adb47e5       1904  (unknown)
+[  981.5s][stderr]     @     0x787456db47e5       1904  (unknown)
+[  981.5s][stderr]     @     0x7d1d62db47e5       1904  (unknown)
+[  981.5s][stderr]     @     0x78034e74bd70  (unknown)  (unknown)
+[  981.5s][stderr] https://symbolize.stripped_domain/r/?trace=    @     0x79eab4543d70  (unknown)  (unknown)
+[  981.5s][stderr]     @     0x7f27bda5cd70  (unknown)  (unknown)
+[  981.5s][stderr] https://symbolize.stripped_domain/r/?trace=78034e7a672e,https://symbolize.stripped_domain/r/?trace=77fef6db47e4,79eab459e72e,78034e74bd6f7f27bdab772e,79e65edb47e4,&map=7f236adb47e4,79eab4543d6f 
+[  981.5s][stderr] 7f27bda5cd6f&map=&map= 
+[  981.5s][stderr]     @     0x78f906db47e5       1904  (unknown)
+[  981.5s][stderr]     @     0x7878acedbd70  (unknown)  (unknown)
+[  981.5s][stderr] https://symbolize.stripped_domain/r/?trace=7878acf3672e,787456db47e4,7878acedbd6f&map= 
+[  981.5s][stderr]     @     0x7d21b5bbfd70  (unknown)  (unknown)
+[  981.5s][stderr] E1226 05:42:43.838011     194 coredump_hook.cc:247] RAW: Remote crash gathering disabled for SIGTERM.
+[  981.5s][stderr] E1226 05:42:43.838013     193 coredump_hook.cc:247] RAW: Remote crash gathering disabled for SIGTERM.
+[  981.5s][stderr] https://symbolize.stripped_domain/r/?trace=E1226 05:42:43.838034     191 coredump_hook.cc:247] RAW: Remote crash gathering disabled for SIGTERM.
+[  981.5s][stderr] 7d21b5c1a72e,E1226 05:42:43.838011     192 coredump_hook.cc:247] RAW: Remote crash gathering disabled for SIGTERM.
+[  981.5s][stderr]     @     0x78fd5fab4d70  (unknown)  (unknown)
+[  981.5s][stderr] 7d1d62db47e4,7d21b5bbfd6fhttps://symbolize.stripped_domain/r/?trace=&map= 
+[  981.5s][stderr] 78fd5fb0f72e,78f906db47e4,78fd5fab4d6f&map= 
+[  981.5s][stderr] E1226 05:42:43.838067     196 coredump_hook.cc:247] RAW: Remote crash gathering disabled for SIGTERM.
+[  981.5s][stderr] E1226 05:42:43.838078     195 coredump_hook.cc:247] RAW: Remote crash gathering disabled for SIGTERM.
+[  981.5s][stderr] E1226 05:42:48.130011     194 process_state.cc:808] RAW: Raising signal 15 with default behavior
+[  981.6s][stderr] E1226 05:42:48.130011     194 process_state.cc:808] RAW: Raising signal 15 with default behavior
+[  981.7s][stderr] E1226 05:42:48.130011     194 process_state.cc:808] RAW: Raising signal 15 with default behavior
+[  983.0s][stderr] E1226 05:42:49.654391     193 process_state.cc:808] RAW: Raising signal 15 with default behavior
+[  983.2s][stderr] E1226 05:42:49.654391     193 process_state.cc:808] RAW: Raising signal 15 with default behavior
+[  983.2s][stderr] E1226 05:42:49.654391     193 process_state.cc:808] RAW: Raising signal 15 with default behavior
+[  983.6s][stderr] E1226 05:42:50.334854     191 process_state.cc:808] RAW: Raising signal 15 with default behavior
+[  983.9s][stderr] E1226 05:42:50.334854     191 process_state.cc:808] RAW: Raising signal 15 with default behavior
+[  983.9s][stderr] E1226 05:42:50.334854     191 process_state.cc:808] RAW: Raising signal 15 with default behavior
+[  983.9s][stderr] E1226 05:42:50.544360     195 process_state.cc:808] RAW: Raising signal 15 with default behavior
+[  984.1s][stderr] E1226 05:42:50.544360     195 process_state.cc:808] RAW: Raising signal 15 with default behavior
+[  984.1s][stderr] E1226 05:42:50.544360     195 process_state.cc:808] RAW: Raising signal 15 with default behavior
+[  984.2s][stderr] E1226 05:42:50.867086     192 process_state.cc:808] RAW: Raising signal 15 with default behavior
+[  984.4s][stderr] E1226 05:42:51.049721     196 process_state.cc:808] RAW: Raising signal 15 with default behavior
+[  984.4s][stderr] E1226 05:42:50.867086     192 process_state.cc:808] RAW: Raising signal 15 with default behavior
+[  984.4s][stderr] E1226 05:42:51.049721     196 process_state.cc:808] RAW: Raising signal 15 with default behavior
+[  984.4s][stderr] E1226 05:42:50.867086     192 process_state.cc:808] RAW: Raising signal 15 with default behavior
+[  984.4s][stderr] E1226 05:42:51.049721     196 process_state.cc:808] RAW: Raising signal 15 with default behavior
+[ 1006.3s][stderr] Traceback (most recent call last):
+[ 1006.3s][stderr]   File "<string>", line 1, in <module>
+[ 1006.3s][stderr]   File "/usr/local/lib/python3.12/site-packages/papermill/execute.py", line 131, in execute_notebook
+[ 1006.4s][stderr]     raise_for_execution_errors(nb, output_path)
+[ 1006.4s][stderr]   File "/usr/local/lib/python3.12/site-packages/papermill/execute.py", line 251, in raise_for_execution_errors
+[ 1006.4s][stderr]     raise error
+[ 1006.4s][stderr] papermill.exceptions.PapermillExecutionError: 
+[ 1006.4s][stderr] ---------------------------------------------------------------------------
+[ 1006.4s][stderr] Exception encountered at "In [4]":
+[ 1006.4s][stderr] ---------------------------------------------------------------------------
+[ 1006.4s][stderr] BrokenProcessPool                         Traceback (most recent call last)
+[ 1006.4s][stderr] Cell In[4], line 21
+[ 1006.4s][stderr]      17 
+[ 1006.4s][stderr]      18 # Launch 8 PJRT TPU workers via torch_xla.launch (PyTorch/XLA 2.8+) with xmp.spawn fallback
+[ 1006.4s][stderr]      19 if hasattr(torch_xla, "launch"):
+[ 1006.4s][stderr]      20     print("Launching workers with torch_xla.launch ...", flush=True)
+[ 1006.4s][stderr] ---> 21     torch_xla.launch(catdog_tpu_worker.tpu_worker, args=(str(CFG_PATH.resolve()),))
+[ 1006.4s][stderr]      22 else:
+[ 1006.4s][stderr]      23     print("Launching workers with xmp.spawn ...", flush=True)
+[ 1006.4s][stderr]      24     xmp.spawn(catdog_tpu_worker.tpu_worker, args=(str(CFG_PATH.resolve()),), nprocs=None)
+[ 1006.4s][stderr] File /usr/local/lib/python3.12/site-packages/torch_xla/torch_xla.py:266, in launch(fn, args, start_method, debug_single_process)
+[ 1006.4s][stderr]     264   fn(xu.getenv_as(xenv.LOCAL_RANK, int), *args)
+[ 1006.4s][stderr]     265 else:
+[ 1006.4s][stderr] --> 266   xmp.spawn(fn, args=args, nprocs=nprocs, start_method=start_method)
+[ 1006.4s][stderr] File /usr/local/lib/python3.12/site-packages/torch_xla/distributed/xla_multiprocessing.py:43, in spawn(fn, args, nprocs, join, daemon, start_method)
+[ 1006.4s][stderr]      10 def spawn(fn,
+[ 1006.4s][stderr]      11           args=(),
+[ 1006.4s][stderr]      12           nprocs=None,
+[ 1006.4s][stderr]      13           join=True,
+[ 1006.4s][stderr]      14           daemon=False,
+[ 1006.4s][stderr]      15           start_method='spawn'):
+[ 1006.4s][stderr]      16   """Enables multi processing based replication.
+[ 1006.4s][stderr]      17 
+[ 1006.4s][stderr]      18   Args:
+[ 1006.4s][stderr]    (...)     41     return None.
+[ 1006.4s][stderr]      42   """
+[ 1006.4s][stderr] ---> 43   return pjrt.spawn(fn, nprocs, start_method, args)
+[ 1006.4s][stderr] File /usr/local/lib/python3.12/site-packages/torch_xla/_internal/pjrt.py:213, in spawn(fn, nprocs, start_method, args)
+[ 1006.4s][stderr]     208 elif nprocs is not None:
+[ 1006.4s][stderr]     209   raise ValueError(
+[ 1006.4s][stderr]     210       'Unsupported nprocs (%d). Please use nprocs=1 or None (default). If None, spawn will use all available devices. Use the environment variable X_NUM_DEVICES (where X is CPU, GPU, TPU, NEURONCORE, etc) to limit the number of devices used.'
+[ 1006.4s][stderr]     211       % nprocs)
+[ 1006.4s][stderr] --> 213 run_multiprocess(spawn_fn, start_method=start_method)
+[ 1006.4s][stderr] File /usr/local/lib/python3.12/site-packages/torch_xla/_internal/pjrt.py:169, in run_multiprocess(fn, start_method, *args, **kwargs)
+[ 1006.4s][stderr]     163   mp_fn = functools.partial(
+[ 1006.4s][stderr]     164       _run_thread_per_device,
+[ 1006.4s][stderr]     165       local_world_size=num_processes,
+[ 1006.4s][stderr]     166       fn=functools.partial(fn, *args, **kwargs),
+[ 1006.4s][stderr]     167       initializer_fn=initialize_multiprocess)
+[ 1006.4s][stderr]     168   process_results = executor.map(mp_fn, range(num_processes))
+[ 1006.4s][stderr] --> 169   replica_results = list(
+[ 1006.4s][stderr]     170       itertools.chain.from_iterable(
+[ 1006.4s][stderr]     171           result.items() for result in process_results))
+[ 1006.4s][stderr]     173 return _merge_replica_results(replica_results)
+[ 1006.4s][stderr] File /usr/local/lib/python3.12/site-packages/torch_xla/_internal/pjrt.py:171, in <genexpr>(.0)
+[ 1006.4s][stderr]     163   mp_fn = functools.partial(
+[ 1006.4s][stderr]     164       _run_thread_per_device,
+[ 1006.4s][stderr]     165       local_world_size=num_processes,
+[ 1006.4s][stderr]     166       fn=functools.partial(fn, *args, **kwargs),
+[ 1006.4s][stderr]     167       initializer_fn=initialize_multiprocess)
+[ 1006.4s][stderr]     168   process_results = executor.map(mp_fn, range(num_processes))
+[ 1006.4s][stderr]     169   replica_results = list(
+[ 1006.4s][stderr]     170       itertools.chain.from_iterable(
+[ 1006.4s][stderr] --> 171           result.items() for result in process_results))
+[ 1006.4s][stderr]     173 return _merge_replica_results(replica_results)
+[ 1006.4s][stderr] File /usr/local/lib/python3.12/concurrent/futures/process.py:636, in _chain_from_iterable_of_lists(iterable)
+[ 1006.4s][stderr]     630 def _chain_from_iterable_of_lists(iterable):
+[ 1006.4s][stderr]     631     """
+[ 1006.4s][stderr]     632     Specialized implementation of itertools.chain.from_iterable.
+[ 1006.4s][stderr]     633     Each item in *iterable* should be a list.  This function is
+[ 1006.4s][stderr]     634     careful not to keep references to yielded objects.
+[ 1006.4s][stderr]     635     """
+[ 1006.4s][stderr] --> 636     for element in iterable:
+[ 1006.4s][stderr]     637         element.reverse()
+[ 1006.4s][stderr]     638         while element:
+[ 1006.4s][stderr] File /usr/local/lib/python3.12/concurrent/futures/_base.py:619, in Executor.map.<locals>.result_iterator()
+[ 1006.4s][stderr]     616 while fs:
+[ 1006.4s][stderr]     617     # Careful not to keep a reference to the popped future
+[ 1006.4s][stderr]     618     if timeout is None:
+[ 1006.4s][stderr] --> 619         yield _result_or_cancel(fs.pop())
+[ 1006.4s][stderr]     620     else:
+[ 1006.4s][stderr]     621         yield _result_or_cancel(fs.pop(), end_time - time.monotonic())
+[ 1006.4s][stderr] File /usr/local/lib/python3.12/concurrent/futures/_base.py:317, in _result_or_cancel(***failed resolving arguments***)
+[ 1006.4s][stderr]     315 try:
+[ 1006.4s][stderr]     316     try:
+[ 1006.4s][stderr] --> 317         return fut.result(timeout)
+[ 1006.4s][stderr]     318     finally:
+[ 1006.4s][stderr]     319         fut.cancel()
+[ 1006.4s][stderr] File /usr/local/lib/python3.12/concurrent/futures/_base.py:456, in Future.result(self, timeout)
+[ 1006.4s][stderr]     454     raise CancelledError()
+[ 1006.4s][stderr]     455 elif self._state == FINISHED:
+[ 1006.4s][stderr] --> 456     return self.__get_result()
+[ 1006.4s][stderr]     457 else:
+[ 1006.4s][stderr]     458     raise TimeoutError()
+[ 1006.4s][stderr] File /usr/local/lib/python3.12/concurrent/futures/_base.py:401, in Future.__get_result(self)
+[ 1006.4s][stderr]     399 if self._exception:
+[ 1006.4s][stderr]     400     try:
+[ 1006.4s][stderr] --> 401         raise self._exception
+[ 1006.4s][stderr]     402     finally:
+[ 1006.4s][stderr]     403         # Break a reference cycle with the exception in self._exception
+[ 1006.4s][stderr]     404         self = None
+[ 1006.4s][stderr] BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.
+[ 1019.3s][stderr] [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[ 1019.4s][stderr] [NbConvertApp] Writing 168317 bytes to __notebook__.ipynb
+[ 1021.8s][stderr] [NbConvertApp] Converting notebook __notebook__.ipynb to html
+[ 1023.5s][stderr] [NbConvertApp] Writing 602279 bytes to __results__.html

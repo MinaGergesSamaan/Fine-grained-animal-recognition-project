@@ -1,0 +1,446 @@
+Kernel:       minaboktor/05-catdog-seg-tpu (v5 COMPLETE)
+Stage:        Stage 3 - Part E: Cat/Dog Breed Recognition (Segmentation Input - TPU)
+Architecture: eva02_large_patch14_448 + vit_large_patch14_reg4_dinov2 (3-fold, LP-FT, TPU v5e-8)
+Runtime:      143.8 min (2h 23m)
+Hardware:     Kaggle TPU v5e-8 (v5litepod-8, PyTorch/XLA 2.8.0)
+Summary:      Full 3-fold EVA02-L (98.24% OOF / 98.45% val) + 3-fold DINOv2-L (97.52% OOF / 98.63% val) completed with zero errors; ensemble 98.63% species-restricted (cat 98.55%, dog 98.66%); compiles flat at 44/67 across folds, flat host RSS.
+================================================================================
+
+[   11.9s][stderr] [IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+[   17.6s][stdout] [33mWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.[0m
+[   17.7s][stdout] Initial TPU/XLA env: {'PJRT_DEVICE': 'TPU', 'TPU_ACCELERATOR_TYPE': 'v5litepod-8', 'TPU_CHIPS_PER_HOST_BOUNDS': '2,4,1', 'TPU_HOST_BOUNDS': '1,1,1', 'TPU_PROCESS_ADDRESSES': 'local', 'TPU_RUNTIME_METRICS_PORTS': '8431,8432,8433,8434,8435,8436,8437,8438', 'TPU_SKIP_MDS_QUERY': '1', 'TPU_WORKER_HOSTNAMES': 'localhost', 'TPU_WORKER_ID': '0', 'XRT_TPU_CONFIG': 'localservice;0;localhost:51011'}
+[   17.7s][stdout] Popping conflicting env var TPU_PROCESS_ADDRESSES='local'
+[   17.7s][stdout] Popping conflicting env var XRT_TPU_CONFIG='localservice;0;localhost:51011'
+[   48.9s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/experimental/gru.py:113: SyntaxWarning: invalid escape sequence '\_'
+[   48.9s][stderr]   * **h_n**: tensor of shape :math:`(D * \text{num\_layers}, H_{out})` or
+[   48.9s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/experimental/gru.py:113: SyntaxWarning: invalid escape sequence '\_'
+[   48.9s][stderr]   * **h_n**: tensor of shape :math:`(D * \text{num\_layers}, H_{out})` or
+[   50.5s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[   50.5s][stderr]   warnings.warn(
+[   50.5s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[   50.5s][stderr]   warnings.warn(
+[   52.7s][stdout] Data root: /kaggle/input/datasets/minaboktor/cvdatasetfall26 | torch: 2.8.0+cpu | timm: 1.0.32 | batch=2x2x8cores | ASAM_EVERY=0 | NUM_WORKERS=0
+[   56.5s][stdout] Saved: /kaggle/working/tpu_run_config.json
+[   56.5s][stdout] 30 breeds (9 cat, 21 dog) | train 4669 (3-fold) | held-out val 1164
+[   56.5s][stdout] Pre-fetching backbone weights on CPU: eva02_large_patch14_448.mim_m38m_ft_in22k_in1k ...
+[   60.1s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[   60.1s][stderr] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[   60.1s][stderr] WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[   60.1s][stderr] WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[   78.4s][stdout] Pre-fetching backbone weights on CPU: vit_large_patch14_reg4_dinov2.lvd142m ...
+[   95.9s][stdout] All pretrained backbones cached locally.
+[   99.8s][stdout] Verified HF_HUB_OFFLINE=1 local cache reload; keeping offline mode for spawned workers.
+[   99.8s][stdout] Wrote worker module: /kaggle/working/catdog_tpu_worker.py (1315 lines)
+[   99.8s][stdout] Pre-launch TPU/XLA env: {'PJRT_DEVICE': 'TPU', 'PJRT_DYNAMIC_PLUGINS': '1', 'TPU_ACCELERATOR_TYPE': 'v5litepod-8', 'TPU_CHIPS_PER_HOST_BOUNDS': '2,4,1', 'TPU_HOST_BOUNDS': '1,1,1', 'TPU_LIBRARY_PATH': '/usr/local/lib/python3.12/site-packages/libtpu/libtpu.so', 'TPU_ML_PLATFORM': 'PyTorch/XLA', 'TPU_ML_PLATFORM_VERSION': '2.8.0', 'TPU_RUNTIME_METRICS_PORTS': '8431,8432,8433,8434,8435,8436,8437,8438', 'TPU_SKIP_MDS_QUERY': '1', 'TPU_WORKER_HOSTNAMES': 'localhost', 'TPU_WORKER_ID': '0', 'XLA_FLAGS': ' --xla_cpu_enable_fast_math=false --xla_gpu_force_compilation_parallelism=8'}
+[   99.8s][stdout] Launching workers with torch_xla.launch ...
+[  102.6s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  102.6s][stderr]   warnings.warn(
+[  102.6s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  102.6s][stderr]   warnings.warn(
+[  102.6s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  102.6s][stderr]   warnings.warn(
+[  102.6s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  102.6s][stderr]   warnings.warn(
+[  102.6s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  102.6s][stderr]   warnings.warn(
+[  102.7s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  102.7s][stderr]   warnings.warn(
+[  102.7s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  102.7s][stderr]   warnings.warn(
+[  102.7s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  102.7s][stderr]   warnings.warn(
+[  102.8s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  102.8s][stderr]   warnings.warn(
+[  102.8s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  102.8s][stderr]   warnings.warn(
+[  102.8s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  102.8s][stderr]   warnings.warn(
+[  102.8s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  102.8s][stderr]   warnings.warn(
+[  102.8s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  102.8s][stderr]   warnings.warn(
+[  102.8s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  102.8s][stderr]   warnings.warn(
+[  102.8s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  102.8s][stderr]   warnings.warn(
+[  102.8s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  102.8s][stderr]   warnings.warn(
+[  102.8s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  102.8s][stderr]   warnings.warn(
+[  102.8s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  102.8s][stderr]   warnings.warn(
+[  102.8s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  102.8s][stderr]   warnings.warn(
+[  102.8s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  102.8s][stderr]   warnings.warn(
+[  102.8s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  102.8s][stderr]   warnings.warn(
+[  102.8s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  102.8s][stderr]   warnings.warn(
+[  102.8s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  102.8s][stderr]   warnings.warn(
+[  102.8s][stderr] /usr/local/lib/python3.12/site-packages/torch_xla/__init__.py:258: UserWarning: `tensorflow` can conflict with `torch-xla`. Prefer `tensorflow-cpu` when using PyTorch/XLA. To silence this warning, `pip uninstall -y tensorflow && pip install tensorflow-cpu`. If you are in a notebook environment such as Colab or Kaggle, restart your notebook runtime afterwards.
+[  102.8s][stderr]   warnings.warn(
+[  120.5s][stdout] PJRT all_reduce probe sum=8.0 (expected 8.0)
+[  120.5s][stdout] TPU worker active | world_size=8 | device=xla:0 | torch=2.8.0+cpu | timm=1.0.32
+[  120.5s][stdout] === Mode: seg ===
+[  120.7s][stdout] PJRT all_reduce probe sum=8.0 (expected 8.0)
+[  120.7s][stdout] TPU worker active | world_size=8 | device=xla:0 | torch=2.8.0+cpu | timm=1.0.32
+[  120.7s][stdout] === Mode: seg ===
+[  162.5s][stdout] [seg:eva02_large:f0] LP ep1 step 1/97 | 37.56s | xla_compiles=6
+[  162.7s][stdout] [seg:eva02_large:f0] LP ep1 step 1/97 | 37.56s | xla_compiles=6
+[  175.9s][stdout] [seg:eva02_large:f0] LP ep1 step 2/97 | 13.40s | xla_compiles=7
+[  176.1s][stdout] [seg:eva02_large:f0] LP ep1 step 3/97 | 0.17s | xla_compiles=7
+[  176.1s][stdout] [seg:eva02_large:f0] LP ep1 step 2/97 | 13.40s | xla_compiles=7
+[  176.1s][stdout] [seg:eva02_large:f0] LP ep1 step 3/97 | 0.17s | xla_compiles=7
+[  194.6s][stdout] [seg:eva02_large:f0] LP ep1 step 25/97 | 1.91s | xla_compiles=8
+[  194.8s][stdout] [seg:eva02_large:f0] LP ep1 step 25/97 | 1.91s | xla_compiles=8
+[  211.8s][stdout] [seg:eva02_large:f0] LP ep1 step 50/97 | 0.21s | xla_compiles=8
+[  212.0s][stdout] [seg:eva02_large:f0] LP ep1 step 50/97 | 0.21s | xla_compiles=8
+[  228.6s][stdout] [seg:eva02_large:f0] LP ep1 step 75/97 | 0.19s | xla_compiles=8
+[  228.8s][stdout] [seg:eva02_large:f0] LP ep1 step 75/97 | 0.19s | xla_compiles=8
+[  242.7s][stdout] [seg:eva02_large:f0] LP ep1 step 97/97 | 0.20s | xla_compiles=8
+[  242.9s][stdout] [seg:eva02_large:f0] LP ep1 step 97/97 | 0.20s | xla_compiles=8
+[  290.5s][stdout] [seg:eva02_large:f0] LP 1/2 | tr loss 1.3701 | oof acc 0.9750 | 166s | rss=8675MB | compiles=10
+[  290.7s][stdout] [seg:eva02_large:f0] LP 1/2 | tr loss 1.3701 | oof acc 0.9750 | 166s | rss=8675MB | compiles=10
+[  326.4s][stdout] [seg:eva02_large:f0] LP 2/2 | tr loss 0.5996 | oof acc 0.9782 | 36s | rss=8707MB | compiles=10
+[  326.6s][stdout] [seg:eva02_large:f0] LP 2/2 | tr loss 0.5996 | oof acc 0.9782 | 36s | rss=8707MB | compiles=10
+[  448.0s][stdout] [seg:eva02_large:f0] FT ep1 step 1/97 | 117.67s | xla_compiles=16
+[  448.2s][stdout] [seg:eva02_large:f0] FT ep1 step 1/97 | 117.67s | xla_compiles=16
+[  538.2s][stdout] [seg:eva02_large:f0] FT ep1 step 2/97 | 90.22s | xla_compiles=18
+[  538.4s][stdout] [seg:eva02_large:f0] FT ep1 step 2/97 | 90.22s | xla_compiles=18
+[  541.1s][stdout] [seg:eva02_large:f0] FT ep1 step 3/97 | 2.88s | xla_compiles=18
+[  541.3s][stdout] [seg:eva02_large:f0] FT ep1 step 3/97 | 2.88s | xla_compiles=18
+[  577.1s][stdout] [seg:eva02_large:f0] FT ep1 step 25/97 | 3.44s | xla_compiles=18
+[  577.3s][stdout] [seg:eva02_large:f0] FT ep1 step 25/97 | 3.44s | xla_compiles=18
+[  607.0s][stdout] [seg:eva02_large:f0] FT ep1 step 50/97 | 0.97s | xla_compiles=18
+[  607.2s][stdout] [seg:eva02_large:f0] FT ep1 step 50/97 | 0.97s | xla_compiles=18
+[  632.0s][stdout] [seg:eva02_large:f0] FT ep1 step 75/97 | 0.94s | xla_compiles=18
+[  632.2s][stdout] [seg:eva02_large:f0] FT ep1 step 75/97 | 0.94s | xla_compiles=18
+[  652.9s][stdout] [seg:eva02_large:f0] FT ep1 step 97/97 | 0.94s | xla_compiles=18
+[  653.1s][stdout] [seg:eva02_large:f0] FT ep1 step 97/97 | 0.94s | xla_compiles=18
+[  675.2s][stdout] [seg:eva02_large:f0] FT 01/10 | tr loss 0.6493 | oof loss 0.0843 acc 0.9814 | 345s | rss=17775MB | compiles=40
+[  675.4s][stdout] [seg:eva02_large:f0] FT 01/10 | tr loss 0.6493 | oof loss 0.0843 acc 0.9814 | 345s | rss=17775MB | compiles=40
+[  788.1s][stdout] [seg:eva02_large:f0] FT 02/10 | tr loss 0.7657 | oof loss 0.0885 acc 0.9788 | 112s | rss=17720MB | compiles=40
+[  788.3s][stdout] [seg:eva02_large:f0] FT 02/10 | tr loss 0.7657 | oof loss 0.0885 acc 0.9788 | 112s | rss=17720MB | compiles=40
+[ 1107.4s][stdout] [seg:eva02_large:f0] FT 03/10 | tr loss 0.6143 | oof loss 0.0930 acc 0.9807 | 319s | rss=23778MB | compiles=44
+[ 1107.6s][stdout] [seg:eva02_large:f0] FT 03/10 | tr loss 0.6143 | oof loss 0.0930 acc 0.9807 | 319s | rss=23778MB | compiles=44
+[ 1238.9s][stdout] [seg:eva02_large:f0] FT 04/10 | tr loss 0.6825 | oof loss 0.0901 acc 0.9839 | 131s | rss=23788MB | compiles=44
+[ 1239.1s][stdout] [seg:eva02_large:f0] FT 04/10 | tr loss 0.6825 | oof loss 0.0901 acc 0.9839 | 131s | rss=23788MB | compiles=44
+[ 1354.7s][stdout] [seg:eva02_large:f0] FT 05/10 | tr loss 0.5212 | oof loss 0.0916 acc 0.9827 | 115s | rss=23689MB | compiles=44
+[ 1354.9s][stdout] [seg:eva02_large:f0] FT 05/10 | tr loss 0.5212 | oof loss 0.0916 acc 0.9827 | 115s | rss=23689MB | compiles=44
+[ 1469.6s][stdout] [seg:eva02_large:f0] FT 06/10 | tr loss 0.6258 | oof loss 0.0953 acc 0.9852 | 115s | rss=23682MB | compiles=44
+[ 1469.8s][stdout] [seg:eva02_large:f0] FT 06/10 | tr loss 0.6258 | oof loss 0.0953 acc 0.9852 | 115s | rss=23682MB | compiles=44
+[ 1585.2s][stdout] [seg:eva02_large:f0] FT 07/10 | tr loss 0.5608 | oof loss 0.0966 acc 0.9846 | 115s | rss=23696MB | compiles=44
+[ 1585.4s][stdout] [seg:eva02_large:f0] FT 07/10 | tr loss 0.5608 | oof loss 0.0966 acc 0.9846 | 115s | rss=23696MB | compiles=44
+[ 1696.0s][stdout] [seg:eva02_large:f0] FT 08/10 | tr loss 0.4774 | oof loss 0.1000 acc 0.9820 | 110s | rss=23013MB | compiles=44
+[ 1696.2s][stdout] [seg:eva02_large:f0] FT 08/10 | tr loss 0.4774 | oof loss 0.1000 acc 0.9820 | 110s | rss=23013MB | compiles=44
+[ 1807.9s][stdout] [seg:eva02_large:f0] FT 09/10 | tr loss 0.5492 | oof loss 0.1013 acc 0.9820 | 112s | rss=22996MB | compiles=44
+[ 1808.1s][stdout] [seg:eva02_large:f0] FT 09/10 | tr loss 0.5492 | oof loss 0.1013 acc 0.9820 | 112s | rss=22996MB | compiles=44
+[ 1918.7s][stdout] [seg:eva02_large:f0] FT 10/10 | tr loss 0.5639 | oof loss 0.1018 acc 0.9820 | 110s | rss=22993MB | compiles=44
+[ 1918.9s][stdout] [seg:eva02_large:f0] FT 10/10 | tr loss 0.5639 | oof loss 0.1018 acc 0.9820 | 110s | rss=22993MB | compiles=44
+[ 2069.2s][stdout] [seg:eva02_large:f0] soup=1 | 6-view OOF 0.9852 | held-out val 0.9811
+[ 2069.4s][stdout] [seg:eva02_large:f0] soup=1 | 6-view OOF 0.9852 | held-out val 0.9811
+[ 2075.0s][stdout] [seg:eva02_large:f1] LP ep1 step 1/97 | 1.01s | xla_compiles=44
+[ 2075.2s][stdout] [seg:eva02_large:f1] LP ep1 step 1/97 | 1.01s | xla_compiles=44
+[ 2075.3s][stdout] [seg:eva02_large:f1] LP ep1 step 2/97 | 0.35s | xla_compiles=44
+[ 2075.6s][stdout] [seg:eva02_large:f1] LP ep1 step 2/97 | 0.35s | xla_compiles=44
+[ 2075.6s][stdout] [seg:eva02_large:f1] LP ep1 step 3/97 | 0.22s | xla_compiles=44
+[ 2075.8s][stdout] [seg:eva02_large:f1] LP ep1 step 3/97 | 0.22s | xla_compiles=44
+[ 2080.8s][stdout] [seg:eva02_large:f1] LP ep1 step 25/97 | 0.25s | xla_compiles=44
+[ 2081.0s][stdout] [seg:eva02_large:f1] LP ep1 step 25/97 | 0.25s | xla_compiles=44
+[ 2086.6s][stdout] [seg:eva02_large:f1] LP ep1 step 50/97 | 0.23s | xla_compiles=44
+[ 2086.8s][stdout] [seg:eva02_large:f1] LP ep1 step 50/97 | 0.23s | xla_compiles=44
+[ 2092.4s][stdout] [seg:eva02_large:f1] LP ep1 step 75/97 | 0.22s | xla_compiles=44
+[ 2092.6s][stdout] [seg:eva02_large:f1] LP ep1 step 75/97 | 0.22s | xla_compiles=44
+[ 2097.1s][stdout] [seg:eva02_large:f1] LP ep1 step 97/97 | 0.22s | xla_compiles=44
+[ 2097.3s][stdout] [seg:eva02_large:f1] LP ep1 step 97/97 | 0.22s | xla_compiles=44
+[ 2112.9s][stdout] [seg:eva02_large:f1] LP 1/2 | tr loss 1.3984 | oof acc 0.9544 | 39s | rss=22951MB | compiles=44
+[ 2113.2s][stdout] [seg:eva02_large:f1] LP 1/2 | tr loss 1.3984 | oof acc 0.9544 | 39s | rss=22951MB | compiles=44
+[ 2151.1s][stdout] [seg:eva02_large:f1] LP 2/2 | tr loss 0.6244 | oof acc 0.9730 | 38s | rss=22955MB | compiles=44
+[ 2151.3s][stdout] [seg:eva02_large:f1] LP 2/2 | tr loss 0.6244 | oof acc 0.9730 | 38s | rss=22955MB | compiles=44
+[ 2153.3s][stdout] [seg:eva02_large:f1] FT ep1 step 1/97 | 1.78s | xla_compiles=44
+[ 2153.5s][stdout] [seg:eva02_large:f1] FT ep1 step 1/97 | 1.78s | xla_compiles=44
+[ 2154.2s][stdout] [seg:eva02_large:f1] FT ep1 step 2/97 | 0.90s | xla_compiles=44
+[ 2154.4s][stdout] [seg:eva02_large:f1] FT ep1 step 2/97 | 0.90s | xla_compiles=44
+[ 2155.1s][stdout] [seg:eva02_large:f1] FT ep1 step 3/97 | 0.91s | xla_compiles=44
+[ 2155.3s][stdout] [seg:eva02_large:f1] FT ep1 step 3/97 | 0.91s | xla_compiles=44
+[ 2185.8s][stdout] [seg:eva02_large:f1] FT ep1 step 25/97 | 0.91s | xla_compiles=44
+[ 2186.0s][stdout] [seg:eva02_large:f1] FT ep1 step 25/97 | 0.91s | xla_compiles=44
+[ 2213.0s][stdout] [seg:eva02_large:f1] FT ep1 step 50/97 | 0.96s | xla_compiles=44
+[ 2213.2s][stdout] [seg:eva02_large:f1] FT ep1 step 50/97 | 0.96s | xla_compiles=44
+[ 2240.6s][stdout] [seg:eva02_large:f1] FT ep1 step 75/97 | 0.94s | xla_compiles=44
+[ 2240.8s][stdout] [seg:eva02_large:f1] FT ep1 step 75/97 | 0.94s | xla_compiles=44
+[ 2262.2s][stdout] [seg:eva02_large:f1] FT ep1 step 97/97 | 0.99s | xla_compiles=44
+[ 2262.4s][stdout] [seg:eva02_large:f1] FT ep1 step 97/97 | 0.99s | xla_compiles=44
+[ 2282.2s][stdout] [seg:eva02_large:f1] FT 01/10 | tr loss 0.6252 | oof loss 0.1112 acc 0.9749 | 131s | rss=23595MB | compiles=44
+[ 2282.4s][stdout] [seg:eva02_large:f1] FT 01/10 | tr loss 0.6252 | oof loss 0.1112 acc 0.9749 | 131s | rss=23595MB | compiles=44
+[ 2399.4s][stdout] [seg:eva02_large:f1] FT 02/10 | tr loss 0.6606 | oof loss 0.1042 acc 0.9756 | 117s | rss=23593MB | compiles=44
+[ 2399.6s][stdout] [seg:eva02_large:f1] FT 02/10 | tr loss 0.6606 | oof loss 0.1042 acc 0.9756 | 117s | rss=23593MB | compiles=44
+[ 2537.5s][stdout] [seg:eva02_large:f1] FT 03/10 | tr loss 0.6306 | oof loss 0.1038 acc 0.9801 | 138s | rss=23568MB | compiles=44
+[ 2537.7s][stdout] [seg:eva02_large:f1] FT 03/10 | tr loss 0.6306 | oof loss 0.1038 acc 0.9801 | 138s | rss=23568MB | compiles=44
+[ 2672.7s][stdout] [seg:eva02_large:f1] FT 04/10 | tr loss 0.6577 | oof loss 0.1046 acc 0.9788 | 135s | rss=23526MB | compiles=44
+[ 2672.9s][stdout] [seg:eva02_large:f1] FT 04/10 | tr loss 0.6577 | oof loss 0.1046 acc 0.9788 | 135s | rss=23526MB | compiles=44
+[ 2788.0s][stdout] [seg:eva02_large:f1] FT 05/10 | tr loss 0.6256 | oof loss 0.1084 acc 0.9801 | 115s | rss=23515MB | compiles=44
+[ 2788.2s][stdout] [seg:eva02_large:f1] FT 05/10 | tr loss 0.6256 | oof loss 0.1084 acc 0.9801 | 115s | rss=23515MB | compiles=44
+[ 2902.0s][stdout] [seg:eva02_large:f1] FT 06/10 | tr loss 0.6464 | oof loss 0.1120 acc 0.9801 | 114s | rss=23509MB | compiles=44
+[ 2902.2s][stdout] [seg:eva02_large:f1] FT 06/10 | tr loss 0.6464 | oof loss 0.1120 acc 0.9801 | 114s | rss=23509MB | compiles=44
+[ 3017.2s][stdout] [seg:eva02_large:f1] FT 07/10 | tr loss 0.5384 | oof loss 0.1104 acc 0.9833 | 115s | rss=23473MB | compiles=44
+[ 3017.4s][stdout] [seg:eva02_large:f1] FT 07/10 | tr loss 0.5384 | oof loss 0.1104 acc 0.9833 | 115s | rss=23473MB | compiles=44
+[ 3133.6s][stdout] [seg:eva02_large:f1] FT 08/10 | tr loss 0.5198 | oof loss 0.1116 acc 0.9820 | 116s | rss=23420MB | compiles=44
+[ 3133.8s][stdout] [seg:eva02_large:f1] FT 08/10 | tr loss 0.5198 | oof loss 0.1116 acc 0.9820 | 116s | rss=23420MB | compiles=44
+[ 3248.4s][stdout] [seg:eva02_large:f1] FT 09/10 | tr loss 0.5213 | oof loss 0.1136 acc 0.9826 | 114s | rss=23459MB | compiles=44
+[ 3248.6s][stdout] [seg:eva02_large:f1] FT 09/10 | tr loss 0.5213 | oof loss 0.1136 acc 0.9826 | 114s | rss=23459MB | compiles=44
+[ 3364.1s][stdout] [seg:eva02_large:f1] FT 10/10 | tr loss 0.5262 | oof loss 0.1149 acc 0.9826 | 115s | rss=23443MB | compiles=44
+[ 3364.3s][stdout] [seg:eva02_large:f1] FT 10/10 | tr loss 0.5262 | oof loss 0.1149 acc 0.9826 | 115s | rss=23443MB | compiles=44
+[ 3492.3s][stdout] [seg:eva02_large:f1] soup=1 | 6-view OOF 0.9846 | held-out val 0.9837
+[ 3492.5s][stdout] [seg:eva02_large:f1] soup=1 | 6-view OOF 0.9846 | held-out val 0.9837
+[ 3498.1s][stdout] [seg:eva02_large:f2] LP ep1 step 1/97 | 1.01s | xla_compiles=44
+[ 3498.3s][stdout] [seg:eva02_large:f2] LP ep1 step 1/97 | 1.01s | xla_compiles=44
+[ 3498.6s][stdout] [seg:eva02_large:f2] LP ep1 step 2/97 | 0.43s | xla_compiles=44
+[ 3498.8s][stdout] [seg:eva02_large:f2] LP ep1 step 2/97 | 0.43s | xla_compiles=44
+[ 3498.8s][stdout] [seg:eva02_large:f2] LP ep1 step 3/97 | 0.23s | xla_compiles=44
+[ 3499.0s][stdout] [seg:eva02_large:f2] LP ep1 step 3/97 | 0.23s | xla_compiles=44
+[ 3504.0s][stdout] [seg:eva02_large:f2] LP ep1 step 25/97 | 0.25s | xla_compiles=44
+[ 3504.2s][stdout] [seg:eva02_large:f2] LP ep1 step 25/97 | 0.25s | xla_compiles=44
+[ 3509.9s][stdout] [seg:eva02_large:f2] LP ep1 step 50/97 | 0.24s | xla_compiles=44
+[ 3510.1s][stdout] [seg:eva02_large:f2] LP ep1 step 50/97 | 0.24s | xla_compiles=44
+[ 3515.6s][stdout] [seg:eva02_large:f2] LP ep1 step 75/97 | 0.22s | xla_compiles=44
+[ 3515.8s][stdout] [seg:eva02_large:f2] LP ep1 step 75/97 | 0.22s | xla_compiles=44
+[ 3520.3s][stdout] [seg:eva02_large:f2] LP ep1 step 97/97 | 0.20s | xla_compiles=44
+[ 3520.5s][stdout] [seg:eva02_large:f2] LP ep1 step 97/97 | 0.20s | xla_compiles=44
+[ 3535.7s][stdout] [seg:eva02_large:f2] LP 1/2 | tr loss 1.4920 | oof acc 0.9685 | 39s | rss=22815MB | compiles=44
+[ 3535.9s][stdout] [seg:eva02_large:f2] LP 1/2 | tr loss 1.4920 | oof acc 0.9685 | 39s | rss=22815MB | compiles=44
+[ 3574.1s][stdout] [seg:eva02_large:f2] LP 2/2 | tr loss 0.5374 | oof acc 0.9717 | 38s | rss=22827MB | compiles=44
+[ 3574.3s][stdout] [seg:eva02_large:f2] LP 2/2 | tr loss 0.5374 | oof acc 0.9717 | 38s | rss=22827MB | compiles=44
+[ 3577.8s][stdout] [seg:eva02_large:f2] FT ep1 step 1/97 | 3.42s | xla_compiles=44
+[ 3578.0s][stdout] [seg:eva02_large:f2] FT ep1 step 1/97 | 3.42s | xla_compiles=44
+[ 3580.7s][stdout] [seg:eva02_large:f2] FT ep1 step 2/97 | 2.86s | xla_compiles=44
+[ 3580.9s][stdout] [seg:eva02_large:f2] FT ep1 step 2/97 | 2.86s | xla_compiles=44
+[ 3581.6s][stdout] [seg:eva02_large:f2] FT ep1 step 3/97 | 0.90s | xla_compiles=44
+[ 3581.8s][stdout] [seg:eva02_large:f2] FT ep1 step 3/97 | 0.90s | xla_compiles=44
+[ 3604.1s][stdout] [seg:eva02_large:f2] FT ep1 step 25/97 | 0.88s | xla_compiles=44
+[ 3604.3s][stdout] [seg:eva02_large:f2] FT ep1 step 25/97 | 0.88s | xla_compiles=44
+[ 3628.4s][stdout] [seg:eva02_large:f2] FT ep1 step 50/97 | 0.87s | xla_compiles=44
+[ 3628.6s][stdout] [seg:eva02_large:f2] FT ep1 step 50/97 | 0.87s | xla_compiles=44
+[ 3658.9s][stdout] [seg:eva02_large:f2] FT ep1 step 75/97 | 0.94s | xla_compiles=44
+[ 3659.1s][stdout] [seg:eva02_large:f2] FT ep1 step 75/97 | 0.94s | xla_compiles=44
+[ 3682.1s][stdout] [seg:eva02_large:f2] FT ep1 step 97/97 | 0.99s | xla_compiles=44
+[ 3682.3s][stdout] [seg:eva02_large:f2] FT ep1 step 97/97 | 0.99s | xla_compiles=44
+[ 3701.4s][stdout] [seg:eva02_large:f2] FT 01/10 | tr loss 0.6038 | oof loss 0.1102 acc 0.9737 | 127s | rss=23498MB | compiles=44
+[ 3701.7s][stdout] [seg:eva02_large:f2] FT 01/10 | tr loss 0.6038 | oof loss 0.1102 acc 0.9737 | 127s | rss=23498MB | compiles=44
+[ 3816.6s][stdout] [seg:eva02_large:f2] FT 02/10 | tr loss 0.7399 | oof loss 0.1030 acc 0.9762 | 115s | rss=23469MB | compiles=44
+[ 3816.8s][stdout] [seg:eva02_large:f2] FT 02/10 | tr loss 0.7399 | oof loss 0.1030 acc 0.9762 | 115s | rss=23469MB | compiles=44
+[ 3949.9s][stdout] [seg:eva02_large:f2] FT 03/10 | tr loss 0.6156 | oof loss 0.1108 acc 0.9762 | 133s | rss=23499MB | compiles=44
+[ 3950.1s][stdout] [seg:eva02_large:f2] FT 03/10 | tr loss 0.6156 | oof loss 0.1108 acc 0.9762 | 133s | rss=23499MB | compiles=44
+[ 4082.0s][stdout] [seg:eva02_large:f2] FT 04/10 | tr loss 0.5169 | oof loss 0.1175 acc 0.9749 | 132s | rss=23499MB | compiles=44
+[ 4082.2s][stdout] [seg:eva02_large:f2] FT 04/10 | tr loss 0.5169 | oof loss 0.1175 acc 0.9749 | 132s | rss=23499MB | compiles=44
+[ 4197.2s][stdout] [seg:eva02_large:f2] FT 05/10 | tr loss 0.5713 | oof loss 0.1256 acc 0.9769 | 115s | rss=23479MB | compiles=44
+[ 4197.4s][stdout] [seg:eva02_large:f2] FT 05/10 | tr loss 0.5713 | oof loss 0.1256 acc 0.9769 | 115s | rss=23479MB | compiles=44
+[ 4312.1s][stdout] [seg:eva02_large:f2] FT 06/10 | tr loss 0.6120 | oof loss 0.1299 acc 0.9762 | 115s | rss=23501MB | compiles=44
+[ 4312.3s][stdout] [seg:eva02_large:f2] FT 06/10 | tr loss 0.6120 | oof loss 0.1299 acc 0.9762 | 115s | rss=23501MB | compiles=44
+[ 4428.5s][stdout] [seg:eva02_large:f2] FT 07/10 | tr loss 0.5545 | oof loss 0.1311 acc 0.9769 | 116s | rss=23484MB | compiles=44
+[ 4428.7s][stdout] [seg:eva02_large:f2] FT 07/10 | tr loss 0.5545 | oof loss 0.1311 acc 0.9769 | 116s | rss=23484MB | compiles=44
+[ 4542.6s][stdout] [seg:eva02_large:f2] FT 08/10 | tr loss 0.5866 | oof loss 0.1349 acc 0.9769 | 114s | rss=23487MB | compiles=44
+[ 4542.8s][stdout] [seg:eva02_large:f2] FT 08/10 | tr loss 0.5866 | oof loss 0.1349 acc 0.9769 | 114s | rss=23487MB | compiles=44
+[ 4656.8s][stdout] [seg:eva02_large:f2] FT 09/10 | tr loss 0.5756 | oof loss 0.1357 acc 0.9769 | 114s | rss=23550MB | compiles=44
+[ 4657.0s][stdout] [seg:eva02_large:f2] FT 09/10 | tr loss 0.5756 | oof loss 0.1357 acc 0.9769 | 114s | rss=23550MB | compiles=44
+[ 4772.0s][stdout] [seg:eva02_large:f2] FT 10/10 | tr loss 0.5479 | oof loss 0.1368 acc 0.9769 | 115s | rss=23536MB | compiles=44
+[ 4772.2s][stdout] [seg:eva02_large:f2] FT 10/10 | tr loss 0.5479 | oof loss 0.1368 acc 0.9769 | 115s | rss=23536MB | compiles=44
+[ 4899.8s][stdout] [seg:eva02_large:f2] soup=3 | 6-view OOF 0.9775 | held-out val 0.9854
+[ 4900.0s][stdout] [seg:eva02_large:f2] soup=3 | 6-view OOF 0.9775 | held-out val 0.9854
+[ 4942.1s][stdout] [seg:dinov2_large:f0] LP ep1 step 1/97 | 37.55s | xla_compiles=46
+[ 4942.3s][stdout] [seg:dinov2_large:f0] LP ep1 step 1/97 | 37.55s | xla_compiles=46
+[ 4960.4s][stdout] [seg:dinov2_large:f0] LP ep1 step 2/97 | 18.31s | xla_compiles=47
+[ 4960.6s][stdout] [seg:dinov2_large:f0] LP ep1 step 3/97 | 0.14s | xla_compiles=47
+[ 4960.6s][stdout] [seg:dinov2_large:f0] LP ep1 step 2/97 | 18.31s | xla_compiles=47
+[ 4960.6s][stdout] [seg:dinov2_large:f0] LP ep1 step 3/97 | 0.14s | xla_compiles=47
+[ 4986.6s][stdout] [seg:dinov2_large:f0] LP ep1 step 25/97 | 0.20s | xla_compiles=48
+[ 4986.8s][stdout] [seg:dinov2_large:f0] LP ep1 step 25/97 | 0.20s | xla_compiles=48
+[ 4990.9s][stdout] [seg:dinov2_large:f0] LP ep1 step 50/97 | 0.16s | xla_compiles=48
+[ 4991.1s][stdout] [seg:dinov2_large:f0] LP ep1 step 50/97 | 0.16s | xla_compiles=48
+[ 4995.0s][stdout] [seg:dinov2_large:f0] LP ep1 step 75/97 | 0.14s | xla_compiles=48
+[ 4995.2s][stdout] [seg:dinov2_large:f0] LP ep1 step 75/97 | 0.14s | xla_compiles=48
+[ 4998.2s][stdout] [seg:dinov2_large:f0] LP ep1 step 97/97 | 0.14s | xla_compiles=48
+[ 4998.4s][stdout] [seg:dinov2_large:f0] LP ep1 step 97/97 | 0.14s | xla_compiles=48
+[ 5019.7s][stdout] [seg:dinov2_large:f0] LP 1/2 | tr loss 1.4734 | oof acc 0.9563 | 115s | rss=24031MB | compiles=49
+[ 5019.9s][stdout] [seg:dinov2_large:f0] LP 1/2 | tr loss 1.4734 | oof acc 0.9563 | 115s | rss=24031MB | compiles=49
+[ 5047.2s][stdout] [seg:dinov2_large:f0] LP 2/2 | tr loss 0.6148 | oof acc 0.9653 | 27s | rss=23835MB | compiles=49
+[ 5047.4s][stdout] [seg:dinov2_large:f0] LP 2/2 | tr loss 0.6148 | oof acc 0.9653 | 27s | rss=23835MB | compiles=49
+[ 5133.1s][stdout] [seg:dinov2_large:f0] FT ep1 step 1/97 | 83.50s | xla_compiles=54
+[ 5133.3s][stdout] [seg:dinov2_large:f0] FT ep1 step 1/97 | 83.50s | xla_compiles=54
+[ 5197.2s][stdout] [seg:dinov2_large:f0] FT ep1 step 2/97 | 64.13s | xla_compiles=56
+[ 5197.4s][stdout] [seg:dinov2_large:f0] FT ep1 step 2/97 | 64.13s | xla_compiles=56
+[ 5197.8s][stdout] [seg:dinov2_large:f0] FT ep1 step 3/97 | 0.60s | xla_compiles=56
+[ 5198.0s][stdout] [seg:dinov2_large:f0] FT ep1 step 3/97 | 0.60s | xla_compiles=56
+[ 5214.5s][stdout] [seg:dinov2_large:f0] FT ep1 step 25/97 | 0.61s | xla_compiles=56
+[ 5214.7s][stdout] [seg:dinov2_large:f0] FT ep1 step 25/97 | 0.61s | xla_compiles=56
+[ 5230.7s][stdout] [seg:dinov2_large:f0] FT ep1 step 50/97 | 0.63s | xla_compiles=56
+[ 5230.9s][stdout] [seg:dinov2_large:f0] FT ep1 step 50/97 | 0.63s | xla_compiles=56
+[ 5246.9s][stdout] [seg:dinov2_large:f0] FT ep1 step 75/97 | 0.65s | xla_compiles=56
+[ 5247.1s][stdout] [seg:dinov2_large:f0] FT ep1 step 75/97 | 0.65s | xla_compiles=56
+[ 5261.1s][stdout] [seg:dinov2_large:f0] FT ep1 step 97/97 | 0.62s | xla_compiles=56
+[ 5261.4s][stdout] [seg:dinov2_large:f0] FT ep1 step 97/97 | 0.62s | xla_compiles=56
+[ 5278.9s][stdout] [seg:dinov2_large:f0] FT 01/10 | tr loss 2.2624 | oof loss 0.1093 acc 0.9672 | 229s | rss=29296MB | compiles=63
+[ 5279.1s][stdout] [seg:dinov2_large:f0] FT 01/10 | tr loss 2.2624 | oof loss 0.1093 acc 0.9672 | 229s | rss=29296MB | compiles=63
+[ 5358.9s][stdout] [seg:dinov2_large:f0] FT 02/10 | tr loss 1.2625 | oof loss 0.1063 acc 0.9666 | 80s | rss=29317MB | compiles=63
+[ 5359.1s][stdout] [seg:dinov2_large:f0] FT 02/10 | tr loss 1.2625 | oof loss 0.1063 acc 0.9666 | 80s | rss=29317MB | compiles=63
+[ 5584.6s][stdout] [seg:dinov2_large:f0] FT 03/10 | tr loss 1.0433 | oof loss 0.1053 acc 0.9698 | 225s | rss=32883MB | compiles=67
+[ 5584.8s][stdout] [seg:dinov2_large:f0] FT 03/10 | tr loss 1.0433 | oof loss 0.1053 acc 0.9698 | 225s | rss=32883MB | compiles=67
+[ 5671.0s][stdout] [seg:dinov2_large:f0] FT 04/10 | tr loss 0.9407 | oof loss 0.1109 acc 0.9698 | 86s | rss=32826MB | compiles=67
+[ 5671.2s][stdout] [seg:dinov2_large:f0] FT 04/10 | tr loss 0.9407 | oof loss 0.1109 acc 0.9698 | 86s | rss=32826MB | compiles=67
+[ 5750.1s][stdout] [seg:dinov2_large:f0] FT 05/10 | tr loss 0.9295 | oof loss 0.1096 acc 0.9705 | 79s | rss=32820MB | compiles=67
+[ 5750.3s][stdout] [seg:dinov2_large:f0] FT 05/10 | tr loss 0.9295 | oof loss 0.1096 acc 0.9705 | 79s | rss=32820MB | compiles=67
+[ 5829.7s][stdout] [seg:dinov2_large:f0] FT 06/10 | tr loss 0.8458 | oof loss 0.1116 acc 0.9711 | 79s | rss=32769MB | compiles=67
+[ 5829.9s][stdout] [seg:dinov2_large:f0] FT 06/10 | tr loss 0.8458 | oof loss 0.1116 acc 0.9711 | 79s | rss=32769MB | compiles=67
+[ 5910.3s][stdout] [seg:dinov2_large:f0] FT 07/10 | tr loss 0.7025 | oof loss 0.1096 acc 0.9730 | 80s | rss=32767MB | compiles=67
+[ 5910.5s][stdout] [seg:dinov2_large:f0] FT 07/10 | tr loss 0.7025 | oof loss 0.1096 acc 0.9730 | 80s | rss=32767MB | compiles=67
+[ 5989.2s][stdout] [seg:dinov2_large:f0] FT 08/10 | tr loss 0.7096 | oof loss 0.1124 acc 0.9750 | 78s | rss=32764MB | compiles=67
+[ 5989.4s][stdout] [seg:dinov2_large:f0] FT 08/10 | tr loss 0.7096 | oof loss 0.1124 acc 0.9750 | 78s | rss=32764MB | compiles=67
+[ 6069.6s][stdout] [seg:dinov2_large:f0] FT 09/10 | tr loss 0.7866 | oof loss 0.1116 acc 0.9756 | 80s | rss=32768MB | compiles=67
+[ 6069.8s][stdout] [seg:dinov2_large:f0] FT 09/10 | tr loss 0.7866 | oof loss 0.1116 acc 0.9756 | 80s | rss=32768MB | compiles=67
+[ 6149.5s][stdout] [seg:dinov2_large:f0] FT 10/10 | tr loss 0.7830 | oof loss 0.1129 acc 0.9743 | 79s | rss=32774MB | compiles=67
+[ 6149.7s][stdout] [seg:dinov2_large:f0] FT 10/10 | tr loss 0.7830 | oof loss 0.1129 acc 0.9743 | 79s | rss=32774MB | compiles=67
+[ 6300.0s][stdout] [seg:dinov2_large:f0] soup=3 | 6-view OOF 0.9756 | held-out val 0.9794
+[ 6300.3s][stdout] [seg:dinov2_large:f0] soup=3 | 6-view OOF 0.9756 | held-out val 0.9794
+[ 6305.8s][stdout] [seg:dinov2_large:f1] LP ep1 step 1/97 | 0.86s | xla_compiles=67
+[ 6306.0s][stdout] [seg:dinov2_large:f1] LP ep1 step 1/97 | 0.86s | xla_compiles=67
+[ 6306.2s][stdout] [seg:dinov2_large:f1] LP ep1 step 2/97 | 0.37s | xla_compiles=67
+[ 6306.4s][stdout] [seg:dinov2_large:f1] LP ep1 step 3/97 | 0.17s | xla_compiles=67
+[ 6306.4s][stdout] [seg:dinov2_large:f1] LP ep1 step 2/97 | 0.37s | xla_compiles=67
+[ 6306.4s][stdout] [seg:dinov2_large:f1] LP ep1 step 3/97 | 0.17s | xla_compiles=67
+[ 6310.6s][stdout] [seg:dinov2_large:f1] LP ep1 step 25/97 | 0.21s | xla_compiles=67
+[ 6310.8s][stdout] [seg:dinov2_large:f1] LP ep1 step 25/97 | 0.21s | xla_compiles=67
+[ 6315.2s][stdout] [seg:dinov2_large:f1] LP ep1 step 50/97 | 0.17s | xla_compiles=67
+[ 6315.4s][stdout] [seg:dinov2_large:f1] LP ep1 step 50/97 | 0.17s | xla_compiles=67
+[ 6319.6s][stdout] [seg:dinov2_large:f1] LP ep1 step 75/97 | 0.16s | xla_compiles=67
+[ 6319.8s][stdout] [seg:dinov2_large:f1] LP ep1 step 75/97 | 0.16s | xla_compiles=67
+[ 6323.3s][stdout] [seg:dinov2_large:f1] LP ep1 step 97/97 | 0.14s | xla_compiles=67
+[ 6323.5s][stdout] [seg:dinov2_large:f1] LP ep1 step 97/97 | 0.14s | xla_compiles=67
+[ 6334.0s][stdout] [seg:dinov2_large:f1] LP 1/2 | tr loss 1.4587 | oof acc 0.9383 | 29s | rss=32187MB | compiles=67
+[ 6334.2s][stdout] [seg:dinov2_large:f1] LP 1/2 | tr loss 1.4587 | oof acc 0.9383 | 29s | rss=32187MB | compiles=67
+[ 6362.2s][stdout] [seg:dinov2_large:f1] LP 2/2 | tr loss 0.6680 | oof acc 0.9685 | 28s | rss=32191MB | compiles=67
+[ 6362.4s][stdout] [seg:dinov2_large:f1] LP 2/2 | tr loss 0.6680 | oof acc 0.9685 | 28s | rss=32191MB | compiles=67
+[ 6364.3s][stdout] [seg:dinov2_large:f1] FT ep1 step 1/97 | 1.70s | xla_compiles=67
+[ 6364.6s][stdout] [seg:dinov2_large:f1] FT ep1 step 1/97 | 1.70s | xla_compiles=67
+[ 6365.4s][stdout] [seg:dinov2_large:f1] FT ep1 step 2/97 | 1.03s | xla_compiles=67
+[ 6365.6s][stdout] [seg:dinov2_large:f1] FT ep1 step 2/97 | 1.03s | xla_compiles=67
+[ 6366.0s][stdout] [seg:dinov2_large:f1] FT ep1 step 3/97 | 0.61s | xla_compiles=67
+[ 6366.2s][stdout] [seg:dinov2_large:f1] FT ep1 step 3/97 | 0.61s | xla_compiles=67
+[ 6380.4s][stdout] [seg:dinov2_large:f1] FT ep1 step 25/97 | 0.61s | xla_compiles=67
+[ 6380.6s][stdout] [seg:dinov2_large:f1] FT ep1 step 25/97 | 0.61s | xla_compiles=67
+[ 6397.1s][stdout] [seg:dinov2_large:f1] FT ep1 step 50/97 | 0.58s | xla_compiles=67
+[ 6397.4s][stdout] [seg:dinov2_large:f1] FT ep1 step 50/97 | 0.58s | xla_compiles=67
+[ 6413.6s][stdout] [seg:dinov2_large:f1] FT ep1 step 75/97 | 0.63s | xla_compiles=67
+[ 6413.8s][stdout] [seg:dinov2_large:f1] FT ep1 step 75/97 | 0.63s | xla_compiles=67
+[ 6428.0s][stdout] [seg:dinov2_large:f1] FT ep1 step 97/97 | 0.64s | xla_compiles=67
+[ 6428.2s][stdout] [seg:dinov2_large:f1] FT ep1 step 97/97 | 0.64s | xla_compiles=67
+[ 6443.6s][stdout] [seg:dinov2_large:f1] FT 01/10 | tr loss 2.1271 | oof loss 0.1119 acc 0.9685 | 81s | rss=32901MB | compiles=67
+[ 6443.8s][stdout] [seg:dinov2_large:f1] FT 01/10 | tr loss 2.1271 | oof loss 0.1119 acc 0.9685 | 81s | rss=32901MB | compiles=67
+[ 6523.1s][stdout] [seg:dinov2_large:f1] FT 02/10 | tr loss 1.2048 | oof loss 0.1085 acc 0.9672 | 79s | rss=32912MB | compiles=67
+[ 6523.3s][stdout] [seg:dinov2_large:f1] FT 02/10 | tr loss 1.2048 | oof loss 0.1085 acc 0.9672 | 79s | rss=32912MB | compiles=67
+[ 6604.4s][stdout] [seg:dinov2_large:f1] FT 03/10 | tr loss 1.1299 | oof loss 0.1066 acc 0.9698 | 81s | rss=32926MB | compiles=67
+[ 6604.6s][stdout] [seg:dinov2_large:f1] FT 03/10 | tr loss 1.1299 | oof loss 0.1066 acc 0.9698 | 81s | rss=32926MB | compiles=67
+[ 6690.3s][stdout] [seg:dinov2_large:f1] FT 04/10 | tr loss 1.0991 | oof loss 0.0983 acc 0.9743 | 85s | rss=32934MB | compiles=67
+[ 6690.5s][stdout] [seg:dinov2_large:f1] FT 04/10 | tr loss 1.0991 | oof loss 0.0983 acc 0.9743 | 85s | rss=32934MB | compiles=67
+[ 6769.4s][stdout] [seg:dinov2_large:f1] FT 05/10 | tr loss 0.8637 | oof loss 0.0994 acc 0.9756 | 79s | rss=32942MB | compiles=67
+[ 6769.6s][stdout] [seg:dinov2_large:f1] FT 05/10 | tr loss 0.8637 | oof loss 0.0994 acc 0.9756 | 79s | rss=32942MB | compiles=67
+[ 6848.9s][stdout] [seg:dinov2_large:f1] FT 06/10 | tr loss 0.8085 | oof loss 0.1007 acc 0.9730 | 79s | rss=32944MB | compiles=67
+[ 6849.1s][stdout] [seg:dinov2_large:f1] FT 06/10 | tr loss 0.8085 | oof loss 0.1007 acc 0.9730 | 79s | rss=32944MB | compiles=67
+[ 6923.6s][stdout] [seg:dinov2_large:f1] FT 07/10 | tr loss 0.8322 | oof loss 0.1038 acc 0.9724 | 74s | rss=32211MB | compiles=67
+[ 6923.8s][stdout] [seg:dinov2_large:f1] FT 07/10 | tr loss 0.8322 | oof loss 0.1038 acc 0.9724 | 74s | rss=32211MB | compiles=67
+[ 6999.0s][stdout] [seg:dinov2_large:f1] FT 08/10 | tr loss 0.7328 | oof loss 0.1055 acc 0.9717 | 75s | rss=32215MB | compiles=67
+[ 6999.3s][stdout] [seg:dinov2_large:f1] FT 08/10 | tr loss 0.7328 | oof loss 0.1055 acc 0.9717 | 75s | rss=32215MB | compiles=67
+[ 7074.4s][stdout] [seg:dinov2_large:f1] FT 09/10 | tr loss 0.7952 | oof loss 0.1072 acc 0.9724 | 75s | rss=32206MB | compiles=67
+[ 7074.7s][stdout] [seg:dinov2_large:f1] FT 09/10 | tr loss 0.7952 | oof loss 0.1072 acc 0.9724 | 75s | rss=32206MB | compiles=67
+[ 7150.0s][stdout] [seg:dinov2_large:f1] FT 10/10 | tr loss 0.7284 | oof loss 0.1076 acc 0.9724 | 75s | rss=32202MB | compiles=67
+[ 7150.2s][stdout] [seg:dinov2_large:f1] FT 10/10 | tr loss 0.7284 | oof loss 0.1076 acc 0.9724 | 75s | rss=32202MB | compiles=67
+[ 7269.1s][stdout] [seg:dinov2_large:f1] soup=1 | 6-view OOF 0.9749 | held-out val 0.9820
+[ 7269.3s][stdout] [seg:dinov2_large:f1] soup=1 | 6-view OOF 0.9749 | held-out val 0.9820
+[ 7274.8s][stdout] [seg:dinov2_large:f2] LP ep1 step 1/97 | 0.85s | xla_compiles=67
+[ 7275.0s][stdout] [seg:dinov2_large:f2] LP ep1 step 1/97 | 0.85s | xla_compiles=67
+[ 7275.4s][stdout] [seg:dinov2_large:f2] LP ep1 step 2/97 | 0.61s | xla_compiles=67
+[ 7275.6s][stdout] [seg:dinov2_large:f2] LP ep1 step 3/97 | 0.16s | xla_compiles=67
+[ 7275.6s][stdout] [seg:dinov2_large:f2] LP ep1 step 2/97 | 0.61s | xla_compiles=67
+[ 7275.6s][stdout] [seg:dinov2_large:f2] LP ep1 step 3/97 | 0.16s | xla_compiles=67
+[ 7279.4s][stdout] [seg:dinov2_large:f2] LP ep1 step 25/97 | 0.19s | xla_compiles=67
+[ 7279.6s][stdout] [seg:dinov2_large:f2] LP ep1 step 25/97 | 0.19s | xla_compiles=67
+[ 7283.8s][stdout] [seg:dinov2_large:f2] LP ep1 step 50/97 | 0.18s | xla_compiles=67
+[ 7284.0s][stdout] [seg:dinov2_large:f2] LP ep1 step 50/97 | 0.18s | xla_compiles=67
+[ 7288.3s][stdout] [seg:dinov2_large:f2] LP ep1 step 75/97 | 0.15s | xla_compiles=67
+[ 7288.5s][stdout] [seg:dinov2_large:f2] LP ep1 step 75/97 | 0.15s | xla_compiles=67
+[ 7291.9s][stdout] [seg:dinov2_large:f2] LP ep1 step 97/97 | 0.16s | xla_compiles=67
+[ 7292.1s][stdout] [seg:dinov2_large:f2] LP ep1 step 97/97 | 0.16s | xla_compiles=67
+[ 7303.1s][stdout] [seg:dinov2_large:f2] LP 1/2 | tr loss 1.5424 | oof acc 0.9447 | 29s | rss=32220MB | compiles=67
+[ 7303.3s][stdout] [seg:dinov2_large:f2] LP 1/2 | tr loss 1.5424 | oof acc 0.9447 | 29s | rss=32220MB | compiles=67
+[ 7330.8s][stdout] [seg:dinov2_large:f2] LP 2/2 | tr loss 0.5413 | oof acc 0.9621 | 27s | rss=32212MB | compiles=67
+[ 7331.0s][stdout] [seg:dinov2_large:f2] LP 2/2 | tr loss 0.5413 | oof acc 0.9621 | 27s | rss=32212MB | compiles=67
+[ 7332.7s][stdout] [seg:dinov2_large:f2] FT ep1 step 1/97 | 1.52s | xla_compiles=67
+[ 7332.9s][stdout] [seg:dinov2_large:f2] FT ep1 step 1/97 | 1.52s | xla_compiles=67
+[ 7334.3s][stdout] [seg:dinov2_large:f2] FT ep1 step 2/97 | 1.66s | xla_compiles=67
+[ 7334.5s][stdout] [seg:dinov2_large:f2] FT ep1 step 2/97 | 1.66s | xla_compiles=67
+[ 7334.9s][stdout] [seg:dinov2_large:f2] FT ep1 step 3/97 | 0.60s | xla_compiles=67
+[ 7335.1s][stdout] [seg:dinov2_large:f2] FT ep1 step 3/97 | 0.60s | xla_compiles=67
+[ 7349.2s][stdout] [seg:dinov2_large:f2] FT ep1 step 25/97 | 0.60s | xla_compiles=67
+[ 7349.4s][stdout] [seg:dinov2_large:f2] FT ep1 step 25/97 | 0.60s | xla_compiles=67
+[ 7367.4s][stdout] [seg:dinov2_large:f2] FT ep1 step 50/97 | 0.61s | xla_compiles=67
+[ 7367.6s][stdout] [seg:dinov2_large:f2] FT ep1 step 50/97 | 0.61s | xla_compiles=67
+[ 7384.0s][stdout] [seg:dinov2_large:f2] FT ep1 step 75/97 | 0.64s | xla_compiles=67
+[ 7384.2s][stdout] [seg:dinov2_large:f2] FT ep1 step 75/97 | 0.64s | xla_compiles=67
+[ 7398.6s][stdout] [seg:dinov2_large:f2] FT ep1 step 97/97 | 0.64s | xla_compiles=67
+[ 7398.8s][stdout] [seg:dinov2_large:f2] FT ep1 step 97/97 | 0.64s | xla_compiles=67
+[ 7413.8s][stdout] [seg:dinov2_large:f2] FT 01/10 | tr loss 2.2759 | oof loss 0.1136 acc 0.9659 | 83s | rss=32880MB | compiles=67
+[ 7414.0s][stdout] [seg:dinov2_large:f2] FT 01/10 | tr loss 2.2759 | oof loss 0.1136 acc 0.9659 | 83s | rss=32880MB | compiles=67
+[ 7492.2s][stdout] [seg:dinov2_large:f2] FT 02/10 | tr loss 1.1270 | oof loss 0.1035 acc 0.9672 | 78s | rss=32896MB | compiles=67
+[ 7492.4s][stdout] [seg:dinov2_large:f2] FT 02/10 | tr loss 1.1270 | oof loss 0.1035 acc 0.9672 | 78s | rss=32896MB | compiles=67
+[ 7574.2s][stdout] [seg:dinov2_large:f2] FT 03/10 | tr loss 1.0477 | oof loss 0.0977 acc 0.9730 | 82s | rss=32855MB | compiles=67
+[ 7574.4s][stdout] [seg:dinov2_large:f2] FT 03/10 | tr loss 1.0477 | oof loss 0.0977 acc 0.9730 | 82s | rss=32855MB | compiles=67
+[ 7662.0s][stdout] [seg:dinov2_large:f2] FT 04/10 | tr loss 0.8674 | oof loss 0.1033 acc 0.9730 | 87s | rss=32868MB | compiles=67
+[ 7662.2s][stdout] [seg:dinov2_large:f2] FT 04/10 | tr loss 0.8674 | oof loss 0.1033 acc 0.9730 | 87s | rss=32868MB | compiles=67
+[ 7742.3s][stdout] [seg:dinov2_large:f2] FT 05/10 | tr loss 0.9081 | oof loss 0.1103 acc 0.9672 | 80s | rss=32905MB | compiles=67
+[ 7742.5s][stdout] [seg:dinov2_large:f2] FT 05/10 | tr loss 0.9081 | oof loss 0.1103 acc 0.9672 | 80s | rss=32905MB | compiles=67
+[ 7820.9s][stdout] [seg:dinov2_large:f2] FT 06/10 | tr loss 0.8426 | oof loss 0.1049 acc 0.9717 | 78s | rss=32878MB | compiles=67
+[ 7821.1s][stdout] [seg:dinov2_large:f2] FT 06/10 | tr loss 0.8426 | oof loss 0.1049 acc 0.9717 | 78s | rss=32878MB | compiles=67
+[ 7899.5s][stdout] [seg:dinov2_large:f2] FT 07/10 | tr loss 0.8434 | oof loss 0.1045 acc 0.9730 | 78s | rss=32898MB | compiles=67
+[ 7899.7s][stdout] [seg:dinov2_large:f2] FT 07/10 | tr loss 0.8434 | oof loss 0.1045 acc 0.9730 | 78s | rss=32898MB | compiles=67
+[ 7979.1s][stdout] [seg:dinov2_large:f2] FT 08/10 | tr loss 0.8254 | oof loss 0.1083 acc 0.9737 | 79s | rss=32855MB | compiles=67
+[ 7979.3s][stdout] [seg:dinov2_large:f2] FT 08/10 | tr loss 0.8254 | oof loss 0.1083 acc 0.9737 | 79s | rss=32855MB | compiles=67
+[ 8057.7s][stdout] [seg:dinov2_large:f2] FT 09/10 | tr loss 0.7531 | oof loss 0.1111 acc 0.9737 | 78s | rss=32856MB | compiles=67
+[ 8057.9s][stdout] [seg:dinov2_large:f2] FT 09/10 | tr loss 0.7531 | oof loss 0.1111 acc 0.9737 | 78s | rss=32856MB | compiles=67
+[ 8136.7s][stdout] [seg:dinov2_large:f2] FT 10/10 | tr loss 0.7576 | oof loss 0.1112 acc 0.9743 | 78s | rss=32865MB | compiles=67
+[ 8136.9s][stdout] [seg:dinov2_large:f2] FT 10/10 | tr loss 0.7576 | oof loss 0.1112 acc 0.9743 | 78s | rss=32865MB | compiles=67
+[ 8337.1s][stdout] [seg:dinov2_large:f2] soup=3 | 6-view OOF 0.9749 | held-out val 0.9828
+[ 8337.3s][stdout] [seg:dinov2_large:f2] soup=3 | 6-view OOF 0.9749 | held-out val 0.9828
+[ 8591.7s][stdout] Saved: /kaggle/working/results/catdog_seg_proto_metrics.json
+[ 8591.9s][stdout] Saved: /kaggle/working/results/catdog_seg_proto_metrics.json
+[ 8609.1s][stdout] [seg:eva02_large] 3-fold CV | T=0.829 | OOF 0.9824 | held-out val restricted 0.9845 (cat 0.9826, dog 0.9853)
+[ 8609.1s][stdout] [seg:dinov2_large] 3-fold CV | T=0.795 | OOF 0.9752 | held-out val restricted 0.9863 (cat 0.9855, dog 0.9866)
+[ 8609.1s][stdout] [seg ENSEMBLE] weights={'eva02_large': 0.0, 'dinov2_large': 1.0} | unrestricted 0.9854 | species-restricted 0.9863 (cat 0.9855, dog 0.9866) | frozen 5-shot 0.9570, all-shot 0.9596, ft-proto 0.9845
+[ 8609.1s][stdout] Saved: /kaggle/working/results/catdog_recognition_seg.json
+[ 8609.1s][stdout] Saved: /kaggle/working/results/catdog_seg_ensemble_preds.pt and /kaggle/working/results/catdog_seg_val_errors.csv
+[ 8611.0s][stdout] [seg] Total validation errors: 16 / 1164
+[ 8611.0s][stdout]   Persian_268.jpg: true=Persian -> pred=Maine_Coon (conf=0.381)
+[ 8611.0s][stdout]   Ragdoll_183.jpg: true=Ragdoll -> pred=Birman (conf=0.749)
+[ 8611.0s][stdout]   Ragdoll_228.jpg: true=Ragdoll -> pred=Birman (conf=0.988)
+[ 8611.0s][stdout]   Ragdoll_245.jpg: true=Ragdoll -> pred=Birman (conf=0.994)
+[ 8611.0s][stdout]   Ragdoll_29.jpg: true=Ragdoll -> pred=Birman (conf=0.933)
+[ 8611.0s][stdout]   american_bulldog_51.jpg: true=american_bulldog -> pred=american_pit_bull_terrier (conf=0.720)
+[ 8611.0s][stdout]   american_pit_bull_terrier_2.jpg: true=american_pit_bull_terrier -> pred=staffordshire_bull_terrier (conf=0.971)
+[ 8611.0s][stdout]   american_pit_bull_terrier_94.jpg: true=american_pit_bull_terrier -> pred=staffordshire_bull_terrier (conf=0.990)
+[ 8611.0s][stdout]   basset_hound_182.jpg: true=basset_hound -> pred=shiba_inu (conf=0.359)
+[ 8611.0s][stdout]   chihuahua_146.jpg: true=chihuahua -> pred=miniature_pinscher (conf=0.913)
+[ 8611.0s][stdout]   leonberger_18.jpg: true=leonberger -> pred=saint_bernard (conf=0.224)
+[ 8611.0s][stdout]   samoyed_131.jpg: true=samoyed -> pred=great_pyrenees (conf=0.691)
+[ 8611.0s][stdout]   staffordshire_bull_terrier_34.jpg: true=staffordshire_bull_terrier -> pred=american_pit_bull_terrier (conf=0.744)
+[ 8611.0s][stdout]   staffordshire_bull_terrier_45.jpg: true=staffordshire_bull_terrier -> pred=american_pit_bull_terrier (conf=0.987)
+[ 8611.0s][stdout]   staffordshire_bull_terrier_51.jpg: true=staffordshire_bull_terrier -> pred=american_pit_bull_terrier (conf=0.599)
+[ 8611.0s][stdout]   staffordshire_bull_terrier_55.jpg: true=staffordshire_bull_terrier -> pred=american_pit_bull_terrier (conf=0.957)
+[ 8612.3s][stdout] Saved: /kaggle/working/results/catdog_recognition.json
+[ 8612.3s][stdout] Merged modes in final JSON: ['seg']
+[ 8621.4s][stderr] [NbConvertApp] Converting notebook __notebook__.ipynb to notebook
+[ 8621.5s][stderr] [NbConvertApp] Writing 1746078 bytes to __notebook__.ipynb
+[ 8624.0s][stderr] [NbConvertApp] Converting notebook __notebook__.ipynb to html
+[ 8625.8s][stderr] [NbConvertApp] WARNING | Alternative text is missing on 3 image(s).
+[ 8625.9s][stderr] [NbConvertApp] Support files will be in __results___files/
+[ 8625.9s][stderr] [NbConvertApp] Making directory __results___files
+[ 8625.9s][stderr] [NbConvertApp] Writing 624693 bytes to __results__.html
